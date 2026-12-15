@@ -716,7 +716,7 @@ Status: ${myData.attendance}
 Party Size: ${myData.isAttending ? myData.guests : '0'}
 Date: Wednesday, 16 December 2026 • 10:00 AM EAT
 Venue: Infinite Green Events Garden, Kiamunyi, Nakuru, Kenya
-Directions: https://maps.app.goo.gl/vGDfag2cUTghA8px8
+Directions: https://maps.app.goo.gl/28RqZsgB5XNJm8bi6
 Notes: ${myData.dietary ? 'Dietary: ' + myData.dietary : 'None'}
 ========================================
 Thank you for celebrating with us!
