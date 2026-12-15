@@ -246,7 +246,8 @@
     /* Main Tab Navigation */
     .admin-section-tabs {
       display: flex;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 24px;
       border-bottom: 2px solid var(--admin-border);
       padding-bottom: 12px;
@@ -561,31 +562,88 @@
     .editor-toolbar {
       background: #FFFFFF;
       border: 1.5px solid var(--admin-border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      box-shadow: 0 4px 16px rgba(123, 92, 150, 0.06);
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 6px 22px rgba(123, 92, 150, 0.08);
       position: sticky;
       top: 76px;
       z-index: 40;
     }
 
-    .editor-toolbar-actions {
+    .editor-toolbar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .editor-toolbar-primary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .editor-toolbar-secondary {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--admin-border);
+    }
+
+    .editor-section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--admin-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .editor-sec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--admin-border);
+      background: #FAF8FC;
+      color: var(--admin-text-main);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .editor-sec-pill:hover {
+      border-color: var(--admin-purple);
+      background: var(--admin-lilac-light);
+      color: var(--admin-purple-dark);
+    }
+
+    .editor-sec-pill.active {
+      background: var(--admin-purple-dark);
+      border-color: var(--admin-purple-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(109, 70, 150, 0.28);
     }
 
     .editor-status-pill {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 12px;
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
       border-radius: 999px;
       background: var(--admin-lilac-light);
       color: var(--admin-purple-dark);
@@ -598,11 +656,11 @@
 
     .editor-section-card {
       background: #FFFFFF;
-      border: 1px solid var(--admin-border);
-      border-radius: 16px;
-      padding: 22px 24px;
+      border: 1.5px solid var(--admin-border);
+      border-radius: 18px;
+      padding: 24px 24px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 4px 18px rgba(123, 92, 150, 0.05);
     }
 
     .editor-section-head {
@@ -611,28 +669,47 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--admin-border);
     }
 
     .editor-section-title {
       font-family: var(--font-serif-display);
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       color: var(--admin-purple-dark);
       margin: 0;
     }
 
     .editor-section-sub {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--admin-text-muted);
-      margin: 2px 0 0;
+      margin: 3px 0 0;
     }
 
     .editor-grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
+    }
+
+    .editor-grid-3-icon {
+      display: grid;
+      grid-template-columns: 88px 1fr 1fr;
+      gap: 12px;
+    }
+
+    .editor-grid-2-icon {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+    }
+
+    .editor-food-dish-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr auto;
+      gap: 10px;
+      align-items: end;
     }
 
     .editor-field {
@@ -643,10 +720,10 @@
     }
 
     .editor-field label {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: var(--admin-text-muted);
     }
 
@@ -667,7 +744,7 @@
     }
 
     .editor-textarea {
-      min-height: 70px;
+      min-height: 68px;
       resize: vertical;
     }
 
@@ -681,31 +758,38 @@
     .editor-repeater-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .editor-repeater-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
     }
 
     .editor-item-box {
       background: #FAF8FC;
-      border: 1px solid var(--admin-border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border: 1.5px solid var(--admin-border);
+      border-radius: 14px;
+      padding: 16px 16px;
     }
 
     .editor-item-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .editor-item-num {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--admin-purple-dark);
       background: var(--admin-lilac-light);
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
 
@@ -719,7 +803,7 @@
       background: #FFFFFF;
       border: 1px solid var(--admin-border);
       border-radius: 8px;
-      padding: 4px 9px;
+      padding: 5px 10px;
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
@@ -740,8 +824,8 @@
     .editor-sublist {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 10px;
+      margin-top: 12px;
       padding-left: 12px;
       border-left: 3px solid var(--admin-lilac-light);
     }
@@ -749,11 +833,44 @@
     .editor-checkbox-row {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
+      gap: 6px;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--admin-text-main);
       cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .editor-toolbar {
+        position: static;
+      }
+      .admin-top-nav {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .admin-content {
+        padding: 18px 14px 48px;
+      }
+      .editor-section-card {
+        padding: 18px 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .editor-repeater-grid,
+      .editor-grid-3-icon,
+      .editor-grid-2-icon,
+      .editor-food-dish-row {
+        grid-template-columns: 1fr;
+      }
+      .editor-toolbar-primary,
+      .editor-toolbar-secondary {
+        width: 100%;
+      }
+      #edPublishSecretInput {
+        width: 100% !important;
+      }
     }
   </style>
 </head>
@@ -1018,29 +1135,44 @@
 
       <section id="viewWeddingEditor" style="display: none;">
         <div class="editor-toolbar">
-          <div>
-            <strong style="color: var(--admin-purple-dark); font-size: 1rem;">Wedding Day Live Editor (Netlify Blobs)</strong>
-            <div style="margin-top: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span class="editor-status-pill" id="editorStatusPill">Loading live config...</span>
-              <span style="font-size: 0.8rem; color: var(--admin-text-muted);">Edit Wi-Fi, charging stations, food, schedule &amp; instructions, then click <strong>Publish Live</strong> to update all guests instantly.</span>
+          <div class="editor-toolbar-top">
+            <div>
+              <strong style="color: var(--admin-purple-dark); font-size: 1.05rem;">🛠️ Wedding Day Live Editor</strong>
+              <div style="margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="editor-status-pill" id="editorStatusPill">Loading live config...</span>
+                <span style="font-size: 0.82rem; color: var(--admin-text-muted);">Pick a section below, edit, and click <strong>Publish Live</strong> to update all guests.</span>
+              </div>
+            </div>
+            <div class="editor-toolbar-primary">
+              <button type="button" class="btn-admin btn-admin-primary" id="edPublishLiveBtn">🚀 Publish Live to All Guests</button>
+              <a href="index.html" target="_blank" class="btn-admin btn-admin-outline" style="text-decoration:none;">👁️ View Live Page ↗</a>
             </div>
           </div>
-          <div class="editor-toolbar-actions">
-            <input type="password" id="edPublishSecretInput" class="editor-input" style="width: 190px; padding: 7px 10px; font-size: 0.82rem;" placeholder="Admin / Publish secret" title="Matches WEDDING_ADMIN_SECRET (or your dashboard password)">
-            <button type="button" class="btn-admin btn-admin-primary" id="edPublishLiveBtn">🚀 Publish Live to All Guests</button>
+
+          <div class="editor-toolbar-secondary">
+            <input type="password" id="edPublishSecretInput" class="editor-input" style="width: 195px; padding: 7px 10px; font-size: 0.82rem;" placeholder="Admin / Publish secret" title="Matches WEDDING_ADMIN_SECRET (or your dashboard password)">
             <button type="button" class="btn-admin btn-admin-outline" id="edSavePreviewBtn">💾 Local Preview</button>
             <button type="button" class="btn-admin btn-admin-outline" id="edDownloadJsonBtn">⬇️ Export JSON</button>
             <label class="btn-admin btn-admin-outline" style="cursor: pointer;">
               <span>📂 Import JSON</span>
               <input type="file" id="edImportJsonInput" accept=".json,application/json" style="display:none;">
             </label>
-            <a href="index.html" target="_blank" class="btn-admin btn-admin-outline" style="text-decoration:none;">👁️ View Live Page ↗</a>
             <button type="button" class="btn-admin btn-admin-danger" id="edResetBtn">↺ Reset to Default</button>
           </div>
         </div>
 
+        <nav class="editor-section-bar" id="editorSectionBar" aria-label="Choose section to edit">
+          <button type="button" class="editor-sec-pill active" data-ed-sec="wifi">📶 Wi-Fi &amp; Charging</button>
+          <button type="button" class="editor-sec-pill" data-ed-sec="hero">👋 Greeting &amp; Essentials</button>
+          <button type="button" class="editor-sec-pill" data-ed-sec="instructions">📋 Instructions</button>
+          <button type="button" class="editor-sec-pill" data-ed-sec="program">📜 Procession &amp; Program</button>
+          <button type="button" class="editor-sec-pill" data-ed-sec="food">🍽️ Food &amp; Drinks</button>
+          <button type="button" class="editor-sec-pill" data-ed-sec="directions">📍 Directions &amp; Stops</button>
+          <button type="button" class="editor-sec-pill" data-ed-sec="all">🗂️ Show All</button>
+        </nav>
+
         <!-- 1. Wi-Fi, Photos & Charging / Facilities -->
-        <div class="editor-section-card">
+        <div class="editor-section-card" data-ed-section="wifi">
           <div class="editor-section-head">
             <div>
               <h2 class="editor-section-title">1. Guest Wi-Fi, Charging Stations &amp; On-Site Comforts</h2>
@@ -1105,11 +1237,11 @@
             </div>
             <button type="button" class="btn-admin btn-admin-outline" id="edAddFacilityBtn">+ Add Facility / Station</button>
           </div>
-          <div class="editor-repeater-list" id="edFacilitiesList"></div>
+          <div class="editor-repeater-grid" id="edFacilitiesList"></div>
         </div>
 
         <!-- 2. Announcement, Hero & Essentials Strip -->
-        <div class="editor-section-card">
+        <div class="editor-section-card" data-ed-section="hero">
           <div class="editor-section-head">
             <div>
               <h2 class="editor-section-title">2. Welcome Greeting, Announcement &amp; Essentials Strip</h2>
@@ -1164,11 +1296,11 @@
             <strong style="color: var(--admin-purple-dark);">At-a-Glance Essentials Strip</strong>
             <button type="button" class="btn-admin btn-admin-outline" id="edAddEssentialBtn">+ Add Essential</button>
           </div>
-          <div class="editor-repeater-list" id="edEssentialsList"></div>
+          <div class="editor-repeater-grid" id="edEssentialsList"></div>
         </div>
 
         <!-- 3. Guest Instructions & Etiquette -->
-        <div class="editor-section-card">
+        <div class="editor-section-card" data-ed-section="instructions">
           <div class="editor-section-head">
             <div>
               <h2 class="editor-section-title">3. Guest Instructions &amp; Etiquette Cards</h2>
@@ -1176,11 +1308,11 @@
             </div>
             <button type="button" class="btn-admin btn-admin-outline" id="edAddInstructionBtn">+ Add Instruction Card</button>
           </div>
-          <div class="editor-repeater-list" id="edInstructionsList"></div>
+          <div class="editor-repeater-grid" id="edInstructionsList"></div>
         </div>
 
         <!-- 4. Order of Procession & Program Schedule -->
-        <div class="editor-section-card">
+        <div class="editor-section-card" data-ed-section="program">
           <div class="editor-section-head">
             <div>
               <h2 class="editor-section-title">4. Order of Procession &amp; Today's Program</h2>
@@ -1207,7 +1339,7 @@
             <strong style="color: var(--admin-purple-dark);">Procession Steps</strong>
             <button type="button" class="btn-admin btn-admin-outline" id="edAddProcStepBtn">+ Add Procession Step</button>
           </div>
-          <div class="editor-repeater-list" id="edProcStepsList"></div>
+          <div class="editor-repeater-grid" id="edProcStepsList"></div>
 
           <hr style="margin: 22px 0; border: none; border-top: 1px solid var(--admin-border);">
 
@@ -1223,7 +1355,7 @@
         </div>
 
         <!-- 5. Food, Drinks & Banquet Menu -->
-        <div class="editor-section-card">
+        <div class="editor-section-card" data-ed-section="food">
           <div class="editor-section-head">
             <div>
               <h2 class="editor-section-title">5. Food, Drinks &amp; Banquet Menu</h2>
@@ -1235,7 +1367,7 @@
         </div>
 
         <!-- 6. Directions & Wayfinding -->
-        <div class="editor-section-card">
+        <div class="editor-section-card" data-ed-section="directions">
           <div class="editor-section-head">
             <div>
               <h2 class="editor-section-title">6. Directions &amp; Grounds Wayfinding</h2>
@@ -1268,7 +1400,7 @@
             <strong style="color: var(--admin-purple-dark);">Once You Arrive: Wayfinding Steps</strong>
             <button type="button" class="btn-admin btn-admin-outline" id="edAddWayfindingBtn">+ Add Wayfinding Step</button>
           </div>
-          <div class="editor-repeater-list" id="edWayfindingList"></div>
+          <div class="editor-repeater-grid" id="edWayfindingList"></div>
         </div>
       </section>
 
@@ -1753,9 +1885,12 @@
 
       refreshBtn.addEventListener('click', () => {
         refreshBtn.style.opacity = '0.5';
-        loadAllData().finally(() => {
-          setTimeout(() => { refreshBtn.style.opacity = '1'; }, 300);
-        });
+        loadAllData();
+        if (editorInitialized && viewWeddingEditor && viewWeddingEditor.style.display !== 'none' && !localStorage.getItem(CONFIG_STORAGE_KEY)) {
+          editorInitialized = false;
+          initWeddingDayEditor();
+        }
+        setTimeout(() => { refreshBtn.style.opacity = '1'; }, 300);
       });
 
       setInterval(() => {
@@ -2014,7 +2149,7 @@
                 <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
               </div>
             </div>
-            <div class="editor-grid-2" style="grid-template-columns: 90px 1fr 1fr;">
+            <div class="editor-grid-3-icon">
               <div class="editor-field" style="margin-bottom:0;">
                 <label>Icon</label>
                 <input type="text" class="editor-input" data-key="icon" value="${escapeHtml(item.icon || '')}">
@@ -2046,7 +2181,7 @@
                 <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
               </div>
             </div>
-            <div class="editor-grid-2" style="grid-template-columns: 90px 1fr;">
+            <div class="editor-grid-2-icon">
               <div class="editor-field">
                 <label>Icon</label>
                 <input type="text" class="editor-input" data-key="icon" value="${escapeHtml(item.icon || '')}">
@@ -2176,13 +2311,13 @@
               </div>
               <div class="editor-sublist">
                 ${items.map((dish, dIdx) => `
-                  <div class="editor-grid-2" style="grid-template-columns: 1fr 1.6fr auto; align-items: end;" data-didx="${dIdx}">
+                  <div class="editor-food-dish-row" data-didx="${dIdx}">
                     <div class="editor-field" style="margin-bottom:0;">
                       <label>Course / Category</label>
                       <input type="text" class="editor-input food-dish-field" data-dkey="label" value="${escapeHtml(dish.label || '')}">
                     </div>
                     <div class="editor-field" style="margin-bottom:0;">
-                      <label>Dishes / Details</label>
+                      <label>Dishes (comma separated)</label>
                       <input type="text" class="editor-input food-dish-field" data-dkey="detail" value="${escapeHtml(dish.detail || '')}">
                     </div>
                     <button type="button" class="editor-mini-btn danger food-dish-del" style="height:38px;">✕</button>
@@ -2298,10 +2433,27 @@
         });
       }
 
+      function showEditorSection(sec) {
+        document.querySelectorAll('#editorSectionBar .editor-sec-pill').forEach(p => {
+          p.classList.toggle('active', p.getAttribute('data-ed-sec') === sec);
+        });
+        document.querySelectorAll('#viewWeddingEditor .editor-section-card[data-ed-section]').forEach(card => {
+          const cardSec = card.getAttribute('data-ed-section');
+          card.style.display = (sec === 'all' || cardSec === sec) ? 'block' : 'none';
+        });
+      }
+
       let editorEventsBound = false;
       function bindEditorEvents() {
         if (editorEventsBound) return;
         editorEventsBound = true;
+
+        showEditorSection('wifi');
+        document.querySelectorAll('#editorSectionBar .editor-sec-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            showEditorSection(pill.getAttribute('data-ed-sec'));
+          });
+        });
 
         document.getElementById('edAddFacilityBtn').addEventListener('click', () => {
           editorConfig.facilities.push({ label: 'New Station', detail: '' });
