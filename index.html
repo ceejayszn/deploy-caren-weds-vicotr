@@ -37,7 +37,7 @@
 
   <link rel="preload" as="image" href="assets/media/web_KAY.webp" type="image/webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="styles.css?v=20261215b">
+  <link rel="stylesheet" href="styles.css?v=20261215c">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
 
@@ -924,7 +924,25 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261215b" defer></script>
+  <div class="welcome-popup-backdrop" id="welcomeMusicPopup" role="dialog" aria-modal="true" aria-labelledby="welcomePopupTitle" style="display:none;">
+    <div class="welcome-popup-card">
+      <div class="welcome-popup-avatar">
+        <img src="assets/media/web_KAY.webp" alt="Victor &amp; Carren">
+      </div>
+      <div class="welcome-popup-monogram">V &amp; C</div>
+      <h2 class="welcome-popup-title" id="welcomePopupTitle">Welcome to Our Wedding 💕</h2>
+      <p class="welcome-popup-date">Wednesday, 16 December 2026 • Nakuru</p>
+      <p class="welcome-popup-msg">
+        Thank you for celebrating this joyful day with us! Tap below to enter the wedding guide with music.
+      </p>
+      <button type="button" class="btn btn-primary btn-large welcome-popup-btn" id="welcomePopupBtn">
+        <span>Thank You</span>
+        <span aria-hidden="true">🎶</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js?v=20261215c" defer></script>
 </body>
 
 </html>

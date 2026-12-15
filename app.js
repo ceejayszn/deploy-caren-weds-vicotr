@@ -24,6 +24,40 @@
       btn.setAttribute('aria-label', playing ? 'Pause ambient music' : 'Play ambient music');
     }
 
+    let unlockBound = false;
+
+    function cleanupListeners() {
+      if (!unlockBound) return;
+      unlockBound = false;
+      window.removeEventListener('click', unlock, true);
+      window.removeEventListener('touchstart', unlock, true);
+      window.removeEventListener('pointerdown', unlock, true);
+      window.removeEventListener('scroll', unlock, true);
+      window.removeEventListener('keydown', unlock, true);
+    }
+
+    function unlock(e) {
+      if (sessionStorage.getItem(AUDIO_KEY) === 'false') return;
+      const btn = document.getElementById('audioToggleBtn');
+      if (e && btn && btn.contains(e.target)) return;
+      audio.volume = 0.55;
+      audio.play().then(() => {
+        syncBtn(true);
+        sessionStorage.setItem(AUDIO_KEY, 'true');
+        cleanupListeners();
+      }).catch(() => {});
+    }
+
+    function bindUnlockListeners() {
+      if (unlockBound) return;
+      unlockBound = true;
+      window.addEventListener('click', unlock, true);
+      window.addEventListener('touchstart', unlock, true);
+      window.addEventListener('pointerdown', unlock, true);
+      window.addEventListener('scroll', unlock, true);
+      window.addEventListener('keydown', unlock, true);
+    }
+
     function tryPlay() {
       if (sessionStorage.getItem(AUDIO_KEY) === 'false') return;
       audio.volume = 0.55;
@@ -32,34 +66,55 @@
         p.then(() => {
           syncBtn(true);
           sessionStorage.setItem(AUDIO_KEY, 'true');
+          cleanupListeners();
         }).catch(() => {
-
           syncBtn(false);
-          const unlock = () => {
-            if (sessionStorage.getItem(AUDIO_KEY) === 'false') return;
-            audio.volume = 0.55;
-            audio.play().then(() => {
-              syncBtn(true);
-              sessionStorage.setItem(AUDIO_KEY, 'true');
-              cleanupListeners();
-            }).catch(() => {});
-          };
-
-          function cleanupListeners() {
-            window.removeEventListener('click', unlock, true);
-            window.removeEventListener('touchstart', unlock, true);
-            window.removeEventListener('pointerdown', unlock, true);
-            window.removeEventListener('scroll', unlock, true);
-            window.removeEventListener('keydown', unlock, true);
-          }
-
-          window.addEventListener('click', unlock, true);
-          window.addEventListener('touchstart', unlock, true);
-          window.addEventListener('pointerdown', unlock, true);
-          window.addEventListener('scroll', unlock, true);
-          window.addEventListener('keydown', unlock, true);
+          bindUnlockListeners();
         });
       }
+    }
+
+    function setupWelcomePopup() {
+      const popup = document.getElementById('welcomeMusicPopup');
+      const thankYouBtn = document.getElementById('welcomePopupBtn');
+      if (!popup || !thankYouBtn) return;
+
+      if (sessionStorage.getItem('vc_welcome_entered') === '1') {
+        popup.style.display = 'none';
+        return;
+      }
+
+      popup.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        popup.classList.add('open');
+      });
+
+      function dismissAndPlay() {
+        sessionStorage.setItem('vc_welcome_entered', '1');
+        sessionStorage.setItem(AUDIO_KEY, 'true');
+        cleanupListeners();
+        audio.volume = 0.55;
+        const p = audio.play();
+        if (p !== undefined) {
+          p.then(() => syncBtn(true)).catch(() => syncBtn(false));
+        }
+        popup.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          popup.style.display = 'none';
+        }, 340);
+      }
+
+      thankYouBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dismissAndPlay();
+      });
+
+      popup.addEventListener('click', (e) => {
+        if (e.target === popup) dismissAndPlay();
+      });
     }
 
     function restoreAndPlay() {
@@ -116,9 +171,13 @@
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', setupToggleBtn);
+      document.addEventListener('DOMContentLoaded', () => {
+        setupToggleBtn();
+        setupWelcomePopup();
+      });
     } else {
       setupToggleBtn();
+      setupWelcomePopup();
     }
   })();
 
