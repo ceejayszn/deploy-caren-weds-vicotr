@@ -1,0 +1,24 @@
+# Netlify Redirects File
+/welcome            /index.html            200
+/guide              /index.html            200
+/home               /wedding.html          200
+/wedding            /wedding.html          200
+/our-story          /our-story.html        200
+/location           /location.html         200
+/schedule           /location.html         200
+/photos             /photos.html           200
+/gallery            /photos.html           200
+/rsvp               /rsvp.html             200
+/financial-relief   /financial-relief.html 200
+/relief             /financial-relief.html 200
+/gift               /financial-relief.html 200
+/admin              /admin.html            200
+
+# Protect server & config files
+/wedding-day-config.json  /wedding-day-config.json  200
+/netlify/*          /404.html              404
+/netlify.toml       /404.html              404
+/data/*             /404.html              404
+/config.php         /404.html              404
+/*.json             /404.html              404
+

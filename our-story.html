@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Our Story | Kay weds' Victor 💕</title>
+  <meta name="title" content="Our Story | Kay weds' Victor 💕">
+  <meta name="description" content="From late-night talks to a forever promise — discover Victor &amp; Carren's love story.">
+  <meta name="theme-color" content="#6D4696">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kay weds' Victor 💕">
+  <meta property="og:title" content="Our Story | Kay weds' Victor 💕">
+  <meta property="og:description" content="From late-night talks to a forever promise — discover Victor &amp; Carren's love story.">
+  <meta property="og:image" content="/assets/media/og_preview.jpg">
+  <meta property="og:image:secure_url" content="/assets/media/og_preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Victor &amp; Carren's Love Story">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Our Story | Kay weds' Victor 💕">
+  <meta name="twitter:description" content="From late-night talks to a forever promise — discover Victor &amp; Carren's love story.">
+  <meta name="twitter:image" content="/assets/media/og_preview.jpg">
+
+  <link rel="image_src" href="/assets/media/og_preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+
+  <audio id="bgAudio" loop preload="none" style="display:none;">
+    <source src="assets/media/uro_uro_ambient.mp3" type="audio/mpeg">
+  </audio>
+</head>
+<body class="page-our-story">
+
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <aside class="announcement-bar" id="announcement-bar">
+    <div class="announcement-content">
+      <span class="announcement-text">
+        ✨ Save the Date: <strong>Wednesday, 16 December 2026</strong> • Vic &amp; Carren's Wedding
+      </span>
+      <div class="header-actions">
+        <button type="button" class="audio-btn" id="audioToggleBtn" title="Play romantic ambient music">
+          <svg class="audio-icon audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg class="audio-icon audio-icon-playing" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span class="audio-label">Music</span>
+        </button>
+        <button type="button" class="petals-toggle-btn" id="petalsToggleBtn" title="Toggle falling purple leaves" aria-label="Toggle falling purple leaves">&#x1F343; Leaves</button>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-monogram">V &amp; C</span>
+        <span class="brand-title">Kay weds' Vic💕</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Welcome</a></li>
+          <li><a href="wedding.html" class="nav-link">Home</a></li>
+          <li><a href="our-story.html" class="nav-link active">Our Story</a></li>
+          <li><a href="location.html" class="nav-link">Location &amp; Schedule</a></li>
+          <li><a href="photos.html" class="nav-link">Photos</a></li>
+          <li><a href="rsvp.html" class="nav-link nav-rsvp-btn">RSVP</a></li>
+          <li><a href="financial-relief.html" class="nav-link">Financial Relief</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="page-banner-content">
+        <span class="section-eyebrow">The Journey</span>
+        <h1 class="page-banner-title">Our Story</h1>
+        <div class="flourish-divider">
+          <span class="flourish-line"></span>
+          <span class="flourish-icon">❦</span>
+          <span class="flourish-line"></span>
+        </div>
+        <p class="page-banner-subtitle">
+          From a casual friendship to soulmates for eternity. Here is how our paths crossed, tangled, and grew into a lifelong promise.
+        </p>
+      </div>
+    </section>
+
+    <section class="section story-page-content">
+      <div class="section-container">
+
+        <div class="story-chapter prologue-chapter">
+          <div class="chapter-media childhood-media-grid">
+            <div class="childhood-card">
+              <img src="assets/media/baby_vic.avif" alt="Young Victor with his puppy" class="chapter-img" onerror="this.onerror=null;this.src='assets/media/baby_vic.jpg';">
+              <span class="childhood-caption">Little Victor 🐾</span>
+            </div>
+            <div class="childhood-card">
+              <img src="assets/media/baby_carren.avif" alt="Young Carren with floral denim" class="chapter-img" onerror="this.onerror=null;this.src='assets/media/baby_carren.jpg';">
+              <span class="childhood-caption">Little Carren 🌸</span>
+            </div>
+            <div class="chapter-badge">Prologue • Childhood Roots</div>
+          </div>
+          <div class="chapter-text">
+            <span class="chapter-number">✦</span>
+            <h2 class="chapter-title">Where It All Began</h2>
+            <h3 class="chapter-subtitle">Two Beautiful Souls, Growing Toward One Destiny</h3>
+            <p>
+              Long before our paths intersected, two adventurous spirits were growing up miles apart. Victor—always adventurous, playful, and kind-hearted, holding tight to puppies and embracing every outdoor discovery; and Carren—poised, sweet, with an unmistakable radiant smile and a heart filled with warmth.
+            </p>
+            <p>
+              When we met years later and traded childhood stories, we laughed realizing how every single road, early memory, and lesson of growing up was quietly preparing us for each other.
+            </p>
+            <blockquote class="chapter-quote">
+              “Every memory and every step of growing up led us directly into each other's arms.”
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="story-chapter">
+          <div class="chapter-media childhood-media-grid">
+            <div class="childhood-card">
+              <img src="assets/media/throwback_vic_swag.jpg" alt="Young Victor lakeside swag pose" class="chapter-img">
+              <span class="childhood-caption">Vic's Swag Era 😎</span>
+            </div>
+            <div class="childhood-card">
+              <img src="assets/media/throwback_carren_pose.jpg" alt="Young Carren driveway model pose" class="chapter-img">
+              <span class="childhood-caption">Carren's Runway Era 💅</span>
+            </div>
+            <div class="chapter-badge">Interlude • The Glow-Up Era</div>
+          </div>
+          <div class="chapter-text">
+            <span class="chapter-number">✦</span>
+            <h2 class="chapter-title">The Swag &amp; Runway Era</h2>
+            <h3 class="chapter-subtitle">Confidence Level: 100% Unstoppable</h3>
+            <p>
+              Before destiny connected us, there was Victor by the lake—100% convinced he was Kenya's next rap icon with that immaculate lakeside hand pose—and Carren casually striking Paris Fashion Week poses right in the driveway just in case Vogue drove by! Safe to say, the confidence was already unmatched, even if neither of us knew who we were practicing for yet! 😂
+            </p>
+            <blockquote class="chapter-quote">
+              “Unmatched confidence, certified swag, and runway poses—destined for each other from day one!”
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="story-chapter">
+          <div class="chapter-media">
+            <img src="assets/media/facetime_call_spark.jpg" alt="Late night video calls and shared dreams" class="chapter-img">
+            <div class="chapter-badge">Chapter One • 2021</div>
+          </div>
+          <div class="chapter-text">
+            <span class="chapter-number">I</span>
+            <h2 class="chapter-title">The Spark &amp; Late-Night Calls</h2>
+            <h3 class="chapter-subtitle">August 2021 • Finding Home in Each Other</h3>
+            <p>
+              It began with an unexpected conversation that quickly turned into conversations neither of us ever wanted to end. Distance vanished behind glowing screens as late-night video calls stretched until 2 AM and 3 AM.
+            </p>
+            <p>
+              We traded childhood stories, dreams of the future, jokes that made our sides ache, and our deepest values. In Victor's easy humor and reassuring presence, Carren found comfort; in Carren's radiant smile and gentle grace, Victor saw his forever.
+            </p>
+            <blockquote class="chapter-quote">
+              “From those early hours talking on video until the screen went dim, I felt an inexplicable peace. Carren felt like home from day one.” — Victor
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="story-chapter reverse">
+          <div class="chapter-media">
+            <img src="assets/media/IMG-20261029-WA0012.jpg" alt="Savannah trails and quad biking" class="chapter-img">
+            <div class="chapter-badge">Chapter Two • 2022</div>
+          </div>
+          <div class="chapter-text">
+            <span class="chapter-number">II</span>
+            <h2 class="chapter-title">Savannah Trails &amp; Wild Adventures</h2>
+            <h3 class="chapter-subtitle">Exploring the Wild Heart of Kenya</h3>
+            <p>
+              Our relationship came alive in the open air. Helmets on, engines humming, we took off across the dirt trails of the savanna on quad bikes. We discovered that adventure isn't just about the places you visit—it's about the laughter in between.
+            </p>
+            <p>
+              Through dust clouds, acacia trees, and wide open Kenyan skies, we realized how effortlessly our spirits synchronized. We weren't just partners in love; we were co-pilots in every adventure life had to offer.
+            </p>
+            <blockquote class="chapter-quote">
+              “With Victor, every road is full of excitement. Even covered in dust after trail rides, there is nowhere else I'd rather be.” — Carren
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="story-chapter">
+          <div class="chapter-media">
+            <img src="assets/media/canyon_maasai_shuka_hands.jpg" alt="Canyon hike in Maasai Shuka holding hands" class="chapter-img">
+            <div class="chapter-badge">Chapter Three • 2023 - 2024</div>
+          </div>
+          <div class="chapter-text">
+            <span class="chapter-number">III</span>
+            <h2 class="chapter-title">Hand in Hand Through Every Terrain</h2>
+            <h3 class="chapter-subtitle">The Maasai Canyon Hike &amp; Unbreakable Trust</h3>
+            <p>
+              Draped in traditional vibrant red Maasai Shúkà and beadwork, we journeyed into the rocky canyon gorges. As we climbed the towering rock faces, Victor continually reached back, stretching out his hand to guide and steady Carren over every steep incline.
+            </p>
+            <p>
+              That trek became the living testament of our journey together: when the ground is uneven and the climb is steep, we hold tightly to each other, knowing we are stronger together than we could ever be alone.
+            </p>
+            <blockquote class="chapter-quote">
+              “He never let go of my hand once on that rocky climb. That's when I knew: whatever life brings, this is the man I want walking beside me.” — Carren
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="story-chapter reverse">
+          <div class="chapter-media">
+            <img src="assets/media/IMG-20261029-WA0017.jpg" alt="Family introduction under lilac arch" class="chapter-img">
+            <div class="chapter-badge">Chapter Four • 2025</div>
+          </div>
+          <div class="chapter-text">
+            <span class="chapter-number">IV</span>
+            <h2 class="chapter-title">Families Unite in Lilac Bloom</h2>
+            <h3 class="chapter-subtitle">A Sacred Introduction &amp; Generational Blessings</h3>
+            <p>
+              Under a magnificent floral arch blooming with soft lilac, violet, and lavender blossoms, our families gathered in celebration and unity. With Carren in radiant white and Victor in crisp blue, surrounded by elders, parents, and cherished siblings, our love was embraced and blessed.
+            </p>
+            <p>
+              It was an unforgettable day filled with cultural joy, hearty feasts, and tears of pride as two families officially became one.
+            </p>
+            <blockquote class="chapter-quote">
+              “Seeing our families hug and welcome one another with open arms beneath the lilac flowers was one of the most emotional moments of my life.” — Victor
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="story-chapter">
+          <div class="chapter-media">
+            <div class="video-player-wrapper" style="border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 9/12; max-height: 480px;">
+              <video playsinline controls preload="none" poster="assets/media/video_poster.webp" class="wedding-video-element">
+                <source src="assets/media/KMBQ1266.MP4" type="video/mp4">
+              </video>
+            </div>
+            <div class="chapter-badge">Chapter Five • Candid Motion</div>
+          </div>
+          <div class="chapter-text">
+            <span class="chapter-number">V</span>
+            <h2 class="chapter-title">Captured in Motion</h2>
+            <h3 class="chapter-subtitle">A Candid Glimpse into Our Rhythm</h3>
+            <p>
+              True love isn't just posed portraits—it's found in the spontaneous, in-between seconds: a quiet smile across a crowded marquee, shared laughter over the beat of music, and catching each other's eyes while everyone else is dancing.
+            </p>
+            <p>
+              Press play to experience a candid moment from our celebration marquee. Here is us: unfiltered, completely at ease, and counting down the days until we say "I do."
+            </p>
+            <blockquote class="chapter-quote">
+              “In the middle of all the noise and celebration, catching her eye and sharing a private smile is my favorite feeling in the world.” — Victor
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="story-chapter reverse">
+          <div class="chapter-media">
+            <img src="assets/media/proposal_ring.avif" alt="Victor holding Carren's hand with the proposal ring" class="chapter-img" onerror="this.onerror=null;this.src='assets/media/proposal_ring.jpg';">
+            <div class="chapter-badge">Chapter Six • The Proposal Ring 💍</div>
+          </div>
+          <div class="chapter-text">
+            <span class="chapter-number">VI</span>
+            <h2 class="chapter-title">She Said Yes &amp; Forever Begins</h2>
+            <h3 class="chapter-subtitle">Wednesday, 16 December 2026 • Infinite Green Events Garden, Nakuru</h3>
+            <p>
+              With tears of pure ecstasy, hands resting over a racing heart, and a sparkling ring upon Carren's finger, we sealed our promise to spend the rest of our days side by side.
+            </p>
+            <p>
+              Now, on Wednesday, 16 December 2026, we stand on the threshold of our wedding day. We cannot wait to share our vows, break bread, and dance into eternity surrounded by those we treasure most.
+            </p>
+            <div style="margin-top: 24px;">
+              <a href="rsvp.html" class="btn btn-primary">RSVP For Our Big Day</a>
+              <a href="photos.html" class="btn btn-outline" style="margin-left: 10px;">Explore Full Gallery</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section couple-qa-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">He Said, She Said</span>
+          <h2 class="section-title">Fun Facts &amp; Trivia</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">❦</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">A playful peek into who did what first in our relationship!</p>
+        </div>
+
+        <div class="qa-grid">
+          <div class="qa-card">
+            <div class="qa-q">Who said "I love you" first?</div>
+            <div class="qa-a">
+              <span class="qa-winner">Victor!</span>
+              <p>During a starlit walk after an anniversary dinner, Victor couldn't keep it to himself any longer.</p>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-q">Who is the better cook?</div>
+            <div class="qa-a">
+              <span class="qa-winner">Carren!</span>
+              <p>Though Victor makes a mean barbecue steak and breakfast omelet on weekends!</p>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-q">Who takes longer to get ready?</div>
+            <div class="qa-a">
+              <span class="qa-winner">It's a tie!</span>
+              <p>Carren spends time perfecting her outfit, while Victor agonizes over which shoes and watch to match.</p>
+            </div>
+          </div>
+
+          <div class="qa-card">
+            <div class="qa-q">Who is more likely to cry at the altar?</div>
+            <div class="qa-a">
+              <span class="qa-winner">Definitely Victor!</span>
+              <p>Victor insists it will just be "allergies", but we all know tears of joy are guaranteed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-monogram">V &amp; C</div>
+      <h3 class="footer-title">Kay weds' Victor💕</h3>
+      <p class="footer-quote">“There is no remedy for love but to love more.”</p>
+            <div class="footer-couple-socials">
+        <span class="couple-social-label">Follow our journey on Instagram</span>
+        <div class="couple-social-links">
+          <a href="https://www.instagram.com/bett._carren/" target="_blank" rel="noopener noreferrer" class="couple-social-badge" title="Carren on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_our_story_html_1" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_our_story_html_1)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+            <span>Carren @bett._carren</span>
+          </a>
+          <a href="https://www.instagram.com/vkorir_/" target="_blank" rel="noopener noreferrer" class="couple-social-badge" title="Victor on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_our_story_html_2" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_our_story_html_2)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+            <span>Victor @vkorir_</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Welcome</a>
+        <a href="wedding.html">Home</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="location.html">Location &amp; Schedule</a>
+        <a href="photos.html">Photos</a>
+        <a href="rsvp.html">RSVP</a>
+        <a href="financial-relief.html">Financial Relief</a>
+        <a href="admin.html" target="_blank" style="opacity: 0.75;" title="Wedding Admin Portal">Admin</a>
+      </div>
+      <div class="footer-bottom">
+        <p>Celebrating the wedding of Victor &amp; Carren • 16 December 2026</p>
+        <p class="withjoy-credit">Designed with Joy &amp; Elegance for Vic &amp; Carren 💕</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

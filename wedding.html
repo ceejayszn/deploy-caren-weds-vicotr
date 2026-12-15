@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kay weds' Victor 💕 | Vic &amp; Carren's Wedding</title>
+  <meta name="title" content="Kay weds' Victor 💕 | Vic &amp; Carren's Wedding">
+  <meta name="description" content="Vic &amp; Carren joyfully invite you to celebrate their wedding on Wednesday, 16 December 2026 at Infinite Green Events Garden, Nakuru. RSVP online today!">
+  <meta name="theme-color" content="#6D4696">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kay weds' Victor 💕">
+  <meta property="og:title" content="Kay weds' Victor 💕 | Vic &amp; Carren's Wedding">
+  <meta property="og:description" content="Vic &amp; Carren joyfully invite you to celebrate their wedding on Wednesday, 16 December 2026 at Infinite Green Events Garden, Nakuru. RSVP online today!">
+  <meta property="og:image" content="/assets/media/og_preview.jpg">
+  <meta property="og:image:secure_url" content="/assets/media/og_preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Victor &amp; Carren — Wedding Celebration | Wednesday, 16 December 2026">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kay weds' Victor 💕 | Vic &amp; Carren's Wedding">
+  <meta name="twitter:description" content="Vic &amp; Carren joyfully invite you to celebrate their wedding on Wednesday, 16 December 2026 at Infinite Green Events Garden, Nakuru. RSVP online today!">
+  <meta name="twitter:image" content="/assets/media/og_preview.jpg">
+  <meta name="twitter:image:alt" content="Victor &amp; Carren — Wedding Celebration | Wednesday, 16 December 2026">
+
+  <link rel="image_src" href="/assets/media/og_preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="preload" as="image" href="assets/media/web_KAY.webp" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+
+  <audio id="bgAudio" loop preload="none" style="display:none;">
+    <source src="assets/media/uro_uro_ambient.mp3" type="audio/mpeg">
+  </audio>
+</head>
+
+<body>
+
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <aside class="announcement-bar" id="announcement-bar">
+    <div class="announcement-content">
+      <span class="announcement-text">
+        ✨ Save the Date: <strong>Wednesday, 16 December 2026</strong> • Celebrate with Vic &amp; Carren
+      </span>
+      <div class="header-actions">
+        <button type="button" class="audio-btn" id="audioToggleBtn" title="Play romantic ambient music"
+          aria-label="Toggle ambient wedding melody">
+          <svg class="audio-icon audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <svg class="audio-icon audio-icon-playing" style="display:none;" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span class="audio-label">Music</span>
+        </button>
+        <button type="button" class="petals-toggle-btn" id="petalsToggleBtn" title="Toggle falling purple leaves" aria-label="Toggle falling purple leaves">&#x1F343; Leaves</button>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand" aria-label="Go to top">
+        <span class="brand-monogram">V &amp; C</span>
+        <span class="brand-title">Kay weds' Vic💕</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Welcome</a></li>
+          <li><a href="wedding.html" class="nav-link active">Home</a></li>
+          <li><a href="our-story.html" class="nav-link">Our Story</a></li>
+          <li><a href="location.html" class="nav-link">Location &amp; Schedule</a></li>
+          <li><a href="photos.html" class="nav-link">Photos</a></li>
+          <li><a href="rsvp.html" class="nav-link nav-rsvp-btn">RSVP</a></li>
+          <li><a href="financial-relief.html" class="nav-link">Financial Relief</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle navigation menu"
+        aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="hero" class="hero-section">
+      <div class="hero-backdrop-layer">
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-wrapper">
+        <div class="hero-card">
+
+          <div class="hero-couple-avatar-wrap">
+            <div class="hero-couple-frame">
+              <img src="assets/media/web_KAY.webp" alt="Vic & Carren" class="hero-couple-img" fetchpriority="high" decoding="sync">
+            </div>
+            <div class="hero-couple-glow"></div>
+          </div>
+
+          <div class="crest-container">
+            <svg class="floral-crest-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" />
+              <circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="1.8" />
+              <path d="M60 22 C45 38, 30 50, 60 70 C90 50, 75 38, 60 22 Z" fill="none" stroke="currentColor"
+                stroke-width="1.2" opacity="0.6" />
+              <text x="60" y="65" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="34"
+                fill="currentColor">V&amp;C</text>
+            </svg>
+          </div>
+
+          <span class="invite-badge">Party Invite</span>
+
+          <h2 class="couple-nickname">Kay weds' Victor💕</h2>
+          <h1 class="couple-formal-name">VIC &amp; CARREN</h1>
+
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">❦</span>
+            <span class="flourish-line"></span>
+          </div>
+
+          <p class="invite-lead">
+            joyfully invite you to celebrate their wedding<br>
+            <span class="invite-sublead">as they begin their beautiful journey of love, commitment, and forever.</span>
+          </p>
+
+          <div class="wedding-date-block">
+            <div class="date-eyebrow">SAVE OUR DATE</div>
+            <div class="date-main">WEDNESDAY, 16 DECEMBER 2026</div>
+            <div class="date-venue-preview">Nakuru • Infinite Green Events Garden</div>
+          </div>
+
+          <p class="invite-note">
+            “Your presence will make our special day even more meaningful as we celebrate the beginning of our happily
+            ever after.”
+          </p>
+
+          <div class="hero-social-pills">
+            <a href="https://www.instagram.com/bett._carren/" target="_blank" rel="noopener noreferrer" class="social-pill" title="Carren on Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_index_html_1" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_index_html_1)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+              <span>Carren @bett._carren</span>
+            </a>
+            <span class="social-pill-sep">•</span>
+            <a href="https://www.instagram.com/vkorir_/" target="_blank" rel="noopener noreferrer" class="social-pill" title="Victor on Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_index_html_2" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_index_html_2)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+              <span>Victor @vkorir_</span>
+            </a>
+          </div>
+
+          <div class="countdown-container" id="countdown">
+            <div class="countdown-card">
+              <span class="countdown-num" id="days">---</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="hours">--</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="minutes">--</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="seconds">--</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#rsvp" class="btn btn-primary">
+              <span>RSVP Now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-outline" id="calendarDownloadBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Add to Calendar</span>
+            </button>
+            <a href="#schedule" class="btn btn-ghost">View Schedule</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#our-story" class="scroll-down-indicator" aria-label="Scroll down to Our Story">
+        <span>Scroll to Explore</span>
+        <div class="mouse-icon">
+          <div class="mouse-wheel"></div>
+        </div>
+      </a>
+    </section>
+
+    <section id="our-story" class="section story-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Our Journey</span>
+          <h2 class="section-title">How It All Began</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">❧</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">
+            From late-night laughter and wild savanna trails to rocky climbs and a lifelong promise. Here is how our
+            hearts found their forever home.
+          </p>
+        </div>
+
+        <div class="story-timeline">
+
+          <article class="timeline-item reverse">
+            <div class="timeline-visual">
+              <div class="story-img-card childhood-card-duo">
+                <div class="duo-item">
+                  <img src="assets/media/baby_vic.avif" alt="Young Victor with his puppy" loading="lazy" onerror="this.onerror=null;this.src='assets/media/baby_vic.jpg';">
+                  <span class="duo-label">Victor 🐾</span>
+                </div>
+                <div class="duo-item">
+                  <img src="assets/media/baby_carren.avif" alt="Young Carren with sweet smile" loading="lazy" onerror="this.onerror=null;this.src='assets/media/baby_carren.jpg';">
+                  <span class="duo-label">Carren 🌸</span>
+                </div>
+                <span class="story-img-tag">Roots • Where It Began</span>
+              </div>
+            </div>
+            <div class="timeline-dot">
+              <span class="dot-inner">🌱</span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">Before We Met</span>
+              <h3 class="timeline-title">Two Roots, One Destiny</h3>
+              <p>
+                Growing up miles apart, Victor was the spirited boy always befriending puppies and embracing outdoor adventures, while Carren was the poised, graceful girl with a radiant smile. Little did they know their journeys were quietly leading toward each other.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-visual">
+              <div class="story-img-card childhood-card-duo">
+                <div class="duo-item">
+                  <img src="assets/media/throwback_vic_swag.jpg" alt="Young Victor throwing signs with lakeside swag" loading="lazy">
+                  <span class="duo-label">Vic's Swag Era 😎</span>
+                </div>
+                <div class="duo-item">
+                  <img src="assets/media/throwback_carren_pose.jpg" alt="Young Carren striking a driveway high-fashion model pose" loading="lazy">
+                  <span class="duo-label">Carren's Runway Era 💅</span>
+                </div>
+                <span class="story-img-tag">Throwback • The Glow-Up Years</span>
+              </div>
+            </div>
+            <div class="timeline-dot">
+              <span class="dot-inner">😎</span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">The Swag &amp; Runway Years</span>
+              <h3 class="timeline-title">Confidence Level: 100% Unstoppable</h3>
+              <p>
+                Before destiny connected us, there was Victor by the lake—100% convinced he was Kenya's next rap icon with that immaculate lakeside hand pose—and Carren casually striking Paris Fashion Week poses right in the driveway just in case Vogue drove by! Safe to say, the confidence was already unmatched, even if neither of us knew who we were practicing for yet! 😂
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-visual">
+              <div class="story-img-card">
+                <img src="assets/media/facetime_call_spark.jpg" alt="Late night video calls and endless laughs" loading="lazy">
+                <span class="story-img-tag">Chapter One • 2021</span>
+              </div>
+            </div>
+            <div class="timeline-dot">
+              <span class="dot-inner">✦</span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">August 2021</span>
+              <h3 class="timeline-title">The Spark &amp; Late-Night Talks</h3>
+              <p>
+                What began with an impromptu conversation quickly blossomed into countless late-night calls stretching
+                into the quiet 2 AM hours. Between belly laughs, sharing our deepest dreams, and finding peace in each
+                other's voices, we knew early on that something genuinely rare had begun.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reverse">
+            <div class="timeline-visual">
+              <div class="story-img-card">
+                <img src="assets/media/IMG-20261029-WA0012.jpg" alt="Savannah trails and quad biking adventures"
+                  loading="lazy">
+                <span class="story-img-tag">Adventure • 2022</span>
+              </div>
+            </div>
+            <div class="timeline-dot">
+              <span class="dot-inner">❦</span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">November 2022</span>
+              <h3 class="timeline-title">Savannah Trails &amp; Wild Spirits</h3>
+              <p>
+                Together, we took to the open trails—helmets strapped on, quad bikes roaring through the sunny African
+                savanna. We discovered that when we're together, every journey turns into an exhilarating adventure
+                filled with dust, wide smiles, and pure freedom.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-visual">
+              <div class="story-img-card">
+                <img src="assets/media/canyon_maasai_shuka_hands.jpg"
+                  alt="Climbing canyon boulders in Maasai Shuka holding hands" loading="lazy">
+                <span class="story-img-tag">Bonding • 2023</span>
+              </div>
+            </div>
+            <div class="timeline-dot">
+              <span class="dot-inner">⛰️</span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">August 2023</span>
+              <h3 class="timeline-title">Hand in Hand Over Every Terrain</h3>
+              <p>
+                Climbing rugged canyon boulders wrapped in vibrant traditional Maasai Shúkà, Victor always reached back
+                to hold Carren's hand, steadying every step. It became the living metaphor of our love: navigating
+                life's steepest paths side by side, never letting go.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reverse">
+            <div class="timeline-visual">
+              <div class="story-img-card">
+                <img src="assets/media/IMG-20261029-WA0017.jpg" alt="Family introduction under lilac floral arch"
+                  loading="lazy">
+                <span class="story-img-tag">Celebration • 2025</span>
+              </div>
+            </div>
+            <div class="timeline-dot">
+              <span class="dot-inner">🌸</span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">July 2025</span>
+              <h3 class="timeline-title">Families Unite in Lilac Bloom</h3>
+              <p>
+                Under an arch adorned with soft lilac and violet blossoms, our two families gathered to celebrate our
+                union. Leaning affectionately on each other with hearts overflowing, we received the blessings and love
+                of all those who shaped us.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-visual">
+              <div class="story-img-card">
+                <img src="assets/media/proposal_ring.avif" alt="Victor and Carren proposal ring hand in hand"
+                  loading="lazy" onerror="this.onerror=null;this.src='assets/media/proposal_ring.jpg';">
+                <span class="story-img-tag">She Said Yes! 💍 • 2025</span>
+              </div>
+            </div>
+            <div class="timeline-dot">
+              <span class="dot-inner">💍</span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">December 2025</span>
+              <h3 class="timeline-title">The Forever Promise</h3>
+              <p>
+                With his heart laid bare and a glistening ring in hand, Victor asked Carren for forever. Through happy
+                tears and an ecstatic embrace, Carren said the easiest and most joyous "YES!" of her life.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reverse">
+            <div class="timeline-visual">
+              <div class="story-img-card">
+                <img src="assets/media/the_big_day_awaits.jpg" alt="Victor and Carren studio portrait for our wedding day" loading="lazy">
+                <span class="story-img-tag">Forever Begins • 2026</span>
+              </div>
+            </div>
+            <div class="timeline-dot">
+              <span class="dot-inner">💕</span>
+            </div>
+            <div class="timeline-content">
+              <span class="timeline-date">16 December 2026</span>
+              <h3 class="timeline-title">The Big Day Awaits</h3>
+              <p>
+                Surrounded by our beloved family and dear friends at Infinite Green Events Garden in Kiamunyi, Nakuru, we will exchange
+                our sacred vows and seal our forever. We can't wait to dance the night away with you!
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section video-feature-section" id="moments-in-motion">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Captured in Motion</span>
+          <h2 class="section-title">Moments We Cherish</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">🎥</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">
+            A sweet, candid glimpse of our shared rhythm, joyful smiles, and the music that carries us into our wedding
+            day.
+          </p>
+        </div>
+
+        <div class="video-card-container">
+          <div class="video-card">
+            <div class="video-player-wrapper" style="border-radius: var(--radius-lg); overflow: hidden;">
+              <img src="assets/media/candid_celebration_joy.jpg" alt="Vic &amp; Carren • Joy in Every Beat" loading="lazy" style="width: 100%; height: auto; max-height: 560px; object-fit: cover; display: block; border-radius: var(--radius-lg);">
+            </div>
+            <div class="video-card-meta">
+              <span class="video-card-tag">✨ Candid Celebration</span>
+              <h3 class="video-card-title">Vic &amp; Carren • Joy in Every Beat</h3>
+              <p class="video-card-desc">
+                Surrounded by the warmth of family and music under the pavilion tent, relishing the moments that turn
+                ordinary days into memories for a lifetime.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule" class="section schedule-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Details &amp; Timing</span>
+          <h2 class="section-title">Location &amp; Schedule</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">❦</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Join us for a full day of love, celebration, and festive cheer. Here are the venue details and day's
+            timeline.
+          </p>
+        </div>
+
+        <div class="schedule-grid">
+
+          <div class="venue-card">
+            <div class="venue-header">
+              <span class="venue-tag">The Venue</span>
+              <h3 class="venue-name">Infinite Green Events Garden</h3>
+              <p class="venue-location">Wedding &amp; Event Grounds • Nakuru, Kenya</p>
+            </div>
+
+            <div class="venue-carousel" id="venueCarousel">
+              <div class="venue-carousel-track">
+                <div class="venue-carousel-slide active">
+                  <img src="assets/media/venue_infinite_marquee.jpg" alt="Infinite Green Events Garden Marquee Tent" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_1.jpg" alt="Infinite Green Events Garden - View 1" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_2.jpg" alt="Infinite Green Events Garden - View 2" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_3.jpg" alt="Infinite Green Events Garden - View 3" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_4.jpg" alt="Infinite Green Events Garden - View 4" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_5.jpg" alt="Infinite Green Events Garden - View 5" loading="lazy">
+                </div>
+              </div>
+              <button class="venue-carousel-btn prev" aria-label="Previous">&#8249;</button>
+              <button class="venue-carousel-btn next" aria-label="Next">&#8250;</button>
+              <div class="venue-carousel-dots">
+                <span class="dot active" data-idx="0"></span>
+                <span class="dot" data-idx="1"></span>
+                <span class="dot" data-idx="2"></span>
+                <span class="dot" data-idx="3"></span>
+                <span class="dot" data-idx="4"></span>
+                <span class="dot" data-idx="5"></span>
+              </div>
+            </div>
+
+            <div class="venue-thumbnails" aria-label="Infinite Green Events Garden photo previews">
+              <button type="button" class="venue-thumb active" data-idx="0" aria-label="Infinite Green Events Garden Marquee Tent">
+                <img src="assets/media/venue_infinite_marquee.jpg" alt="Infinite Green Events Garden Marquee Thumbnail" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="1" aria-label="Infinite Green Events Garden Photo 1">
+                <img src="assets/media/venue_infinite_1.jpg" alt="Infinite Green Events Garden Thumbnail 1" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="2" aria-label="Infinite Green Events Garden Photo 2">
+                <img src="assets/media/venue_infinite_2.jpg" alt="Infinite Green Events Garden Thumbnail 2" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="3" aria-label="Infinite Green Events Garden Photo 3">
+                <img src="assets/media/venue_infinite_3.jpg" alt="Infinite Green Events Garden Thumbnail 3" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="4" aria-label="Infinite Green Events Garden Photo 4">
+                <img src="assets/media/venue_infinite_4.jpg" alt="Infinite Green Events Garden Thumbnail 4" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="5" aria-label="Infinite Green Events Garden Photo 5">
+                <img src="assets/media/venue_infinite_5.jpg" alt="Infinite Green Events Garden Thumbnail 5" loading="lazy">
+              </button>
+            </div>
+            <div class="venue-features">
+              <div class="feature-item">
+                <span class="feature-icon">📍</span>
+                <div>
+                  <strong>Address &amp; Landmark</strong>
+                  <p>Located in Kiamunyi, Nakuru County, along the scenic Rift Valley.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">🚗</span>
+                <div>
+                  <strong>Guest Parking</strong>
+                  <p>Ample secure on-site parking available with security and valet assistance.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">👗</span>
+                <div>
+                  <strong>Dress Code</strong>
+                  <p>Pastel Elegance — think soft blush, sage green, powder blue, lilac, peach &amp; champagne tones. Avoid white &amp; black.</p>
+                </div>
+              </div>
+            </div>
+            <div class="venue-actions">
+              <a href="https://maps.app.goo.gl/vGDfag2cUTghA8px8" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-block">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Open in Google Maps</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="schedule-timeline-card">
+            <h3 class="schedule-title">Wednesday, 16 December 2026</h3>
+            <div class="events-list">
+              <div class="event-item">
+                <div class="event-time">10:00 AM</div>
+                <div class="event-details">
+                  <div class="event-badge ceremony-badge">Ceremony</div>
+                  <h4 class="event-name">Sacred Wedding Vows</h4>
+                  <p>The bridal procession, exchange of wedding rings, and declaration of marriage at the Garden
+                    Amphitheater.</p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">12:30 PM</div>
+                <div class="event-details">
+                  <div class="event-badge cocktails-badge">Cocktails &amp; Photos</div>
+                  <h4 class="event-name">Canapés, Toast &amp; Music</h4>
+                  <p>Refresh with signature bridal mocktails &amp; cocktails while mingling in the veranda and capturing
+                    photos with the couple.</p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">02:00 PM</div>
+                <div class="event-details">
+                  <div class="event-badge reception-badge">Reception</div>
+                  <h4 class="event-name">Banquet Feast &amp; Speeches</h4>
+                  <p>A lavish multi-course gourmet lunch, heartfelt toasts, parents' blessings, and joy-filled tributes.
+                  </p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">04:30 PM</div>
+                <div class="event-details">
+                  <div class="event-badge celebration-badge">Celebration</div>
+                  <h4 class="event-name">Cake Cutting &amp; First Dance</h4>
+                  <p>Savor the cutting of the wedding cake followed by the couple's first dance.</p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">05:30 PM – Late</div>
+                <div class="event-details">
+                  <div class="event-badge party-badge">After Party</div>
+                  <h4 class="event-name">Live DJ &amp; Dancing Under the Stars</h4>
+                  <p>Put on your dancing shoes as we celebrate late into the night with great tunes, laughter, and
+                    cheer.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="photos" class="section photos-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Memories</span>
+          <h2 class="section-title">Photo Gallery</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">❦</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">
+            A small collection of our favorite smiles, milestones, and moments together. Click any image to view in full
+            resolution.
+          </p>
+        </div>
+
+        <div class="gallery-filters" role="tablist">
+          <button type="button" class="filter-btn active" data-filter="all">All Photos</button>
+          <button type="button" class="filter-btn" data-filter="engagement">Engagement</button>
+          <button type="button" class="filter-btn" data-filter="moments">Special Moments</button>
+          <button type="button" class="filter-btn" data-filter="portraits">Portraits</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <figure class="gallery-item" data-category="portraits">
+            <img src="assets/media/web_KAY.webp" alt="Vic & Carren studio engagement portrait" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Vic &amp; Carren • Studio Engagement Portrait</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="engagement">
+            <img src="assets/media/IMG-20261029-WA0015.jpg" alt="Joyful laughter under lilac floral arch"
+              loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Joyful Laughter • Lilac Floral Arch</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="engagement">
+            <img src="assets/media/IMG-20261029-WA0016.jpg" alt="Carren showing engagement ring beside Victor under lilac arch"
+              loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">She Said Yes • Engagement Ring &amp; Warm Smiles</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="moments">
+            <img src="assets/media/IMG-20261029-WA0012.jpg" alt="Savannah safari quad biking" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Savannah Safari • Quad Biking Adventure</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="moments">
+            <img src="assets/media/IMG-20261029-WA0014.jpg" alt="Canyon trek in traditional Maasai Shuka"
+              loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Canyon Trek • In Traditional Maasai Shúkà</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="portraits">
+            <img src="assets/media/web_IMG_2407.webp" alt="Vic & Carren on the garden lawn" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Garden Estate • Gaze of Forever</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="portraits" data-video-src="assets/media/KMBQ1266.MP4">
+            <img src="assets/media/video_poster.webp" alt="Vic & Carren video memory" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">▶</span>
+              <figcaption class="gallery-caption">Celebration in Motion • Click to Watch Video</figcaption>
+            </div>
+          </figure>
+        </div>
+
+        <div style="margin-top: 36px; background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(246,238,252,0.95) 100%); border: 1.5px solid rgba(162,107,199,0.3); border-radius: 18px; padding: 22px 26px; text-align: center; box-shadow: 0 8px 30px rgba(107,33,90,0.06); max-width: 720px; margin-left: auto; margin-right: auto;">
+          <div style="font-size: 2.2rem; margin-bottom: 6px;">📁 📸</div>
+          <h3 style="font-family: var(--font-serif-display); font-size: 1.4rem; color: var(--color-charcoal); margin: 0 0 8px;">Official Wedding Photos Google Drive</h3>
+          <p style="color: var(--color-muted); font-size: 0.92rem; margin: 0 0 16px; line-height: 1.55;">
+            All high-resolution ceremony photos, reception memories, and guest snapshots will be safely uploaded and saved here. You can browse, download, and relive every moment!
+          </p>
+          <a href="https://drive.google.com/drive/folders/1bVJ2cBZz23jbCNaQt-KWlQE-VIDksk-Y?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 26px; font-weight: 600; text-decoration: none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+            <span>Open Wedding Photos Drive Folder ↗</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="rsvp" class="section rsvp-section">
+      <div class="section-container">
+        <div class="rsvp-card-wrapper">
+          <div class="rsvp-card">
+
+            <div class="rsvp-card-header">
+              <span class="rsvp-pill">RSVP</span>
+              <h2 class="rsvp-title">Kindly Respond</h2>
+              <p class="rsvp-subtitle">
+                Please confirm your attendance by <strong>15 November 2026</strong> so we can ensure personalized
+                arrangements and catering for your comfort.
+              </p>
+              <div class="flourish-divider">
+                <span class="flourish-line"></span>
+                <span class="flourish-icon">❦</span>
+                <span class="flourish-line"></span>
+              </div>
+            </div>
+
+            <form id="weddingRsvpForm" class="rsvp-form" name="wedding-rsvp" method="POST" data-netlify="true" netlify novalidate>
+              <input type="hidden" name="form-name" value="wedding-rsvp">
+
+              <div class="form-group">
+                <label for="guestName" class="form-label">
+                  What is your name? <span class="required-asterisk">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input type="text" id="guestName" name="guestName" class="form-input"
+                    placeholder="e.g. John Doe / Sarah Jenkins" required autocomplete="name">
+                  <span class="input-icon">👤</span>
+                </div>
+                <span class="form-error-msg" id="nameError">Please enter your name.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="guestPhone" class="form-label">
+                  What is your phone number? <span class="required-asterisk">*</span>
+                </label>
+                <div class="input-wrapper">
+                  <input type="tel" id="guestPhone" name="guestPhone" class="form-input"
+                    placeholder="e.g. +254 700 000 000" required autocomplete="tel">
+                  <span class="input-icon">📞</span>
+                </div>
+                <span class="form-error-msg" id="phoneError">Please enter a valid phone number.</span>
+              </div>
+
+              <div class="form-group">
+                <fieldset class="fieldset-group">
+                  <legend class="form-label">
+                    Will you attend? <span class="required-asterisk">*</span>
+                  </legend>
+
+                  <div class="radio-cards-grid">
+                    <label class="radio-card">
+                      <input type="radio" name="willAttend" value="Yes, I'll be there" required>
+                      <div class="radio-card-content">
+                        <span class="radio-emoji">🎉</span>
+                        <div class="radio-text-group">
+                          <strong>Yes, I'll be there</strong>
+                          <span>Delighted to celebrate with you!</span>
+                        </div>
+                        <span class="custom-radio-circle"></span>
+                      </div>
+                    </label>
+
+                    <label class="radio-card">
+                      <input type="radio" name="willAttend" value="Sorry, can't make it" required>
+                      <div class="radio-card-content">
+                        <span class="radio-emoji">💌</span>
+                        <div class="radio-text-group">
+                          <strong>Sorry, can't make it</strong>
+                          <span>Sending love and prayers from afar</span>
+                        </div>
+                        <span class="custom-radio-circle"></span>
+                      </div>
+                    </label>
+                  </div>
+                  <span class="form-error-msg" id="attendError">Please indicate whether you will attend.</span>
+                </fieldset>
+              </div>
+
+              <div class="form-group attending-details-group" id="attendingCountGroup" style="display:none;">
+                <label for="guestCount" class="form-label">
+                  How many of you are attending?
+                </label>
+                <div class="guest-counter-box">
+                  <div class="counter-control">
+                    <button type="button" class="counter-btn" id="decreaseGuestsBtn"
+                      aria-label="Decrease guest count">−</button>
+                    <input type="number" id="guestCount" name="guestCount" class="counter-input" value="1" min="1"
+                      max="10" readonly>
+                    <button type="button" class="counter-btn" id="increaseGuestsBtn"
+                      aria-label="Increase guest count">+</button>
+                  </div>
+                  <span class="counter-hint">Including yourself (maximum 10 per RSVP)</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="guestEmail" class="form-label">
+                  What is your email address?
+                </label>
+                <div class="input-wrapper">
+                  <input type="email" id="guestEmail" name="guestEmail" class="form-input"
+                    placeholder="e.g. yourname@example.com" autocomplete="email">
+                  <span class="input-icon">✉️</span>
+                </div>
+                <span class="input-helper-text">We'll send your wedding entry pass and updates here.</span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large btn-block" id="rsvpSubmitBtn">
+                  <span>Submit RSVP</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+
+            <div class="rsvp-success-box" id="rsvpSuccessBox" style="display: none;" role="alert">
+              <div class="success-icon-wrapper">
+                <span class="success-heart-icon">💖</span>
+              </div>
+              <h3 class="success-heading">RSVP Received with Gratitude!</h3>
+              <p class="success-message" id="successDetailMessage">
+                Thank you so much! Your response has been securely saved.
+              </p>
+
+              <div class="confirmation-ticket" id="confirmationTicket">
+                <div class="ticket-header">
+                  <span class="ticket-brand">Vic &amp; Carren's Wedding Pass</span>
+                  <span class="ticket-badge" id="ticketStatusBadge">Confirmed</span>
+                </div>
+                <div class="ticket-body">
+                  <div class="ticket-field">
+                    <span class="ticket-label">Guest Name</span>
+                    <strong class="ticket-value" id="ticketName">-</strong>
+                  </div>
+                  <div class="ticket-field">
+                    <span class="ticket-label">Attendance</span>
+                    <strong class="ticket-value" id="ticketAttendance">-</strong>
+                  </div>
+                  <div class="ticket-field">
+                    <span class="ticket-label">Party Size</span>
+                    <strong class="ticket-value" id="ticketGuests">1 Guest</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="success-actions">
+                <button type="button" class="btn btn-outline" id="downloadPassBtn">
+                  📥 Save Digital Invitation
+                </button>
+                <button type="button" class="btn btn-ghost" id="editRsvpBtn">
+                  ✏️ Edit RSVP
+                </button>
+              </div>
+            </div>
+
+            <div class="rsvp-footer-notes">
+              <p class="lock-note">🔒 Responses are stored securely. Need to make a change later? You can update anytime.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close image viewer">&times;</button>
+    <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="Previous photo">&#10094;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Enlarged photo" id="lightboxImg">
+      <video id="lightboxVideo" controls playsinline
+        style="display:none; max-width:90vw; max-height:80vh; border-radius:12px;"></video>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Next photo">&#10095;</button>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-monogram">V &amp; C</div>
+      <h3 class="footer-title">Kay weds' Victor💕</h3>
+      <p class="footer-quote">
+        “There is no remedy for love but to love more.”
+      </p>
+            <div class="footer-couple-socials">
+        <span class="couple-social-label">Follow our journey on Instagram</span>
+        <div class="couple-social-links">
+          <a href="https://www.instagram.com/bett._carren/" target="_blank" rel="noopener noreferrer" class="couple-social-badge" title="Carren on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_index_html_3" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_index_html_3)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+            <span>Carren @bett._carren</span>
+          </a>
+          <a href="https://www.instagram.com/vkorir_/" target="_blank" rel="noopener noreferrer" class="couple-social-badge" title="Victor on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_index_html_4" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_index_html_4)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+            <span>Victor @vkorir_</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Welcome</a>
+        <a href="wedding.html">Home</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="location.html">Location &amp; Schedule</a>
+        <a href="photos.html">Photos</a>
+        <a href="rsvp.html">RSVP</a>
+        <a href="financial-relief.html">Financial Relief</a>
+        <a href="admin.html" target="_blank" style="opacity: 0.75;" title="Wedding Admin Portal">Admin</a>
+      </div>
+      <div class="footer-bottom">
+        <p>Celebrating the wedding of Victor &amp; Carren • 16 December 2026</p>
+        <p class="withjoy-credit">Designed with Joy &amp; Elegance for Vic &amp; Carren 💕</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+
+  <script>
+(function () {
+    'use strict';
+    var STORAGE_KEY = 'vc_invite_opened';
+    var forceIntro = window.location.search.indexOf('intro=1') !== -1;
+    if (!forceIntro && localStorage.getItem(STORAGE_KEY)) return;
+
+    var css = `
+      #vc-ov {
+        position:fixed;inset:0;z-index:99999;
+        background:radial-gradient(ellipse at 50% 42%,#3b1278 0%,#180540 100%);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        overflow:hidden;
+      }
+      /* Twinkling star-field */
+      #vc-ov::before {
+        content:'';position:absolute;inset:0;pointer-events:none;
+        background-image:
+          radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 1px),
+          radial-gradient(circle,rgba(253,220,100,.7) 1px,transparent 1px),
+          radial-gradient(circle,rgba(255,255,255,.45) 1.5px,transparent 1.5px);
+        background-size:90px 90px,130px 130px,210px 210px;
+        background-position:12px 12px,55px 44px,105px 72px;
+        animation:vc-twinkle 4s ease-in-out infinite alternate;
+      }
+      @keyframes vc-twinkle{from{opacity:.25}to{opacity:1}}
+
+      /* Header */
+      #vc-ov-hd {
+        text-align:center;margin-bottom:1.6rem;z-index:1;
+        animation:vc-fadein .9s ease both;
+      }
+      @keyframes vc-fadein{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+      #vc-ov-hd p {
+        color:rgba(253,220,100,.75);letter-spacing:.22em;text-transform:uppercase;
+        font-size:clamp(.6rem,1.8vw,.75rem);
+        font-family:'Plus Jakarta Sans',sans-serif;margin:0 0 .4rem;
+      }
+      #vc-ov-hd h1 {
+        color:#fde68a;font-family:'Great Vibes',cursive;font-weight:400;
+        font-size:clamp(2rem,7vw,3rem);margin:0;
+        text-shadow:0 0 32px rgba(253,220,100,.55);
+      }
+
+      /* ── Envelope ── */
+      #vc-env-scene{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;}
+
+      #vc-env-body {
+        position:relative;
+        width:clamp(260px,78vw,360px);
+        height:clamp(165px,50vw,235px);
+        background:linear-gradient(145deg,#8b5cf6 0%,#7c3aed 42%,#6d28d9 100%);
+        border-radius:8px;
+        box-shadow:0 32px 90px rgba(0,0,0,.7),0 0 0 1.5px rgba(212,175,55,.3),
+                   inset 0 1px 0 rgba(255,255,255,.12);
+        animation:vc-fadein .9s .3s ease both;
+      }
+      /* V-fold lines */
+      #vc-env-body::before {
+        content:'';position:absolute;inset:0;border-radius:8px;overflow:hidden;
+        background:
+          linear-gradient(to bottom right,transparent 49%,rgba(255,255,255,.07) 49%,rgba(255,255,255,.07) 51%,transparent 51%),
+          linear-gradient(to bottom left ,transparent 49%,rgba(255,255,255,.07) 49%,rgba(255,255,255,.07) 51%,transparent 51%);
+        pointer-events:none;
+      }
+
+      /* ── Flap (triangle, opens on rotateX) ── */
+      #vc-flap {
+        position:absolute;top:0;left:0;right:0;height:56%;
+        transform-origin:top center;
+        transform:perspective(1000px) rotateX(0deg);
+        will-change:transform;z-index:3;
+      }
+      #vc-flap-face {
+        width:100%;height:100%;
+        background:linear-gradient(168deg,#9d6fe8 0%,#7c3aed 50%,#6b21d9 100%);
+        clip-path:polygon(0 0,50% 92%,100% 0);
+        position:absolute;top:0;left:0;
+        box-shadow:0 6px 24px rgba(0,0,0,.35);
+      }
+      /* Gold trim line on flap edge */
+      #vc-flap-trim {
+        width:100%;height:100%;
+        clip-path:polygon(
+          0 0,
+          2.5px 0,
+          50% calc(92% - 4px),
+          calc(100% - 2.5px) 0,
+          100% 0,
+          50% 92%
+        );
+        background:rgba(212,175,55,.55);
+        position:absolute;top:0;left:0;pointer-events:none;
+      }
+
+      /* ── Wax Seal ── */
+      #vc-seal {
+        position:absolute;
+        top:58%;left:50%;
+        transform:translate(-50%,-50%);
+        width:clamp(50px,13vw,66px);height:clamp(50px,13vw,66px);
+        background:radial-gradient(circle at 38% 32%,#fde68a,#d97706 60%,#b45309);
+        border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        font-family:'Cormorant Garamond',Georgia,serif;
+        font-size:clamp(.68rem,2.3vw,.88rem);font-weight:700;color:#3d1500;
+        letter-spacing:.06em;
+        box-shadow:0 4px 20px rgba(0,0,0,.55),0 0 0 2.5px rgba(212,175,55,.5),
+                   inset 0 1.5px 0 rgba(255,255,255,.4);
+        z-index:2;
+      }
+      #vc-seal::after{
+        content:'';position:absolute;inset:5px;border-radius:50%;
+        border:1px solid rgba(180,83,9,.5);
+      }
+
+      /* ── Ribbon wrap (draggable) ── */
+      #vc-ribbon {
+        display:flex;flex-direction:column;align-items:center;
+        cursor:grab;touch-action:none;
+        animation:vc-fadein .9s .5s ease both;
+      }
+      #vc-ribbon:active{cursor:grabbing;}
+
+      /* stem connecting envelope bottom to bow */
+      #vc-stem {
+        width:13px;height:22px;
+        background:linear-gradient(to right,#d97706,#fbbf24,#d97706);
+        box-shadow:0 2px 6px rgba(0,0,0,.35);
+      }
+
+      /* Bow */
+      #vc-bow{display:flex;align-items:center;position:relative;}
+      .vc-loop {
+        width:clamp(24px,7.5vw,34px);height:clamp(15px,4.5vw,21px);
+        background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 50%,#d97706 100%);
+        box-shadow:0 2px 8px rgba(0,0,0,.4);
+      }
+      .vc-loop.l{border-radius:50% 0 50% 0;transform:rotate(-38deg) translateX(5px);}
+      .vc-loop.r{border-radius:0 50% 0 50%;transform:rotate( 38deg) translateX(-5px);}
+      #vc-knot {
+        width:clamp(13px,4vw,17px);height:clamp(13px,4vw,17px);
+        background:radial-gradient(circle at 35% 35%,#fde68a,#d97706);
+        border-radius:50%;
+        box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4);
+        z-index:1;position:relative;
+      }
+
+      /* Ribbon tails */
+      #vc-tails{display:flex;gap:11px;align-items:flex-start;}
+      .vc-tail {
+        width:11px;border-radius:0 0 4px 4px;
+        background:linear-gradient(to bottom,#f59e0b,#d97706);
+        box-shadow:1px 2px 6px rgba(0,0,0,.35);position:relative;
+      }
+      .vc-tail:first-child{height:65px;}
+      .vc-tail:last-child {height:76px;}
+      /* V-cut ends */
+      .vc-tail::after{
+        content:'';display:block;
+        position:absolute;bottom:0;left:0;right:0;height:12px;
+        background:#b45309;
+        clip-path:polygon(0 0,50% 100%,100% 0);
+      }
+
+      /* Pull hint */
+      #vc-hint {
+        margin-top:1.6rem;z-index:1;
+        color:rgba(253,220,100,.7);
+        font-family:'Plus Jakarta Sans',sans-serif;
+        font-size:clamp(.62rem,1.9vw,.76rem);letter-spacing:.17em;text-transform:uppercase;
+        text-align:center;
+        animation:vc-hint-bob 2s ease-in-out infinite;
+        transition:opacity .3s;
+      }
+      @keyframes vc-hint-bob{
+        0%,100%{transform:translateY(0);opacity:.55}
+        50%{transform:translateY(6px);opacity:1}
+      }
+
+      /* Skip */
+      #vc-skip {
+        position:absolute;bottom:1.4rem;right:1.6rem;z-index:2;
+        color:rgba(255,255,255,.3);font-family:'Plus Jakarta Sans',sans-serif;
+        font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+        cursor:pointer;border:none;background:none;padding:4px 8px;
+        transition:color .2s;
+      }
+      #vc-skip:hover{color:rgba(255,255,255,.65);}
+
+      /* ── Split reveal halves ── */
+      .vc-half {
+        position:fixed;left:0;right:0;z-index:99998;
+        background:radial-gradient(ellipse at 50% 42%,#3b1278 0%,#180540 100%);
+        transition:transform .75s cubic-bezier(.76,0,.24,1);
+      }
+      #vc-half-t{top:0;height:50%;transform:translateY(0);}
+      #vc-half-b{top:50%;height:50%;transform:translateY(0);}
+    `;
+
+    var styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    var ov = document.createElement('div');
+    ov.id = 'vc-ov';
+    ov.innerHTML = `
+      <div id="vc-ov-hd">
+        <p>You have received a wedding invitation</p>
+        <h1>Victor &amp; Carren</h1>
+      </div>
+      <div id="vc-env-scene">
+        <div id="vc-env-body">
+          <div id="vc-flap">
+            <div id="vc-flap-face"></div>
+            <div id="vc-flap-trim"></div>
+          </div>
+          <div id="vc-seal">V&amp;C</div>
+        </div>
+        <div id="vc-ribbon">
+          <div id="vc-stem"></div>
+          <div id="vc-bow">
+            <div class="vc-loop l"></div>
+            <div id="vc-knot"></div>
+            <div class="vc-loop r"></div>
+          </div>
+          <div id="vc-tails">
+            <div class="vc-tail"></div>
+            <div class="vc-tail"></div>
+          </div>
+        </div>
+      </div>
+      <div id="vc-hint">✦ Pull the ribbon to open your invitation ✦</div>
+      <button id="vc-skip">Skip</button>
+    `;
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+
+    var flap    = document.getElementById('vc-flap');
+    var seal    = document.getElementById('vc-seal');
+    var ribbon  = document.getElementById('vc-ribbon');
+    var hint    = document.getElementById('vc-hint');
+    var skipBtn = document.getElementById('vc-skip');
+
+    var MAX_PULL = 170;
+    var dragging = false, startY = 0, pullPx = 0, done = false;
+
+    function getY(e) { return e.touches ? e.touches[0].clientY : e.clientY; }
+
+    function setProgress(p) {
+      p = Math.max(0, Math.min(1, p));
+      flap.style.transform = 'perspective(1000px) rotateX(' + (-p * 188) + 'deg)';
+      var sc = 1 - p * 0.55;
+      seal.style.transform  = 'translate(-50%,-50%) scale(' + sc + ')';
+      seal.style.opacity    = String(Math.max(0, 1 - p * 2));
+      ribbon.style.transform = 'translateY(' + (p * 58) + 'px)';
+      hint.style.opacity    = String(Math.max(0, 1 - p * 2.8));
+    }
+
+    function finish() {
+      if (done) return;
+      done = true;
+      flap.style.transition = 'transform .45s cubic-bezier(.4,0,.2,1)';
+      setProgress(1);
+
+      setTimeout(function () {
+        var ht = document.createElement('div');
+        ht.className = 'vc-half'; ht.id = 'vc-half-t';
+        var hb = document.createElement('div');
+        hb.className = 'vc-half'; hb.id = 'vc-half-b';
+        document.body.appendChild(ht);
+        document.body.appendChild(hb);
+        ov.style.visibility = 'hidden';
+
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            ht.style.transform = 'translateY(-100%)';
+            hb.style.transform = 'translateY(100%)';
+          });
+        });
+
+        setTimeout(function () {
+          ht.remove(); hb.remove(); ov.remove(); styleEl.remove();
+          document.body.style.overflow = '';
+          localStorage.setItem(STORAGE_KEY, '1');
+        }, 820);
+      }, 480);
+    }
+
+    function snapBack() {
+      flap.style.transition    = 'transform .38s ease-out';
+      ribbon.style.transition  = 'transform .38s ease-out';
+      hint.style.transition    = 'opacity .38s';
+      seal.style.transition    = 'transform .38s, opacity .38s';
+      setProgress(0);
+      setTimeout(function () {
+        flap.style.transition = ribbon.style.transition =
+        hint.style.transition = seal.style.transition = '';
+      }, 380);
+      dragging = false; pullPx = 0;
+    }
+
+    ribbon.addEventListener('mousedown', function (e) {
+      if (done) return; dragging = true; startY = getY(e); pullPx = 0;
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!dragging || done) return;
+      pullPx = Math.min(Math.max(0, getY(e) - startY), MAX_PULL);
+      setProgress(pullPx / MAX_PULL);
+      if (pullPx >= MAX_PULL * 0.86) { dragging = false; finish(); }
+    });
+    window.addEventListener('mouseup', function () {
+      if (done || !dragging) return;
+      if (pullPx >= MAX_PULL * 0.45) finish(); else snapBack();
+    });
+
+    ribbon.addEventListener('touchstart', function (e) {
+      if (done) return; dragging = true; startY = getY(e); pullPx = 0;
+    }, { passive: true });
+    window.addEventListener('touchmove', function (e) {
+      if (!dragging || done) return;
+      if (e.cancelable) e.preventDefault();
+      pullPx = Math.min(Math.max(0, getY(e) - startY), MAX_PULL);
+      setProgress(pullPx / MAX_PULL);
+      if (pullPx >= MAX_PULL * 0.86) { dragging = false; finish(); }
+    }, { passive: false });
+    window.addEventListener('touchend', function () {
+      if (done || !dragging) return;
+      if (pullPx >= MAX_PULL * 0.45) finish(); else snapBack();
+    });
+
+    skipBtn.addEventListener('click', finish);
+    if (seal) {
+      seal.style.cursor = 'pointer';
+      seal.title = 'Tap to open invitation';
+      seal.addEventListener('click', finish);
+    }
+
+  })();
+</script>
+</body>
+
+</html>

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Wedding Day Welcome &amp; Guest Guide | Kay weds' Victor 💕</title>
+  <meta name="title" content="Wedding Day Welcome &amp; Guest Guide | Kay weds' Victor 💕">
+  <meta name="description" content="Karibu to Victor &amp; Carren's Wedding Day at Infinite Green Events Garden, Kiamunyi, Nakuru! View guest instructions, Wi-Fi, program &amp; procession, food &amp; drinks menu, and directions.">
+  <meta name="theme-color" content="#6D4696">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kay weds' Victor 💕">
+  <meta property="og:title" content="Wedding Day Welcome &amp; Guest Guide | Kay weds' Victor 💕">
+  <meta property="og:description" content="Welcome to Vic &amp; Carren's Wedding Day (Wednesday, 16 December 2026) at Infinite Green Events Garden, Nakuru. Everything you need for today—instructions, Wi-Fi, program, food &amp; directions.">
+  <meta property="og:image" content="/assets/media/og_preview.jpg">
+  <meta property="og:image:secure_url" content="/assets/media/og_preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Victor &amp; Carren — Wedding Day Welcome Guide | Wednesday, 16 December 2026">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wedding Day Welcome &amp; Guest Guide | Kay weds' Victor 💕">
+  <meta name="twitter:description" content="Welcome to Vic &amp; Carren's Wedding Day at Infinite Green Events Garden, Nakuru. Guest instructions, Wi-Fi, program, food &amp; directions.">
+  <meta name="twitter:image" content="/assets/media/og_preview.jpg">
+  <meta name="twitter:image:alt" content="Victor &amp; Carren — Wedding Day Welcome Guide">
+
+  <link rel="image_src" href="/assets/media/og_preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="preload" as="image" href="assets/media/web_KAY.webp" type="image/webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+
+  <audio id="bgAudio" loop preload="none" style="display:none;">
+    <source src="assets/media/uro_uro_ambient.mp3" type="audio/mpeg">
+  </audio>
+</head>
+
+<body class="page-welcome">
+
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <aside class="announcement-bar" id="announcement-bar">
+    <div class="announcement-content">
+      <span class="announcement-text" id="wdAnnouncementText">
+        ✨ Wedding Day Guide: <strong>Wednesday, 16 December 2026</strong> • Infinite Green Events Garden, Nakuru
+      </span>
+      <div class="header-actions">
+        <button type="button" class="audio-btn" id="audioToggleBtn" title="Play romantic ambient music"
+          aria-label="Toggle ambient wedding melody">
+          <svg class="audio-icon audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <svg class="audio-icon audio-icon-playing" style="display:none;" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <span class="audio-label">Music</span>
+        </button>
+        <button type="button" class="petals-toggle-btn" id="petalsToggleBtn" title="Toggle falling purple leaves" aria-label="Toggle falling purple leaves">&#x1F343; Leaves</button>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      <a href="#welcome-hero" class="nav-brand" aria-label="Go to top">
+        <span class="brand-monogram">V &amp; C</span>
+        <span class="brand-title">Kay weds' Vic💕</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Welcome</a></li>
+          <li><a href="wedding.html" class="nav-link">Home</a></li>
+          <li><a href="our-story.html" class="nav-link">Our Story</a></li>
+          <li><a href="location.html" class="nav-link">Location &amp; Schedule</a></li>
+          <li><a href="photos.html" class="nav-link">Photos</a></li>
+          <li><a href="rsvp.html" class="nav-link nav-rsvp-btn">RSVP</a></li>
+          <li><a href="financial-relief.html" class="nav-link">Financial Relief</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle navigation menu"
+        aria-controls="navMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Wedding Day Welcome Hero -->
+    <section id="welcome-hero" class="hero-section welcome-hero-section">
+      <div class="hero-backdrop-layer">
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-wrapper">
+        <div class="hero-card welcome-hero-card">
+
+          <div class="hero-couple-avatar-wrap">
+            <div class="hero-couple-frame">
+              <img src="assets/media/web_KAY.webp" alt="Vic &amp; Carren" class="hero-couple-img" fetchpriority="high" decoding="sync">
+            </div>
+            <div class="hero-couple-glow"></div>
+          </div>
+
+          <div class="crest-container">
+            <svg class="floral-crest-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" />
+              <circle cx="60" cy="60" r="48" stroke="currentColor" stroke-width="1.8" />
+              <path d="M60 22 C45 38, 30 50, 60 70 C90 50, 75 38, 60 22 Z" fill="none" stroke="currentColor"
+                stroke-width="1.2" opacity="0.6" />
+              <text x="60" y="65" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="34"
+                fill="currentColor">V&amp;C</text>
+            </svg>
+          </div>
+
+          <span class="invite-badge" id="wdHeroBadge">Karibu • Wedding Day Guest Guide</span>
+
+          <h2 class="couple-nickname" id="wdHeroGreeting">Welcome, Dear Guest! 💕</h2>
+          <h1 class="couple-formal-name">VIC &amp; CARREN</h1>
+
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">❦</span>
+            <span class="flourish-line"></span>
+          </div>
+
+          <p class="invite-lead">
+            <span id="wdHeroLead">We are so overjoyed to welcome you to our wedding celebration!</span><br>
+            <span class="invite-sublead" id="wdHeroSublead">Everything you need for today—guest instructions, Wi-Fi, the order of program, food &amp; drinks, and venue directions—is right here before you head into the full site.</span>
+          </p>
+
+          <div class="wedding-date-block">
+            <div class="date-eyebrow" id="wdDateEyebrow">CELEBRATING TOGETHER • NAKURU</div>
+            <div class="date-main" id="wdDateMain">WEDNESDAY, 16 DECEMBER 2026</div>
+            <div class="date-venue-preview" id="wdVenuePreview">Infinite Green Events Garden • Kiamunyi, Nakuru</div>
+          </div>
+
+          <div class="countdown-container" id="countdown">
+            <div class="countdown-card">
+              <span class="countdown-num" id="days">---</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="hours">--</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="minutes">--</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-card">
+              <span class="countdown-num" id="seconds">--</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+
+          <nav class="welcome-jump-pills" aria-label="Quick guide sections">
+            <a href="#instructions" class="welcome-jump-pill">📋 Instructions</a>
+            <a href="#wifi" class="welcome-jump-pill">📶 Guest Wi-Fi</a>
+            <a href="#program" class="welcome-jump-pill">📜 Program &amp; Procession</a>
+            <a href="#food" class="welcome-jump-pill">🍽️ Food &amp; Drinks</a>
+            <a href="#directions" class="welcome-jump-pill">📍 Directions &amp; Map</a>
+          </nav>
+
+          <div class="hero-cta-group">
+            <a href="wedding.html" class="btn btn-primary">
+              <span>Next: Enter Main Wedding Site</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="https://maps.app.goo.gl/vGDfag2cUTghA8px8" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="wdHeroMapsBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Google Maps</span>
+            </a>
+            <a href="#program" class="btn btn-ghost">Today's Program ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#essentials" class="scroll-down-indicator" aria-label="Scroll down to Essentials">
+        <span>Scroll for Today's Guide</span>
+        <div class="mouse-icon">
+          <div class="mouse-wheel"></div>
+        </div>
+      </a>
+    </section>
+
+    <!-- 2. At-a-Glance Essentials Strip -->
+    <section id="essentials" class="welcome-essentials-strip">
+      <div class="section-container">
+        <div class="essentials-grid" id="wdEssentialsGrid">
+          <div class="essential-pill-card">
+            <span class="essential-icon">📅</span>
+            <div>
+              <span class="essential-label">Wedding Date</span>
+              <strong class="essential-val">Wed, 16 Dec 2026</strong>
+            </div>
+          </div>
+          <div class="essential-pill-card">
+            <span class="essential-icon">🚪</span>
+            <div>
+              <span class="essential-label">Gates &amp; Tea Open</span>
+              <strong class="essential-val">09:00 AM Sharp</strong>
+            </div>
+          </div>
+          <div class="essential-pill-card">
+            <span class="essential-icon">💍</span>
+            <div>
+              <span class="essential-label">Vows Begin</span>
+              <strong class="essential-val">10:00 AM EAT</strong>
+            </div>
+          </div>
+          <div class="essential-pill-card">
+            <span class="essential-icon">📍</span>
+            <div>
+              <span class="essential-label">Venue</span>
+              <strong class="essential-val">Infinite Green, Kiamunyi</strong>
+            </div>
+          </div>
+          <div class="essential-pill-card">
+            <span class="essential-icon">👗</span>
+            <div>
+              <span class="essential-label">Dress Code</span>
+              <strong class="essential-val">Pastel Elegance</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Guest Instructions & Wedding Day Etiquette -->
+    <section id="instructions" class="section welcome-rules-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Helpful Reminders</span>
+          <h2 class="section-title">Wedding Day Instructions &amp; Etiquette</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">❦</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">
+            A few thoughtful pointers so you can settle in effortlessly and enjoy every moment of Vic &amp; Carren's big day.
+          </p>
+        </div>
+
+        <div class="rules-grid" id="wdInstructionsGrid">
+          <article class="rule-card">
+            <div class="rule-icon">⏰</div>
+            <h3 class="rule-title">Arrival &amp; 09:45 AM Seating Cutoff</h3>
+            <p>
+              Gates open at <strong>09:00 AM</strong> with warm Kenyan tea and welcome bites. Please be seated in the
+              <strong>Garden Amphitheater by 09:45 AM</strong> so the bridal procession can begin smoothly at 10:00 AM.
+            </p>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-icon">📵</div>
+            <h3 class="rule-title">Unplugged Ceremony &amp; Silent Phones</h3>
+            <p>
+              Kindly switch phones to <strong>silent</strong> and hold off on aisle selfies during the vows so our
+              photographers capture clean, heartfelt frames. Snap and share freely once Cocktail Hour begins!
+            </p>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-icon">🪑</div>
+            <h3 class="rule-title">Reserved Seating &amp; Ushers</h3>
+            <p>
+              The front rows are reserved for parents, elders, and immediate family. Our friendly ushers in pastel
+              accents will greet you at the Welcome Desk and guide you to your ceremony seat and banquet table.
+            </p>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-icon">🧣</div>
+            <h3 class="rule-title">Pastel Elegance &amp; Evening Breeze</h3>
+            <p>
+              Dress in soft pastel shades (blush, lilac, sage, powder blue, peach, or champagne—please avoid all-white
+              and all-black). Nakuru cools down after <strong>5:00 PM</strong>, so keep a light wrap or blazer nearby!
+            </p>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-icon">🥂</div>
+            <h3 class="rule-title">Adults-Only Celebration</h3>
+            <p>
+              While we adore all the little ones in our lives, today's celebration is <strong>adults-only</strong> (aside
+              from the children in the bridal entourage) so every guest can relax, dine, and celebrate freely.
+            </p>
+          </article>
+
+          <article class="rule-card">
+            <div class="rule-icon">🚗</div>
+            <h3 class="rule-title">Valet Parking &amp; Garden Care</h3>
+            <p>
+              Enjoy complimentary guarded parking for <strong>200+ vehicles</strong> with gate security and valet support.
+              Please keep garden walkways clear and help us keep the grounds spotless using the provided bins.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Venue Wi-Fi, Photo Sharing & Comforts -->
+    <section id="wifi" class="section welcome-wifi-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Stay Connected &amp; Comfortable</span>
+          <h2 class="section-title">Guest Wi-Fi, Photos &amp; On-Site Comforts</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">📶</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Connect to the venue Wi-Fi, upload your favorite candid snaps, and find every helpful station around the grounds.
+          </p>
+        </div>
+
+        <div class="wifi-comforts-grid">
+
+          <!-- Wi-Fi Credentials Card -->
+          <article class="wifi-card">
+            <div class="wifi-card-badge" id="wdWifiBadge">📶 Complimentary Venue Wi-Fi</div>
+            <h3 class="wifi-card-title" id="wdWifiTitle">Instant Guest Hotspot</h3>
+            <p class="wifi-card-desc" id="wdWifiDesc">
+              Strongest coverage at the <strong>Main Marquee Tent</strong>, <strong>Garden Veranda</strong>, and <strong>Welcome Desk</strong>.
+            </p>
+
+            <div class="wifi-credentials-box">
+              <div class="wifi-cred-row">
+                <span class="wifi-cred-label">Network (SSID)</span>
+                <div class="wifi-cred-value-wrap">
+                  <code class="wifi-cred-code" id="wifiSsidText">InfiniteGreen_Guests</code>
+                  <button type="button" class="copy-till-btn wifi-copy-btn" data-copy-target="wifiSsidText" aria-label="Copy Wi-Fi network name">
+                    Copy
+                  </button>
+                </div>
+              </div>
+              <div class="wifi-cred-row">
+                <span class="wifi-cred-label">Password</span>
+                <div class="wifi-cred-value-wrap">
+                  <code class="wifi-cred-code" id="wifiPassText">VicCarren2026</code>
+                  <button type="button" class="copy-till-btn wifi-copy-btn" data-copy-target="wifiPassText" aria-label="Copy Wi-Fi password">
+                    Copy Password
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p class="wifi-card-note" id="wdWifiNote">
+              💡 If you have trouble connecting, check with any usher at the Welcome Desk for the backup tent hotspot.
+            </p>
+          </article>
+
+          <!-- Live Photo Sharing Card -->
+          <article class="comfort-card">
+            <div class="wifi-card-badge">📸 Share Your Memories</div>
+            <h3 class="wifi-card-title">Tag &amp; Upload Today's Photos</h3>
+            <p class="wifi-card-desc" id="wdPhotoDesc">
+              Once Cocktail Hour begins, we'd love to see the day through your eyes! Upload high-res snapshots directly to our shared wedding album or tag us on Instagram.
+            </p>
+            <div class="comfort-tags-list">
+              <span class="comfort-tag-item">Instagram: <strong id="wdPhotoIg">@bett._carren &amp; @vkorir_</strong></span>
+              <span class="comfort-tag-item">Hashtag: <strong id="wdPhotoHashtag">#KayWedsVictor2026</strong></span>
+            </div>
+            <div class="comfort-card-actions">
+              <a href="https://drive.google.com/drive/folders/1bVJ2cBZz23jbCNaQt-KWlQE-VIDksk-Y?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" id="wdPhotoDriveBtn">
+                <span>Open Wedding Photos Drive ↗</span>
+              </a>
+              <a href="photos.html" class="btn btn-outline btn-block">Browse Engagement Gallery</a>
+            </div>
+          </article>
+
+          <!-- Guest Comforts & Help Desk Card -->
+          <article class="comfort-card">
+            <div class="wifi-card-badge">🛎️ On-Site Facilities</div>
+            <h3 class="wifi-card-title">Guest Comforts &amp; Help Desk</h3>
+            <ul class="comfort-checklist" id="wdFacilitiesList">
+              <li><strong>Welcome &amp; Gift Desk:</strong> Located just past the main arch for printed programs, seating assistance, and gift envelopes.</li>
+              <li><strong>Phone Charging Station:</strong> Available near the Main Marquee lounge corner—ask an usher if your battery runs low.</li>
+              <li><strong>Restrooms &amp; Washrooms:</strong> Clean, attended garden washrooms are signposted behind the Veranda Pavilion.</li>
+              <li><strong>First Aid &amp; Accessibility:</strong> Step-free garden paths and a standby first-aid kit are ready with our hospitality lead.</li>
+            </ul>
+            <div class="comfort-card-actions">
+              <a href="financial-relief.html" class="btn btn-secondary btn-block">
+                <span>Blessings &amp; Financial Relief (M-Pesa / Card)</span>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Order of Procession & Full Program -->
+    <section id="program" class="section welcome-program-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Today's Order of Events</span>
+          <h2 class="section-title">Order of Procession &amp; Full Program</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">📜</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Follow along from the morning bridal procession through vows, banquet, cake cutting, and dancing under the Nakuru stars.
+          </p>
+        </div>
+
+        <div class="welcome-program-grid">
+
+          <!-- Left Column: Order of Procession -->
+          <div class="procession-card">
+            <div class="procession-header">
+              <span class="venue-tag" id="wdProcessionBadge">10:00 AM • Garden Amphitheater</span>
+              <h3 class="schedule-title" style="margin-bottom: 6px;" id="wdProcessionTitle">Order of Procession</h3>
+              <p class="procession-intro" id="wdProcessionIntro">Please rise joyfully when the bridal fanfare begins.</p>
+            </div>
+
+            <ol class="procession-list" id="wdProcessionList">
+              <li class="procession-step">
+                <span class="procession-num">01</span>
+                <div>
+                  <strong>Officiating Minister</strong>
+                  <p>Takes position at the floral altar to open the ceremony in prayer and blessing.</p>
+                </div>
+              </li>
+              <li class="procession-step">
+                <span class="procession-num">02</span>
+                <div>
+                  <strong>Parents of the Groom</strong>
+                  <p>Escorted to the reserved front-row family seating on the groom's side.</p>
+                </div>
+              </li>
+              <li class="procession-step">
+                <span class="procession-num">03</span>
+                <div>
+                  <strong>Parents of the Bride</strong>
+                  <p>Welcomed to the front-row seats of honor on the bride's side.</p>
+                </div>
+              </li>
+              <li class="procession-step">
+                <span class="procession-num">04</span>
+                <div>
+                  <strong>Victor (The Groom) &amp; Best Man</strong>
+                  <p>Enter together to await Carren at the altar with joyful smiles.</p>
+                </div>
+              </li>
+              <li class="procession-step">
+                <span class="procession-num">05</span>
+                <div>
+                  <strong>Groomsmen &amp; Bridesmaids</strong>
+                  <p>Walk the garden aisle in coordinated pastel elegance.</p>
+                </div>
+              </li>
+              <li class="procession-step">
+                <span class="procession-num">06</span>
+                <div>
+                  <strong>Ring Bearer &amp; Flower Girls</strong>
+                  <p>Scatter fresh petals along the aisle ahead of the bride.</p>
+                </div>
+              </li>
+              <li class="procession-step highlight-step">
+                <span class="procession-num">07</span>
+                <div>
+                  <strong>Carren (The Bride)</strong>
+                  <p>Guests stand as Carren makes her grand entrance down the aisle to Victor.</p>
+                </div>
+              </li>
+              <li class="procession-step">
+                <span class="procession-num">08</span>
+                <div>
+                  <strong>Vows, Rings &amp; Recessional</strong>
+                  <p>Exchange of vows, blessing of the rings, signing of the certificate, and joyful exit!</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Right Column: Full Day Schedule -->
+          <div class="schedule-timeline-card">
+            <h3 class="schedule-title" id="wdScheduleTitle">Wednesday, 16 December 2026</h3>
+            <div class="events-list" id="wdScheduleList">
+
+              <div class="event-item">
+                <div class="event-time">09:00 AM</div>
+                <div class="event-details">
+                  <div class="event-badge cocktails-badge">Main Gate &amp; Welcome Desk</div>
+                  <h4 class="event-name">Gates Open &amp; Welcome Tea</h4>
+                  <p>Valet parking opens. Check in at the Welcome Desk, pick up your program, and enjoy warm spiced tea &amp; coffee.</p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">09:30 AM</div>
+                <div class="event-details">
+                  <div class="event-badge cocktails-badge">Garden Amphitheater</div>
+                  <h4 class="event-name">Guest Seating &amp; String Prelude</h4>
+                  <p>Ushers guide guests to their seats to live string quartet melodies. Seating closes at <strong>09:45 AM</strong>.</p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">10:00 AM</div>
+                <div class="event-details">
+                  <div class="event-badge ceremony-badge">Ceremony • Amphitheater</div>
+                  <h4 class="event-name">Sacred Wedding Vows &amp; Rings</h4>
+                  <p>Bridal procession, exchange of vows, blessing of the marriage, and signing of the wedding certificate.</p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">12:30 PM</div>
+                <div class="event-details">
+                  <div class="event-badge cocktails-badge">Garden Veranda</div>
+                  <h4 class="event-name">Cocktail Hour &amp; Family Portraits</h4>
+                  <p>Gourmet canapés, signature bridal mocktails, sparkling juice &amp; keepsake portraits with the newlyweds.</p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">02:00 PM</div>
+                <div class="event-details">
+                  <div class="event-badge reception-badge">Main Marquee Tent</div>
+                  <h4 class="event-name">Grand Entrance &amp; Wedding Banquet</h4>
+                  <p>Newlyweds' celebratory entrance, lavish Kenyan &amp; continental buffet luncheon, heartfelt toasts &amp; parents' blessings.</p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">04:30 PM</div>
+                <div class="event-details">
+                  <div class="event-badge celebration-badge">Main Marquee Tent</div>
+                  <h4 class="event-name">Cake Cutting &amp; First Dance</h4>
+                  <p>Cutting of the multi-tiered artisanal wedding cake followed by Victor &amp; Carren's first dance as husband and wife.</p>
+                </div>
+              </div>
+
+              <div class="event-item">
+                <div class="event-time">05:30 PM – Late</div>
+                <div class="event-details">
+                  <div class="event-badge party-badge">Marquee &amp; Garden Dancefloor</div>
+                  <h4 class="event-name">Live DJ, Dancing &amp; Evening Joy</h4>
+                  <p>Hit the dancefloor! Enjoy evening tea, cocktails, great music, and unforgettable celebration under the Nakuru stars.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Food, Refreshments & Banquet Menu -->
+    <section id="food" class="section welcome-food-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Feast &amp; Refreshments</span>
+          <h2 class="section-title">What's on the Menu Today</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">🍽️</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">
+            From morning tea and garden canapés to our full wedding banquet and evening treats—come hungry and celebrate well!
+          </p>
+        </div>
+
+        <div class="food-menu-grid" id="wdFoodGrid">
+
+          <article class="food-card">
+            <div class="food-card-time">09:00 AM &amp; 12:30 PM • Garden Veranda</div>
+            <h3 class="food-card-title">🥐 Welcome Tea &amp; Cocktail Hour</h3>
+            <ul class="food-list">
+              <li><strong>Morning Warm-Up (09:00 AM):</strong> Kenyan spiced chai, freshly brewed coffee, mineral water &amp; light pastries.</li>
+              <li><strong>Cocktail Canapés (12:30 PM):</strong> Crispy beef &amp; veggie samosas, glazed chicken skewers, mini bites &amp; fresh tropical fruit platters.</li>
+              <li><strong>Signature Sips:</strong> Lilac berry bridal mocktails, passion-mint coolers, sparkling apple juice &amp; champagne toast.</li>
+            </ul>
+          </article>
+
+          <article class="food-card featured-food-card">
+            <div class="food-card-time">02:00 PM • Main Marquee Tent</div>
+            <h3 class="food-card-title">🍛 Grand Wedding Banquet</h3>
+            <ul class="food-list">
+              <li><strong>From the Grill &amp; Mains:</strong> Tender nyama choma &amp; slow-braised beef, herb-roasted chicken, and pan-seared Nakuru tilapia fillet.</li>
+              <li><strong>Traditional &amp; Accompaniments:</strong> Fragrant Swahili beef pilau, coconut steamed rice, soft layered chapatis &amp; creamy mukimo / garlic mash.</li>
+              <li><strong>Greens &amp; Salads:</strong> Sautéed spinach &amp; greens, kachumbari, coleslaw &amp; fresh garden avocado salad.</li>
+              <li><strong>Special Dietary Plates:</strong> Vegetarian, halal, and allergy-friendly meals are ready—just alert your table server or usher!</li>
+            </ul>
+          </article>
+
+          <article class="food-card">
+            <div class="food-card-time">04:30 PM – Late • Marquee &amp; Dancefloor</div>
+            <h3 class="food-card-title">🎂 Wedding Cake &amp; Evening Bar</h3>
+            <ul class="food-list">
+              <li><strong>Artisanal Wedding Cake:</strong> Multi-tiered celebration cake served across all tables right after the couple's first dance.</li>
+              <li><strong>Sweet Finish:</strong> Fresh Rift Valley pineapple, mango &amp; watermelon platters.</li>
+              <li><strong>Evening Warmth &amp; Drinks:</strong> Hot Kenyan tea &amp; coffee station for the cool Nakuru evening, plus chilled sodas, juices &amp; evening cocktails.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Directions & Venue Guide -->
+    <section id="directions" class="section welcome-directions-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-eyebrow">Getting Here &amp; Wayfinding</span>
+          <h2 class="section-title">Directions &amp; Grounds Guide</h2>
+          <div class="flourish-divider">
+            <span class="flourish-line"></span>
+            <span class="flourish-icon">📍</span>
+            <span class="flourish-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Infinite Green Events Garden in Kiamunyi, Nakuru—plus a quick 4-step path once you step through the gate.
+          </p>
+        </div>
+
+        <div class="schedule-grid">
+
+          <!-- Left: Venue Carousel -->
+          <div class="venue-card">
+            <div class="venue-header">
+              <span class="venue-tag">Today's Venue</span>
+              <h3 class="venue-name" id="wdVenueName">Infinite Green Events Garden</h3>
+              <p class="venue-location" id="wdVenueLocation">Kiamunyi Area • Nakuru County, Kenya</p>
+            </div>
+
+            <div class="venue-carousel" id="venueCarousel">
+              <div class="venue-carousel-track">
+                <div class="venue-carousel-slide active">
+                  <img src="assets/media/venue_infinite_marquee.jpg" alt="Infinite Green Events Garden Marquee Tent" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_1.jpg" alt="Infinite Green Events Garden - View 1" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_2.jpg" alt="Infinite Green Events Garden - View 2" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_3.jpg" alt="Infinite Green Events Garden - View 3" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_4.jpg" alt="Infinite Green Events Garden - View 4" loading="lazy">
+                </div>
+                <div class="venue-carousel-slide">
+                  <img src="assets/media/venue_infinite_5.jpg" alt="Infinite Green Events Garden - View 5" loading="lazy">
+                </div>
+              </div>
+              <button class="venue-carousel-btn prev" aria-label="Previous">&#8249;</button>
+              <button class="venue-carousel-btn next" aria-label="Next">&#8250;</button>
+              <div class="venue-carousel-dots">
+                <span class="dot active" data-idx="0"></span>
+                <span class="dot" data-idx="1"></span>
+                <span class="dot" data-idx="2"></span>
+                <span class="dot" data-idx="3"></span>
+                <span class="dot" data-idx="4"></span>
+                <span class="dot" data-idx="5"></span>
+              </div>
+            </div>
+
+            <div class="venue-thumbnails" aria-label="Infinite Green Events Garden photo previews">
+              <button type="button" class="venue-thumb active" data-idx="0" aria-label="Infinite Green Events Garden Marquee Tent">
+                <img src="assets/media/venue_infinite_marquee.jpg" alt="Infinite Green Events Garden Marquee Thumbnail" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="1" aria-label="Infinite Green Events Garden Photo 1">
+                <img src="assets/media/venue_infinite_1.jpg" alt="Infinite Green Events Garden Thumbnail 1" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="2" aria-label="Infinite Green Events Garden Photo 2">
+                <img src="assets/media/venue_infinite_2.jpg" alt="Infinite Green Events Garden Thumbnail 2" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="3" aria-label="Infinite Green Events Garden Photo 3">
+                <img src="assets/media/venue_infinite_3.jpg" alt="Infinite Green Events Garden Thumbnail 3" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="4" aria-label="Infinite Green Events Garden Photo 4">
+                <img src="assets/media/venue_infinite_4.jpg" alt="Infinite Green Events Garden Thumbnail 4" loading="lazy">
+              </button>
+              <button type="button" class="venue-thumb" data-idx="5" aria-label="Infinite Green Events Garden Photo 5">
+                <img src="assets/media/venue_infinite_5.jpg" alt="Infinite Green Events Garden Thumbnail 5" loading="lazy">
+              </button>
+            </div>
+
+            <div class="venue-features">
+              <div class="feature-item">
+                <span class="feature-icon">🛣️</span>
+                <div>
+                  <strong>Road Directions</strong>
+                  <p id="wdRoadDirections">From Nakuru Town / A104 Highway, turn onto the Kiamunyi–Kabarak corridor and follow the lilac &amp; gold wedding directional signs straight to Infinite Green Events Garden.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon">🚗</span>
+                <div>
+                  <strong>On-Site Guarded Parking</strong>
+                  <p id="wdParkingInfo">Complimentary guarded parking for 200+ vehicles right inside the main compound with valet &amp; security assistance.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="venue-actions">
+              <a href="https://maps.app.goo.gl/vGDfag2cUTghA8px8" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary btn-block" id="wdDirectionsMapsBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Open Infinite Green in Google Maps ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Once You Arrive Wayfinding -->
+          <div class="wayfinding-card">
+            <span class="venue-tag">On-Site Wayfinding</span>
+            <h3 class="schedule-title" style="margin-top: 8px;">Once You Arrive: Where to Go</h3>
+            <p style="color: var(--color-muted); font-size: 0.94rem; margin-bottom: 22px;">
+              Follow these four easy stops across the garden grounds throughout the day:
+            </p>
+
+            <div class="wayfinding-steps" id="wdWayfindingSteps">
+              <div class="wayfinding-step">
+                <div class="wayfinding-badge">Step 1</div>
+                <h4>Main Gate &amp; Valet Parking</h4>
+                <p>Security &amp; valet attendants will direct your car into the guarded lot and point you toward the floral welcome arch.</p>
+              </div>
+              <div class="wayfinding-step">
+                <div class="wayfinding-badge">Step 2</div>
+                <h4>Welcome &amp; Gift Desk</h4>
+                <p>Sign the guestbook, grab a printed ceremony program, connect to Wi-Fi, and enjoy warm tea or coffee before seating.</p>
+              </div>
+              <div class="wayfinding-step">
+                <div class="wayfinding-badge">Step 3</div>
+                <h4>Garden Amphitheater (10:00 AM)</h4>
+                <p>Take your seat by 09:45 AM for the bridal procession, sacred vows, exchange of rings, and signing of the certificate.</p>
+              </div>
+              <div class="wayfinding-step">
+                <div class="wayfinding-badge">Step 4</div>
+                <h4>Veranda &amp; Main Marquee Tent (12:30 PM+)</h4>
+                <p>Stroll to the Garden Veranda for Cocktail Hour &amp; photos, then enter the Main Marquee Tent for the banquet, cake &amp; dancing!</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Click Next / Explore the Full Wedding Website -->
+    <section id="next-step" class="section welcome-gate-section">
+      <div class="section-container">
+        <div class="welcome-gate-card">
+          <span class="invite-badge">Continue Your Journey</span>
+          <h2 class="welcome-gate-title">Ready to Visit the Full Wedding Site?</h2>
+          <p class="welcome-gate-desc">
+            Read our full love story, browse all engagement photos, send your RSVP or digital pass, or visit the Financial Relief &amp; Blessings page—everything works just as normal.
+          </p>
+
+          <div class="welcome-gate-primary">
+            <a href="wedding.html" class="btn btn-primary btn-large">
+              <span>Next: Enter Main Wedding Site</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="welcome-gate-links">
+            <a href="our-story.html" class="gate-mini-link">💑 Our Story</a>
+            <a href="location.html" class="gate-mini-link">📍 Location &amp; Schedule</a>
+            <a href="photos.html" class="gate-mini-link">📸 Photo Gallery</a>
+            <a href="rsvp.html" class="gate-mini-link">💌 RSVP Online</a>
+            <a href="financial-relief.html" class="gate-mini-link">💝 Financial Relief</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-monogram">V &amp; C</div>
+      <h3 class="footer-title">Kay weds' Victor💕</h3>
+      <p class="footer-quote">
+        “There is no remedy for love but to love more.”
+      </p>
+      <div class="footer-couple-socials">
+        <span class="couple-social-label">Follow our journey on Instagram</span>
+        <div class="couple-social-links">
+          <a href="https://www.instagram.com/bett._carren/" target="_blank" rel="noopener noreferrer" class="couple-social-badge" title="Carren on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_welcome_1" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_welcome_1)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+            <span>Carren @bett._carren</span>
+          </a>
+          <a href="https://www.instagram.com/vkorir_/" target="_blank" rel="noopener noreferrer" class="couple-social-badge" title="Victor on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_welcome_2" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_welcome_2)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+            <span>Victor @vkorir_</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Welcome</a>
+        <a href="wedding.html">Home</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="location.html">Location &amp; Schedule</a>
+        <a href="photos.html">Photos</a>
+        <a href="rsvp.html">RSVP</a>
+        <a href="financial-relief.html">Financial Relief</a>
+        <a href="admin.html" target="_blank" style="opacity: 0.75;" title="Wedding Admin Portal">Admin</a>
+      </div>
+      <div class="footer-bottom">
+        <p>Celebrating the wedding of Victor &amp; Carren • 16 December 2026</p>
+        <p class="withjoy-credit">Designed with Joy &amp; Elegance for Vic &amp; Carren 💕</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+
+</html>

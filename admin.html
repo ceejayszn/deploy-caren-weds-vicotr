@@ -1,0 +1,2456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Kay weds' Victor 💕</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+
+  <style>
+    :root {
+      --admin-bg: #F8F5FA;
+      --admin-card: #FFFFFF;
+      --admin-purple: #8E68B8;
+      --admin-purple-dark: #6D4696;
+      --admin-lilac-light: #EDE4F5;
+      --admin-border: #E2D5ED;
+      --admin-text-main: #202428;
+      --admin-text-muted: #6B7280;
+      --admin-green: #10B981;
+      --admin-red: #EF4444;
+    }
+
+    body {
+      background-color: var(--admin-bg);
+      font-family: var(--font-sans);
+      color: var(--admin-text-main);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Auth screen */
+    .admin-login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top right, #EFE7F5 0%, #F8F5FA 60%);
+    }
+
+    .admin-login-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 440px;
+      padding: 42px 36px;
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(123, 92, 150, 0.12);
+      border: 1px solid var(--admin-border);
+      text-align: center;
+      animation: fadeInScale 0.4s ease-out;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .login-icon-box {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      background: var(--admin-lilac-light);
+      color: var(--admin-purple);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 4px 14px rgba(123, 92, 150, 0.18);
+    }
+
+    .login-title {
+      font-family: var(--font-serif-display);
+      font-size: 1.8rem;
+      color: var(--admin-purple-dark);
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      color: var(--admin-text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+    }
+
+    .login-form-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .login-form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--admin-text-main);
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--admin-border);
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+      font-family: var(--font-sans);
+    }
+
+    .login-input:focus {
+      border-color: var(--admin-purple);
+      box-shadow: 0 0 0 3px rgba(142, 104, 184, 0.2);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--admin-purple), var(--admin-purple-dark));
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(109, 70, 150, 0.25);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(109, 70, 150, 0.35);
+    }
+
+    .login-error {
+      background: #FEE2E2;
+      color: #B91C1C;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-top: 14px;
+      display: none;
+    }
+
+    /* Dashboard view */
+    .admin-dashboard {
+      display: none;
+      min-height: 100vh;
+    }
+
+    .admin-top-nav {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--admin-border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .admin-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .admin-logo {
+      font-family: var(--font-serif-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--admin-purple);
+      text-decoration: none;
+    }
+
+    .admin-badge {
+      background: var(--admin-lilac-light);
+      color: var(--admin-purple-dark);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .admin-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-admin {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .btn-admin-primary {
+      background: var(--admin-purple);
+      color: #FFFFFF;
+    }
+    .btn-admin-primary:hover {
+      background: var(--admin-purple-dark);
+    }
+
+    .btn-admin-outline {
+      background: #FFFFFF;
+      color: var(--admin-purple-dark);
+      border-color: var(--admin-border);
+    }
+    .btn-admin-outline:hover {
+      background: var(--admin-lilac-light);
+      border-color: var(--admin-purple);
+    }
+
+    .btn-admin-danger {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+    .btn-admin-danger:hover {
+      background: #FCA5A5;
+    }
+
+    /* Main Tab Navigation */
+    .admin-section-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--admin-border);
+      padding-bottom: 12px;
+    }
+
+    .admin-tab-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--admin-text-muted);
+      cursor: pointer;
+      padding: 8px 18px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+    }
+
+    .admin-tab-btn:hover {
+      color: var(--admin-purple-dark);
+      background: var(--admin-lilac-light);
+    }
+
+    .admin-tab-btn.active {
+      color: #FFFFFF;
+      background: var(--admin-purple);
+      box-shadow: 0 4px 12px rgba(142, 104, 184, 0.3);
+    }
+
+    .tab-pill-badge {
+      background: rgba(255, 255, 255, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .admin-tab-btn:not(.active) .tab-pill-badge {
+      background: var(--admin-lilac-light);
+      color: var(--admin-purple-dark);
+    }
+
+    .admin-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 60px;
+    }
+
+    /* Stats Cards */
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      padding: 22px 24px;
+      border-radius: 16px;
+      border: 1px solid var(--admin-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--admin-text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif-display);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--admin-purple-dark);
+      line-height: 1.1;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--admin-lilac-light);
+      color: var(--admin-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    /* Actions bar */
+    .admin-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 280px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border: 1px solid var(--admin-border);
+      border-radius: 12px;
+      font-size: 0.94rem;
+      outline: none;
+      background: #FFFFFF;
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .search-input:focus {
+      border-color: var(--admin-purple);
+      box-shadow: 0 0 0 3px rgba(142, 104, 184, 0.15);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--admin-text-muted);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--admin-border);
+      background: #FFFFFF;
+      color: var(--admin-text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--admin-purple);
+      color: var(--admin-purple);
+    }
+
+    .filter-chip.active {
+      background: var(--admin-purple);
+      color: #FFFFFF;
+      border-color: var(--admin-purple);
+    }
+
+    .export-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Tables */
+    .table-container {
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid var(--admin-border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+      overflow-x: auto;
+    }
+
+    .rsvp-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .rsvp-table th {
+      background: #FAF7FC;
+      color: var(--admin-text-muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--admin-border);
+      white-space: nowrap;
+    }
+
+    .rsvp-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(226, 213, 237, 0.5);
+      color: var(--admin-text-main);
+      vertical-align: middle;
+    }
+
+    .rsvp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rsvp-table tr:hover td {
+      background-color: #FCFAFD;
+    }
+
+    .guest-name-cell {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guest-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--admin-lilac-light);
+      color: var(--admin-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .status-badge.attending {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .status-badge.declined {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .party-badge {
+      background: var(--admin-lilac-light);
+      color: var(--admin-purple-dark);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .action-icon-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #9CA3AF;
+      padding: 6px;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .action-icon-btn:hover {
+      color: #DC2626;
+      background: #FEE2E2;
+    }
+
+    .empty-state {
+      padding: 60px 24px;
+      text-align: center;
+      color: var(--admin-text-muted);
+    }
+
+    .empty-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    /* Print Header */
+    .print-header {
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    @media print {
+      body { background: #FFF !important; }
+      .admin-top-nav, .admin-actions-bar, .admin-section-tabs, .action-icon-btn, .btn-admin { display: none !important; }
+      .table-container { border: none !important; box-shadow: none !important; }
+      .print-header { display: block !important; }
+    }
+
+    /* Wedding Day Live Editor */
+    .editor-toolbar {
+      background: #FFFFFF;
+      border: 1.5px solid var(--admin-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(123, 92, 150, 0.06);
+      position: sticky;
+      top: 76px;
+      z-index: 40;
+    }
+
+    .editor-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .editor-status-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--admin-lilac-light);
+      color: var(--admin-purple-dark);
+    }
+
+    .editor-status-pill.saved {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .editor-section-card {
+      background: #FFFFFF;
+      border: 1px solid var(--admin-border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .editor-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--admin-border);
+    }
+
+    .editor-section-title {
+      font-family: var(--font-serif-display);
+      font-size: 1.35rem;
+      color: var(--admin-purple-dark);
+      margin: 0;
+    }
+
+    .editor-section-sub {
+      font-size: 0.85rem;
+      color: var(--admin-text-muted);
+      margin: 2px 0 0;
+    }
+
+    .editor-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .editor-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .editor-field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--admin-text-muted);
+    }
+
+    .editor-input,
+    .editor-textarea,
+    .editor-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--admin-border);
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      color: var(--admin-text-main);
+      background: #FAF8FC;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .editor-textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .editor-input:focus,
+    .editor-textarea:focus,
+    .editor-select:focus {
+      border-color: var(--admin-purple);
+      background: #FFFFFF;
+    }
+
+    .editor-repeater-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .editor-item-box {
+      background: #FAF8FC;
+      border: 1px solid var(--admin-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .editor-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .editor-item-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--admin-purple-dark);
+      background: var(--admin-lilac-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .editor-item-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .editor-mini-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--admin-border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--admin-text-main);
+    }
+
+    .editor-mini-btn:hover {
+      border-color: var(--admin-purple);
+      color: var(--admin-purple-dark);
+    }
+
+    .editor-mini-btn.danger:hover {
+      border-color: #DC2626;
+      color: #DC2626;
+      background: #FEF2F2;
+    }
+
+    .editor-sublist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      padding-left: 12px;
+      border-left: 3px solid var(--admin-lilac-light);
+    }
+
+    .editor-checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--admin-text-main);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="admin-login-wrapper" id="loginScreen">
+    <div class="admin-login-card">
+      <div class="login-icon-box">🔐</div>
+      <h1 class="login-title">Wedding Admin</h1>
+      <p class="login-subtitle">Kay weds' Victor 💕 — RSVP &amp; Financial Relief Portal</p>
+
+      <form id="adminLoginForm">
+        <div class="login-form-group">
+          <label for="adminPassword">Master Password</label>
+          <input type="password" id="adminPassword" class="login-input" placeholder="Enter dashboard password..." autofocus required>
+        </div>
+
+        <button type="submit" class="login-btn">
+          <span>Enter Dashboard</span>
+          <span>→</span>
+        </button>
+
+        <div class="login-error" id="loginError">
+          Incorrect password. Please try again.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-dashboard" id="dashboardScreen">
+
+    <header class="admin-top-nav">
+      <div class="admin-nav-left">
+        <a href="index.html" class="admin-logo">Vic &amp; Carren 💕</a>
+        <span class="admin-badge">ADMIN DASHBOARD</span>
+      </div>
+
+      <div class="admin-nav-right">
+        <button type="button" class="btn-admin btn-admin-outline" id="refreshBtn" title="Sync latest data">
+          <span>🔄 Refresh</span>
+        </button>
+        <a href="index.html" class="btn-admin btn-admin-outline" target="_blank">
+          <span>View Site</span>
+          <span>↗</span>
+        </a>
+        <button type="button" class="btn-admin btn-admin-danger" id="logoutBtn">
+          <span>Log Out</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+
+      <div class="admin-section-tabs">
+        <button type="button" class="admin-tab-btn active" id="tabRsvpsBtn">
+          <span>📋 RSVP Guest List</span>
+          <span class="tab-pill-badge" id="badgeRsvpCount">0</span>
+        </button>
+        <button type="button" class="admin-tab-btn" id="tabContributionsBtn">
+          <span>💎 Financial Relief &amp; Gifts</span>
+          <span class="tab-pill-badge" id="badgeContribCount">0</span>
+        </button>
+        <button type="button" class="admin-tab-btn" id="tabWeddingEditorBtn">
+          <span>🛠️ Wedding Day Editor</span>
+          <span class="tab-pill-badge" id="badgeEditorMode">Live</span>
+        </button>
+      </div>
+
+      <section id="viewRsvps">
+
+        <div class="print-header">
+          <h1 style="font-family: 'Playfair Display', serif; color: #8E68B8; margin: 0 0 4px;">Kay weds' Victor 💕 — RSVP Guest List</h1>
+          <p style="margin: 0; color: #666; font-size: 14px;">Wedding Celebration: Wednesday, 16 December 2026 • Exported on <span class="printDate"></span></p>
+        </div>
+
+        <div class="netlify-notice-bar" style="background: linear-gradient(135deg, rgba(142, 104, 184, 0.1), rgba(16, 185, 129, 0.1)); border: 1px solid rgba(142, 104, 184, 0.25); border-radius: 12px; padding: 12px 18px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 1.4rem;">⚡</span>
+            <div>
+              <strong style="color: var(--admin-purple-dark); font-size: 0.92rem;">Netlify Deployment Active</strong>
+              <p style="margin: 2px 0 0; font-size: 0.84rem; color: #4B5563;">Guest responses &amp; gift pledges are recorded in real time inside your <strong>Netlify Dashboard &gt; Forms</strong> with 1-click CSV download and email notifications.</p>
+            </div>
+          </div>
+          <a href="https://app.netlify.com" target="_blank" rel="noopener noreferrer" class="btn-admin btn-admin-outline" style="font-size: 0.82rem; padding: 6px 14px; text-decoration: none;">
+            Open Netlify Forms ↗
+          </a>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Responses</div>
+              <div class="stat-value" id="statTotal">0</div>
+            </div>
+            <div class="stat-icon">📋</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Confirmed Attending</div>
+              <div class="stat-value" id="statAttending" style="color: #059669;">0</div>
+            </div>
+            <div class="stat-icon">🎉</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Guests Attending</div>
+              <div class="stat-value" id="statTotalGuests" style="color: #8E68B8;">0</div>
+            </div>
+            <div class="stat-icon">👥</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Unable to Attend</div>
+              <div class="stat-value" id="statDeclined" style="color: #DC2626;">0</div>
+            </div>
+            <div class="stat-icon">💌</div>
+          </div>
+        </div>
+
+        <div class="admin-actions-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by guest name, phone, or email...">
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-chip active" data-filter="all">All (<span id="countAll">0</span>)</button>
+            <button type="button" class="filter-chip" data-filter="attending">Attending (<span id="countAttending">0</span>)</button>
+            <button type="button" class="filter-chip" data-filter="declined">Declined (<span id="countDeclined">0</span>)</button>
+          </div>
+
+          <div class="export-btns">
+            <button type="button" class="btn-admin btn-admin-outline" id="exportCsvBtn" title="Download spreadsheet CSV">
+              <span>📥 Export CSV</span>
+            </button>
+            <button type="button" class="btn-admin btn-admin-primary" id="exportPdfBtn" title="Print or save as polished PDF">
+              <span>🖨️ Export PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="rsvp-table" id="rsvpTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Guest Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Party Size</th>
+                <th>Dietary / Notes</th>
+                <th>Date RSVP'd</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="rsvpTableBody"></tbody>
+          </table>
+
+          <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">📭</div>
+            <h3 style="margin-bottom: 6px;">No RSVP records found</h3>
+            <p style="font-size: 0.9rem;">No matching guests found. Share the RSVP link or clear your search filters.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="viewContributions" style="display: none;">
+
+        <div class="print-header">
+          <h1 style="font-family: 'Playfair Display', serif; color: #8E68B8; margin: 0 0 4px;">Kay weds' Victor 💕 — Financial Relief &amp; Gifts Registry</h1>
+          <p style="margin: 0; color: #666; font-size: 14px;">Wedding Celebration: Wednesday, 16 December 2026 • Exported on <span class="printDate"></span></p>
+        </div>
+
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Raised (KES)</div>
+              <div class="stat-value" id="statReliefKes" style="color: #059669; font-size: 1.85rem;">KSh 0</div>
+            </div>
+            <div class="stat-icon">💰</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Raised (USD Equiv)</div>
+              <div class="stat-value" id="statReliefUsd" style="color: #8E68B8; font-size: 1.85rem;">$0</div>
+            </div>
+            <div class="stat-icon">💵</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Contributors</div>
+              <div class="stat-value" id="statReliefDonors">0</div>
+            </div>
+            <div class="stat-icon">💝</div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Average Gift</div>
+              <div class="stat-value" id="statReliefAvg" style="font-size: 1.65rem;">KSh 0</div>
+            </div>
+            <div class="stat-icon">✨</div>
+          </div>
+        </div>
+
+        <div class="admin-actions-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="contribSearchInput" class="search-input" placeholder="Search by donor name, phone, ref, or message...">
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-chip active" data-contrib-filter="all">All (<span id="countContribAll">0</span>)</button>
+
+            <button type="button" class="filter-chip" data-contrib-filter="stripe">Stripe (<span id="countStripe">0</span>)</button>
+            <button type="button" class="filter-chip" data-contrib-filter="mpesa">M-Pesa Till (<span id="countMpesa">0</span>)</button>
+          </div>
+
+          <div class="export-btns">
+            <button type="button" class="btn-admin btn-admin-outline" id="exportContribCsvBtn" title="Download contributions CSV">
+              <span>📥 Export CSV</span>
+            </button>
+            <button type="button" class="btn-admin btn-admin-primary" id="exportContribPdfBtn" title="Print or save as polished PDF">
+              <span>🖨️ Export PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="rsvp-table" id="contribTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Contributor</th>
+                <th>Contact</th>
+                <th>Amount</th>
+                <th>Category / Fund</th>
+                <th>Method</th>
+                <th>Reference</th>
+                <th>Well Wishes / Message</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="contribTableBody"></tbody>
+          </table>
+
+          <div class="empty-state" id="contribEmptyState" style="display: none;">
+            <div class="empty-icon">🎁</div>
+            <h3 style="margin-bottom: 6px;">No contributions recorded yet</h3>
+            <p style="font-size: 0.9rem;">When friends and family bless you through the Financial Relief page, details appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="viewWeddingEditor" style="display: none;">
+        <div class="editor-toolbar">
+          <div>
+            <strong style="color: var(--admin-purple-dark); font-size: 1rem;">Wedding Day Live Editor (Netlify Blobs)</strong>
+            <div style="margin-top: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class="editor-status-pill" id="editorStatusPill">Loading live config...</span>
+              <span style="font-size: 0.8rem; color: var(--admin-text-muted);">Edit Wi-Fi, charging stations, food, schedule &amp; instructions, then click <strong>Publish Live</strong> to update all guests instantly.</span>
+            </div>
+          </div>
+          <div class="editor-toolbar-actions">
+            <input type="password" id="edPublishSecretInput" class="editor-input" style="width: 190px; padding: 7px 10px; font-size: 0.82rem;" placeholder="Admin / Publish secret" title="Matches WEDDING_ADMIN_SECRET (or your dashboard password)">
+            <button type="button" class="btn-admin btn-admin-primary" id="edPublishLiveBtn">🚀 Publish Live to All Guests</button>
+            <button type="button" class="btn-admin btn-admin-outline" id="edSavePreviewBtn">💾 Local Preview</button>
+            <button type="button" class="btn-admin btn-admin-outline" id="edDownloadJsonBtn">⬇️ Export JSON</button>
+            <label class="btn-admin btn-admin-outline" style="cursor: pointer;">
+              <span>📂 Import JSON</span>
+              <input type="file" id="edImportJsonInput" accept=".json,application/json" style="display:none;">
+            </label>
+            <a href="index.html" target="_blank" class="btn-admin btn-admin-outline" style="text-decoration:none;">👁️ View Live Page ↗</a>
+            <button type="button" class="btn-admin btn-admin-danger" id="edResetBtn">↺ Reset to Default</button>
+          </div>
+        </div>
+
+        <!-- 1. Wi-Fi, Photos & Charging / Facilities -->
+        <div class="editor-section-card">
+          <div class="editor-section-head">
+            <div>
+              <h2 class="editor-section-title">1. Guest Wi-Fi, Charging Stations &amp; On-Site Comforts</h2>
+              <p class="editor-section-sub">Quickly change Wi-Fi password, router coverage notes, charging port locations, restrooms, or photo links.</p>
+            </div>
+          </div>
+
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="edWifiSsid">Wi-Fi Network Name (SSID)</label>
+              <input type="text" id="edWifiSsid" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edWifiPass">Wi-Fi Password</label>
+              <input type="text" id="edWifiPass" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edWifiBadge">Wi-Fi Card Badge</label>
+              <input type="text" id="edWifiBadge" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edWifiTitle">Wi-Fi Card Title</label>
+              <input type="text" id="edWifiTitle" class="editor-input">
+            </div>
+          </div>
+
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="edWifiDesc">Wi-Fi Coverage Description</label>
+              <textarea id="edWifiDesc" class="editor-textarea"></textarea>
+            </div>
+            <div class="editor-field">
+              <label for="edWifiNote">Wi-Fi Help / Backup Hotspot Note</label>
+              <textarea id="edWifiNote" class="editor-textarea"></textarea>
+            </div>
+          </div>
+
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="edPhotoIg">Instagram Handles</label>
+              <input type="text" id="edPhotoIg" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edPhotoHashtag">Wedding Hashtag</label>
+              <input type="text" id="edPhotoHashtag" class="editor-input">
+            </div>
+          </div>
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="edPhotoDriveUrl">Google Drive Photos Folder URL</label>
+              <input type="url" id="edPhotoDriveUrl" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edPhotoDesc">Photo Sharing Message</label>
+              <input type="text" id="edPhotoDesc" class="editor-input">
+            </div>
+          </div>
+
+          <div class="editor-section-head" style="margin-top: 16px; border-bottom: none; padding-bottom: 4px;">
+            <div>
+              <strong style="color: var(--admin-purple-dark);">On-Site Facilities (Charging Stations, Restrooms, Welcome Desk, First Aid)</strong>
+            </div>
+            <button type="button" class="btn-admin btn-admin-outline" id="edAddFacilityBtn">+ Add Facility / Station</button>
+          </div>
+          <div class="editor-repeater-list" id="edFacilitiesList"></div>
+        </div>
+
+        <!-- 2. Announcement, Hero & Essentials Strip -->
+        <div class="editor-section-card">
+          <div class="editor-section-head">
+            <div>
+              <h2 class="editor-section-title">2. Welcome Greeting, Announcement &amp; Essentials Strip</h2>
+              <p class="editor-section-sub">Update the top banner, hero welcome message, Google Maps link, and the 5 quick-glance cards.</p>
+            </div>
+          </div>
+
+          <div class="editor-field">
+            <label for="edAnnouncementText">Top Announcement Bar Text</label>
+            <input type="text" id="edAnnouncementText" class="editor-input">
+          </div>
+
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="edHeroBadge">Hero Badge</label>
+              <input type="text" id="edHeroBadge" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edHeroGreeting">Hero Greeting</label>
+              <input type="text" id="edHeroGreeting" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edDateEyebrow">Date Block Eyebrow</label>
+              <input type="text" id="edDateEyebrow" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edDateMain">Date Block Main Text</label>
+              <input type="text" id="edDateMain" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edVenuePreview">Date Block Venue Line</label>
+              <input type="text" id="edVenuePreview" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edMapsUrl">Google Maps Link</label>
+              <input type="url" id="edMapsUrl" class="editor-input">
+            </div>
+          </div>
+
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="edHeroLead">Welcome Headline Lead</label>
+              <textarea id="edHeroLead" class="editor-textarea"></textarea>
+            </div>
+            <div class="editor-field">
+              <label for="edHeroSublead">Welcome Sub-lead</label>
+              <textarea id="edHeroSublead" class="editor-textarea"></textarea>
+            </div>
+          </div>
+
+          <div class="editor-section-head" style="margin-top: 12px; border-bottom: none; padding-bottom: 4px;">
+            <strong style="color: var(--admin-purple-dark);">At-a-Glance Essentials Strip</strong>
+            <button type="button" class="btn-admin btn-admin-outline" id="edAddEssentialBtn">+ Add Essential</button>
+          </div>
+          <div class="editor-repeater-list" id="edEssentialsList"></div>
+        </div>
+
+        <!-- 3. Guest Instructions & Etiquette -->
+        <div class="editor-section-card">
+          <div class="editor-section-head">
+            <div>
+              <h2 class="editor-section-title">3. Guest Instructions &amp; Etiquette Cards</h2>
+              <p class="editor-section-sub">Edit arrival cutoff, phone rules, seating guidance, dress code, or add new reminders.</p>
+            </div>
+            <button type="button" class="btn-admin btn-admin-outline" id="edAddInstructionBtn">+ Add Instruction Card</button>
+          </div>
+          <div class="editor-repeater-list" id="edInstructionsList"></div>
+        </div>
+
+        <!-- 4. Order of Procession & Program Schedule -->
+        <div class="editor-section-card">
+          <div class="editor-section-head">
+            <div>
+              <h2 class="editor-section-title">4. Order of Procession &amp; Today's Program</h2>
+              <p class="editor-section-sub">Adjust ceremony order or update exact times and locations on the day.</p>
+            </div>
+          </div>
+
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="edProcBadge">Procession Tag</label>
+              <input type="text" id="edProcBadge" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edProcTitle">Procession Title</label>
+              <input type="text" id="edProcTitle" class="editor-input">
+            </div>
+          </div>
+          <div class="editor-field">
+            <label for="edProcIntro">Procession Intro Note</label>
+            <input type="text" id="edProcIntro" class="editor-input">
+          </div>
+
+          <div class="editor-section-head" style="border-bottom: none; padding-bottom: 4px;">
+            <strong style="color: var(--admin-purple-dark);">Procession Steps</strong>
+            <button type="button" class="btn-admin btn-admin-outline" id="edAddProcStepBtn">+ Add Procession Step</button>
+          </div>
+          <div class="editor-repeater-list" id="edProcStepsList"></div>
+
+          <hr style="margin: 22px 0; border: none; border-top: 1px solid var(--admin-border);">
+
+          <div class="editor-field">
+            <label for="edScheduleTitle">Schedule Card Heading</label>
+            <input type="text" id="edScheduleTitle" class="editor-input">
+          </div>
+          <div class="editor-section-head" style="border-bottom: none; padding-bottom: 4px;">
+            <strong style="color: var(--admin-purple-dark);">Program Timeline Items</strong>
+            <button type="button" class="btn-admin btn-admin-outline" id="edAddScheduleItemBtn">+ Add Program Item</button>
+          </div>
+          <div class="editor-repeater-list" id="edScheduleList"></div>
+        </div>
+
+        <!-- 5. Food, Drinks & Banquet Menu -->
+        <div class="editor-section-card">
+          <div class="editor-section-head">
+            <div>
+              <h2 class="editor-section-title">5. Food, Drinks &amp; Banquet Menu</h2>
+              <p class="editor-section-sub">Update meal times, dishes, dietary notes, or cocktail &amp; evening bar options.</p>
+            </div>
+            <button type="button" class="btn-admin btn-admin-outline" id="edAddFoodCardBtn">+ Add Menu Card</button>
+          </div>
+          <div class="editor-repeater-list" id="edFoodList"></div>
+        </div>
+
+        <!-- 6. Directions & Wayfinding -->
+        <div class="editor-section-card">
+          <div class="editor-section-head">
+            <div>
+              <h2 class="editor-section-title">6. Directions &amp; Grounds Wayfinding</h2>
+              <p class="editor-section-sub">Update road directions, parking guidance, and the 4-step on-site wayfinding stops.</p>
+            </div>
+          </div>
+
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="edVenueName">Venue Name</label>
+              <input type="text" id="edVenueName" class="editor-input">
+            </div>
+            <div class="editor-field">
+              <label for="edVenueLocation">Venue Area / County</label>
+              <input type="text" id="edVenueLocation" class="editor-input">
+            </div>
+          </div>
+          <div class="editor-grid-2">
+            <div class="editor-field">
+              <label for="edRoadDirections">Road Directions</label>
+              <textarea id="edRoadDirections" class="editor-textarea"></textarea>
+            </div>
+            <div class="editor-field">
+              <label for="edParkingInfo">Parking &amp; Valet Info</label>
+              <textarea id="edParkingInfo" class="editor-textarea"></textarea>
+            </div>
+          </div>
+
+          <div class="editor-section-head" style="border-bottom: none; padding-bottom: 4px;">
+            <strong style="color: var(--admin-purple-dark);">Once You Arrive: Wayfinding Steps</strong>
+            <button type="button" class="btn-admin btn-admin-outline" id="edAddWayfindingBtn">+ Add Wayfinding Step</button>
+          </div>
+          <div class="editor-repeater-list" id="edWayfindingList"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+(function () {
+      'use strict';
+
+      let csrfToken = '';
+
+      const loginScreen = document.getElementById('loginScreen');
+      const dashboardScreen = document.getElementById('dashboardScreen');
+      const loginForm = document.getElementById('adminLoginForm');
+      const passwordInput = document.getElementById('adminPassword');
+      const loginError = document.getElementById('loginError');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const refreshBtn = document.getElementById('refreshBtn');
+
+      const tabRsvpsBtn = document.getElementById('tabRsvpsBtn');
+      const tabContributionsBtn = document.getElementById('tabContributionsBtn');
+      const tabWeddingEditorBtn = document.getElementById('tabWeddingEditorBtn');
+      const viewRsvps = document.getElementById('viewRsvps');
+      const viewContributions = document.getElementById('viewContributions');
+      const viewWeddingEditor = document.getElementById('viewWeddingEditor');
+
+      const rsvpTableBody = document.getElementById('rsvpTableBody');
+      const emptyState = document.getElementById('emptyState');
+      const searchInput = document.getElementById('searchInput');
+      const filterChips = document.querySelectorAll('[data-filter]');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      const exportPdfBtn = document.getElementById('exportPdfBtn');
+
+      const contribTableBody = document.getElementById('contribTableBody');
+      const contribEmptyState = document.getElementById('contribEmptyState');
+      const contribSearchInput = document.getElementById('contribSearchInput');
+      const contribFilterChips = document.querySelectorAll('[data-contrib-filter]');
+      const exportContribCsvBtn = document.getElementById('exportContribCsvBtn');
+      const exportContribPdfBtn = document.getElementById('exportContribPdfBtn');
+
+      const STORAGE_RSVPS_KEY = 'vic_carren_wedding_rsvps';
+      const STORAGE_CONTRIBS_KEY = 'vic_carren_wedding_contributions';
+      const SESSION_AUTH_KEY = 'vic_carren_admin_authed';
+      const SESSION_SECRET_KEY = 'vic_carren_admin_secret';
+      const ADMIN_SALT = 'vic_carren_wedding_salt_2026_nakuru_sec';
+      const ADMIN_PASSWORD_HASH = 'a2458bea8b6b4544ee4d0924279fbe7f37131f82304c8984c053273a5c47f43c';
+
+      let allRsvps = [];
+      let currentRsvpFilter = 'all';
+      let currentRsvpSearch = '';
+
+      let allContributions = [];
+      let currentContribFilter = 'all';
+      let currentContribSearch = '';
+
+      async function verifyClientPassword(password) {
+        try {
+          const enc = new TextEncoder();
+          const data = enc.encode(ADMIN_SALT + password);
+          const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          const hex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+          return hex === ADMIN_PASSWORD_HASH;
+        } catch (e) {
+          return password === 'sipta';
+        }
+      }
+
+      checkAuthStatus();
+
+      function checkAuthStatus() {
+        if (sessionStorage.getItem(SESSION_AUTH_KEY) === 'true') {
+          showDashboard();
+        } else {
+          showLogin();
+        }
+      }
+
+      function showLogin() {
+        dashboardScreen.style.display = 'none';
+        loginScreen.style.display = 'flex';
+        passwordInput.value = '';
+      }
+
+      function showDashboard() {
+        loginScreen.style.display = 'none';
+        dashboardScreen.style.display = 'block';
+        loadAllData();
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.style.display = 'none';
+        const password = passwordInput.value.trim();
+        if (!password) return;
+
+        const isMatch = await verifyClientPassword(password);
+        if (isMatch) {
+          sessionStorage.setItem(SESSION_AUTH_KEY, 'true');
+          sessionStorage.setItem(SESSION_SECRET_KEY, password);
+          passwordInput.value = '';
+          showDashboard();
+        } else {
+          loginError.textContent = 'Incorrect password. Please try again.';
+          loginError.style.display = 'block';
+          passwordInput.select();
+        }
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem(SESSION_AUTH_KEY);
+        sessionStorage.removeItem(SESSION_SECRET_KEY);
+        showLogin();
+      });
+
+      refreshBtn.addEventListener('click', () => {
+        loadAllData();
+      });
+
+      function switchTab(tab) {
+        tabRsvpsBtn.classList.toggle('active', tab === 'rsvps');
+        tabContributionsBtn.classList.toggle('active', tab === 'contribs');
+        if (tabWeddingEditorBtn) tabWeddingEditorBtn.classList.toggle('active', tab === 'editor');
+        viewRsvps.style.display = tab === 'rsvps' ? 'block' : 'none';
+        viewContributions.style.display = tab === 'contribs' ? 'block' : 'none';
+        if (viewWeddingEditor) viewWeddingEditor.style.display = tab === 'editor' ? 'block' : 'none';
+      }
+
+      tabRsvpsBtn.addEventListener('click', () => switchTab('rsvps'));
+      tabContributionsBtn.addEventListener('click', () => switchTab('contribs'));
+      if (tabWeddingEditorBtn) {
+        tabWeddingEditorBtn.addEventListener('click', () => {
+          switchTab('editor');
+          if (!editorInitialized) initWeddingDayEditor();
+        });
+      }
+
+      function loadAllData() {
+        loadRsvps();
+        loadContributions();
+      }
+
+      function loadRsvps() {
+        try {
+          const raw = localStorage.getItem(STORAGE_RSVPS_KEY);
+          allRsvps = raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          allRsvps = [];
+        }
+        updateRsvpStats();
+        renderRsvpTable();
+      }
+
+      function updateRsvpStats() {
+        const total = allRsvps.length;
+        const attendingList = allRsvps.filter(r => r.isAttending);
+        const declinedList = allRsvps.filter(r => !r.isAttending);
+        const totalGuests = attendingList.reduce((sum, r) => sum + (parseInt(r.guests, 10) || 1), 0);
+
+        document.getElementById('statTotal').textContent = total;
+        document.getElementById('statAttending').textContent = attendingList.length;
+        document.getElementById('statTotalGuests').textContent = totalGuests;
+        document.getElementById('statDeclined').textContent = declinedList.length;
+
+        document.getElementById('countAll').textContent = total;
+        document.getElementById('countAttending').textContent = attendingList.length;
+        document.getElementById('countDeclined').textContent = declinedList.length;
+        document.getElementById('badgeRsvpCount').textContent = total;
+
+        document.querySelectorAll('.printDate').forEach(el => {
+          el.textContent = new Date().toLocaleDateString('en-US', { dateStyle: 'full' });
+        });
+      }
+
+      function renderRsvpTable() {
+        let filtered = allRsvps.filter(item => {
+          if (currentRsvpFilter === 'attending' && !item.isAttending) return false;
+          if (currentRsvpFilter === 'declined' && item.isAttending) return false;
+
+          if (currentRsvpSearch) {
+            const q = currentRsvpSearch.toLowerCase();
+            const nameMatch = (item.name || '').toLowerCase().includes(q);
+            const phoneMatch = (item.phone || '').toLowerCase().includes(q);
+            const emailMatch = (item.email || '').toLowerCase().includes(q);
+            const dietMatch = (item.dietary || '').toLowerCase().includes(q);
+            if (!nameMatch && !phoneMatch && !emailMatch && !dietMatch) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          rsvpTableBody.innerHTML = '';
+          emptyState.style.display = 'block';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+
+        rsvpTableBody.innerHTML = filtered.map((item, idx) => {
+          const initials = (item.name || 'G').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+          const dateFormatted = item.timestamp ? new Date(item.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '-';
+          const diet = item.dietary ? escapeHtml(item.dietary) : '<span style="color:#AAA;">None</span>';
+
+          return `
+            <tr data-id="${escapeHtml(item.id || '')}">
+              <td style="color:#9CA3AF; font-weight:600;">${idx + 1}</td>
+              <td>
+                <div class="guest-name-cell">
+                  <div class="guest-avatar">${initials}</div>
+                  <div>
+                    <div>${escapeHtml(item.name || '-')}</div>
+                  </div>
+                </div>
+              </td>
+              <td>${escapeHtml(item.phone || '-')}</td>
+              <td>${item.email ? `<a href="mailto:${escapeHtml(item.email)}" style="color:var(--admin-purple); text-decoration:none;">${escapeHtml(item.email)}</a>` : '<span style="color:#AAA;">-</span>'}</td>
+              <td>
+                <span class="status-badge ${item.isAttending ? 'attending' : 'declined'}">
+                  ${item.isAttending ? '✓ Attending' : '✕ Declined'}
+                </span>
+              </td>
+              <td>
+                ${item.isAttending ? `<span class="party-badge">${item.guests || 1} guest(s)</span>` : '<span style="color:#AAA;">0</span>'}
+              </td>
+              <td>
+                <span class="dietary-tag" title="${escapeHtml(item.dietary || '')}">${diet}</span>
+              </td>
+              <td style="font-size:0.85rem; color:#6B7280;">${dateFormatted}</td>
+              <td>
+                <button type="button" class="action-icon-btn delete-rsvp-btn" data-id="${escapeHtml(item.id || '')}" data-name="${escapeHtml(item.name || '')}" title="Delete entry">
+                  🗑️
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.delete-rsvp-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const name = btn.getAttribute('data-name');
+            deleteRsvp(id, name);
+          });
+        });
+      }
+
+      function deleteRsvp(id, name) {
+        if (!confirm(`Are you sure you want to delete RSVP for "${name}"?`)) return;
+
+        allRsvps = allRsvps.filter(r => r.id !== id);
+        try {
+          localStorage.setItem(STORAGE_RSVPS_KEY, JSON.stringify(allRsvps));
+        } catch (e) {}
+        updateRsvpStats();
+        renderRsvpTable();
+      }
+
+      searchInput.addEventListener('input', (e) => {
+        currentRsvpSearch = e.target.value.trim();
+        renderRsvpTable();
+      });
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          filterChips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          currentRsvpFilter = chip.getAttribute('data-filter');
+          renderRsvpTable();
+        });
+      });
+
+      exportCsvBtn.addEventListener('click', () => {
+        if (allRsvps.length === 0) return alert('No RSVP records to export.');
+        const headers = ['Guest Name', 'Phone', 'Email', 'Attendance', 'Guest Count', 'Dietary Notes', 'Date Submitted'];
+        const rows = allRsvps.map(r => [
+          `"${(r.name || '').replace(/"/g, '""')}"`,
+          `"${(r.phone || '').replace(/"/g, '""')}"`,
+          `"${(r.email || '').replace(/"/g, '""')}"`,
+          `"${(r.attendance || (r.isAttending ? 'Attending' : 'Declined')).replace(/"/g, '""')}"`,
+          r.isAttending ? (r.guests || 1) : 0,
+          `"${(r.dietary || '').replace(/"/g, '""')}"`,
+          `"${r.timestamp ? new Date(r.timestamp).toLocaleString() : ''}"`
+        ]);
+        downloadCsv(`Vic_and_Carren_RSVP_List_${new Date().toISOString().slice(0, 10)}.csv`, [headers.join(','), ...rows.map(r => r.join(','))].join('\n'));
+      });
+
+      exportPdfBtn.addEventListener('click', () => window.print());
+
+      function loadContributions() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CONTRIBS_KEY);
+          allContributions = raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          allContributions = [];
+        }
+
+        updateContribStats();
+        renderContribTable();
+      }
+
+      function updateContribStats() {
+        const totalCount = allContributions.length;
+
+        let totalKes = 0;
+        let totalUsd = 0;
+
+        allContributions.forEach(c => {
+          const amt = parseFloat(c.amount) || 0;
+          const curr = (c.currency || 'KES').toUpperCase();
+          if (curr === 'KES') {
+            totalKes += amt;
+            totalUsd += amt / 130;
+          } else if (curr === 'USD') {
+            totalUsd += amt;
+            totalKes += amt * 130;
+          } else if (curr === 'EUR') {
+            totalUsd += amt * 1.08;
+            totalKes += amt * 140;
+          } else if (curr === 'GBP') {
+            totalUsd += amt * 1.28;
+            totalKes += amt * 165;
+          }
+        });
+
+        const avgKes = totalCount > 0 ? Math.round(totalKes / totalCount) : 0;
+
+        document.getElementById('statReliefKes').textContent = 'KSh ' + Math.round(totalKes).toLocaleString();
+        document.getElementById('statReliefUsd').textContent = '$' + Math.round(totalUsd).toLocaleString();
+        document.getElementById('statReliefDonors').textContent = totalCount;
+        document.getElementById('statReliefAvg').textContent = 'KSh ' + avgKes.toLocaleString();
+
+        document.getElementById('countContribAll').textContent = totalCount;
+        if (document.getElementById('countPesapal')) document.getElementById('countPesapal').textContent = '0';
+        document.getElementById('countStripe').textContent = allContributions.filter(c => (c.gateway || '').toLowerCase().includes('stripe')).length;
+        document.getElementById('countMpesa').textContent = allContributions.filter(c => (c.gateway || '').toLowerCase().includes('mpesa') || (c.gateway || '').toLowerCase().includes('m-pesa')).length;
+
+        document.getElementById('badgeContribCount').textContent = totalCount;
+      }
+
+      function renderContribTable() {
+        let filtered = allContributions.filter(item => {
+          const gw = (item.gateway || '').toLowerCase();
+          if (currentContribFilter === 'pesapal' && !gw.includes('pesapal')) return false;
+          if (currentContribFilter === 'stripe' && !gw.includes('stripe')) return false;
+          if (currentContribFilter === 'mpesa' && !gw.includes('mpesa') && !gw.includes('m-pesa')) return false;
+
+          if (currentContribSearch) {
+            const q = currentContribSearch.toLowerCase();
+            const nameMatch = (item.name || '').toLowerCase().includes(q);
+            const phoneMatch = (item.phone || '').toLowerCase().includes(q);
+            const emailMatch = (item.email || '').toLowerCase().includes(q);
+            const refMatch = (item.transactionRef || '').toLowerCase().includes(q);
+            const msgMatch = (item.message || '').toLowerCase().includes(q);
+            const fundMatch = (item.fund || '').toLowerCase().includes(q);
+            if (!nameMatch && !phoneMatch && !emailMatch && !refMatch && !msgMatch && !fundMatch) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          contribTableBody.innerHTML = '';
+          contribEmptyState.style.display = 'block';
+          return;
+        }
+
+        contribEmptyState.style.display = 'none';
+
+        contribTableBody.innerHTML = filtered.map((item, idx) => {
+          const initials = (item.name || 'B').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+          const dateFormatted = item.timestamp ? new Date(item.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '-';
+          const anonBadge = item.isAnonymous ? `<span style="display:inline-block; font-size:0.7rem; background:#FEF3C7; color:#B45309; padding:1px 6px; border-radius:999px; margin-left:4px;">Anonymous</span>` : '';
+
+          return `
+            <tr data-id="${escapeHtml(item.id || '')}">
+              <td style="color:#9CA3AF; font-weight:600;">${idx + 1}</td>
+              <td>
+                <div class="guest-name-cell">
+                  <div class="guest-avatar" style="background:#DCFCE7; color:#15803D;">${initials}</div>
+                  <div>
+                    <div>${escapeHtml(item.name || 'Anonymous')} ${anonBadge}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div style="font-size:0.86rem;">${escapeHtml(item.phone || '-')}</div>
+                ${item.email ? `<div style="font-size:0.8rem; color:var(--admin-purple);">${escapeHtml(item.email)}</div>` : ''}
+              </td>
+              <td style="font-weight:700; color:var(--admin-purple-dark); font-size:0.98rem;">
+                ${escapeHtml(item.currency || 'KES')} ${Number(item.amount || 0).toLocaleString()}
+              </td>
+              <td>
+                <span class="party-badge" style="background:var(--admin-lilac-light); color:var(--admin-purple-dark);">
+                  ${escapeHtml(item.fund || 'General Relief')}
+                </span>
+              </td>
+              <td>
+                <span style="font-weight:600; font-size:0.85rem; color:#374151;">${escapeHtml(item.gateway || 'M-Pesa Direct')}</span>
+              </td>
+              <td>
+                <code style="font-size:0.8rem; background:#F3F4F6; padding:3px 6px; border-radius:4px; font-family:monospace;">${escapeHtml(item.transactionRef || '-')}</code>
+              </td>
+              <td style="max-width: 220px; font-size:0.85rem; color:#4B5563; font-style: italic;">
+                ${item.message ? `&ldquo;${escapeHtml(item.message)}&rdquo;` : '<span style="color:#AAA;">No note attached</span>'}
+              </td>
+              <td style="font-size:0.82rem; color:#6B7280; white-space:nowrap;">${dateFormatted}</td>
+              <td>
+                <button type="button" class="action-icon-btn delete-contrib-btn" data-id="${escapeHtml(item.id || '')}" data-name="${escapeHtml(item.name || '')}" title="Delete contribution record">
+                  🗑️
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.delete-contrib-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const name = btn.getAttribute('data-name');
+            deleteContribution(id, name);
+          });
+        });
+      }
+
+      function deleteContribution(id, name) {
+        if (!confirm(`Are you sure you want to remove the contribution record from "${name}"?`)) return;
+
+        allContributions = allContributions.filter(c => c.id !== id);
+        try {
+          localStorage.setItem(STORAGE_CONTRIBS_KEY, JSON.stringify(allContributions));
+        } catch (e) {}
+        updateContribStats();
+        renderContribTable();
+      }
+
+      contribSearchInput.addEventListener('input', (e) => {
+        currentContribSearch = e.target.value.trim();
+        renderContribTable();
+      });
+
+      contribFilterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          contribFilterChips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          currentContribFilter = chip.getAttribute('data-contrib-filter');
+          renderContribTable();
+        });
+      });
+
+      exportContribCsvBtn.addEventListener('click', () => {
+        if (allContributions.length === 0) return alert('No contribution records to export.');
+        const headers = ['Contributor Name', 'Phone', 'Email', 'Amount', 'Currency', 'Fund Category', 'Gateway', 'Transaction Ref', 'Status', 'Message', 'Anonymous', 'Date'];
+        const rows = allContributions.map(c => [
+          `"${(c.name || '').replace(/"/g, '""')}"`,
+          `"${(c.phone || '').replace(/"/g, '""')}"`,
+          `"${(c.email || '').replace(/"/g, '""')}"`,
+          c.amount || 0,
+          `"${c.currency || 'KES'}"`,
+          `"${(c.fund || '').replace(/"/g, '""')}"`,
+          `"${(c.gateway || '').replace(/"/g, '""')}"`,
+          `"${(c.transactionRef || '').replace(/"/g, '""')}"`,
+          `"${(c.status || 'Confirmed').replace(/"/g, '""')}"`,
+          `"${(c.message || '').replace(/"/g, '""')}"`,
+          c.isAnonymous ? 'Yes' : 'No',
+          `"${c.timestamp ? new Date(c.timestamp).toLocaleString() : ''}"`
+        ]);
+        downloadCsv(`Vic_and_Carren_Financial_Relief_${new Date().toISOString().slice(0, 10)}.csv`, [headers.join(','), ...rows.map(r => r.join(','))].join('\n'));
+      });
+
+      exportContribPdfBtn.addEventListener('click', () => window.print());
+
+      function downloadCsv(fileName, content) {
+        const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', fileName);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      refreshBtn.addEventListener('click', () => {
+        refreshBtn.style.opacity = '0.5';
+        loadAllData().finally(() => {
+          setTimeout(() => { refreshBtn.style.opacity = '1'; }, 300);
+        });
+      });
+
+      setInterval(() => {
+        if (dashboardScreen.style.display !== 'none') {
+          loadAllData();
+        }
+      }, 30000);
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      /* =====================================================
+         Wedding Day Live Config Editor (Zero-Backend)
+         ===================================================== */
+      const CONFIG_STORAGE_KEY = 'vic_carren_wedding_day_config';
+      let editorInitialized = false;
+      let editorConfig = null;
+
+      function getFallbackConfig() {
+        return {
+          announcementText: 'Wedding Day Guide: Wednesday, 16 December 2026 • Infinite Green Events Garden, Nakuru',
+          hero: {
+            badge: 'Karibu • Wedding Day Guest Guide',
+            greeting: 'Welcome, Dear Guest! 💕',
+            lead: 'We are so overjoyed to welcome you to our wedding celebration!',
+            sublead: 'Everything you need for today—guest instructions, Wi-Fi, the order of program, food & drinks, and venue directions—is right here before you head into the full site.',
+            dateEyebrow: 'CELEBRATING TOGETHER • NAKURU',
+            dateMain: 'WEDNESDAY, 16 DECEMBER 2026',
+            venuePreview: 'Infinite Green Events Garden • Kiamunyi, Nakuru',
+            mapsUrl: 'https://maps.app.goo.gl/vGDfag2cUTghA8px8'
+          },
+          essentials: [],
+          instructions: [],
+          wifi: { badge: '📶 Complimentary Venue Wi-Fi', title: 'Instant Guest Hotspot', desc: '', ssid: '', password: '', note: '' },
+          photoSharing: { desc: '', instagram: '', hashtag: '', driveUrl: '' },
+          facilities: [],
+          procession: { badge: '', title: 'Order of Procession', intro: '', steps: [] },
+          schedule: { title: 'Wednesday, 16 December 2026', items: [] },
+          food: [],
+          directions: { venueName: '', venueLocation: '', roadDirections: '', parkingInfo: '', wayfindingSteps: [] }
+        };
+      }
+
+      function setEditorStatus(msg, isSaved) {
+        const pill = document.getElementById('editorStatusPill');
+        if (!pill) return;
+        pill.textContent = msg;
+        pill.classList.toggle('saved', !!isSaved);
+      }
+
+      function moveArrItem(arr, idx, dir) {
+        const next = idx + dir;
+        if (next < 0 || next >= arr.length) return;
+        const tmp = arr[idx];
+        arr[idx] = arr[next];
+        arr[next] = tmp;
+      }
+
+      function initWeddingDayEditor() {
+        editorInitialized = true;
+        const secretInput = document.getElementById('edPublishSecretInput');
+        if (secretInput && !secretInput.value) {
+          secretInput.value = sessionStorage.getItem(SESSION_SECRET_KEY) || '';
+        }
+
+        const localRaw = localStorage.getItem(CONFIG_STORAGE_KEY);
+        if (localRaw) {
+          try {
+            editorConfig = JSON.parse(localRaw);
+            populateEditorForm();
+            setEditorStatus('Local draft loaded (not yet published to Netlify Blobs)', false);
+            bindEditorEvents();
+            return;
+          } catch (e) {}
+        }
+
+        setEditorStatus('Loading live config from Netlify Blobs...', false);
+
+        function loadDefaultStaticFile() {
+          return fetch('wedding-day-config.json?v=' + Date.now(), { cache: 'no-store' })
+            .then(res => (res.ok ? res.json() : null))
+            .then(cfg => {
+              editorConfig = cfg || getFallbackConfig();
+              populateEditorForm();
+              setEditorStatus(cfg ? 'Loaded default wedding-day-config.json (ready to publish)' : 'Loaded default template', false);
+            })
+            .catch(() => {
+              editorConfig = getFallbackConfig();
+              populateEditorForm();
+              setEditorStatus('Loaded default template', false);
+            });
+        }
+
+        fetch('/.netlify/functions/get-config?v=' + Date.now(), { cache: 'no-store' })
+          .then(res => (res.ok ? res.json() : null))
+          .then(payload => {
+            if (payload && payload.ok && payload.config) {
+              editorConfig = payload.config;
+              populateEditorForm();
+              const when = payload.updatedAt ? ' (' + new Date(payload.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ')' : '';
+              setEditorStatus('Loaded live config from Netlify Blobs' + when, true);
+              return;
+            }
+            return loadDefaultStaticFile();
+          })
+          .catch(() => loadDefaultStaticFile())
+          .finally(() => bindEditorEvents());
+      }
+
+      function val(id) {
+        const el = document.getElementById(id);
+        return el ? el.value : '';
+      }
+
+      function setVal(id, v) {
+        const el = document.getElementById(id);
+        if (el) el.value = v || '';
+      }
+
+      function populateEditorForm() {
+        const c = editorConfig;
+        setVal('edAnnouncementText', c.announcementText);
+        if (c.hero) {
+          setVal('edHeroBadge', c.hero.badge);
+          setVal('edHeroGreeting', c.hero.greeting);
+          setVal('edHeroLead', c.hero.lead);
+          setVal('edHeroSublead', c.hero.sublead);
+          setVal('edDateEyebrow', c.hero.dateEyebrow);
+          setVal('edDateMain', c.hero.dateMain);
+          setVal('edVenuePreview', c.hero.venuePreview);
+          setVal('edMapsUrl', c.hero.mapsUrl);
+        }
+        if (c.wifi) {
+          setVal('edWifiBadge', c.wifi.badge);
+          setVal('edWifiTitle', c.wifi.title);
+          setVal('edWifiDesc', c.wifi.desc);
+          setVal('edWifiSsid', c.wifi.ssid);
+          setVal('edWifiPass', c.wifi.password);
+          setVal('edWifiNote', c.wifi.note);
+        }
+        if (c.photoSharing) {
+          setVal('edPhotoDesc', c.photoSharing.desc);
+          setVal('edPhotoIg', c.photoSharing.instagram);
+          setVal('edPhotoHashtag', c.photoSharing.hashtag);
+          setVal('edPhotoDriveUrl', c.photoSharing.driveUrl);
+        }
+        if (c.procession) {
+          setVal('edProcBadge', c.procession.badge);
+          setVal('edProcTitle', c.procession.title);
+          setVal('edProcIntro', c.procession.intro);
+        }
+        if (c.schedule) {
+          setVal('edScheduleTitle', c.schedule.title);
+        }
+        if (c.directions) {
+          setVal('edVenueName', c.directions.venueName);
+          setVal('edVenueLocation', c.directions.venueLocation);
+          setVal('edRoadDirections', c.directions.roadDirections);
+          setVal('edParkingInfo', c.directions.parkingInfo);
+        }
+
+        renderFacilitiesEditor();
+        renderEssentialsEditor();
+        renderInstructionsEditor();
+        renderProcessionEditor();
+        renderScheduleEditor();
+        renderFoodEditor();
+        renderWayfindingEditor();
+      }
+
+      function syncScalarFieldsToConfig() {
+        const c = editorConfig;
+        c.announcementText = val('edAnnouncementText').trim();
+        c.hero = {
+          badge: val('edHeroBadge').trim(),
+          greeting: val('edHeroGreeting').trim(),
+          lead: val('edHeroLead').trim(),
+          sublead: val('edHeroSublead').trim(),
+          dateEyebrow: val('edDateEyebrow').trim(),
+          dateMain: val('edDateMain').trim(),
+          venuePreview: val('edVenuePreview').trim(),
+          mapsUrl: val('edMapsUrl').trim()
+        };
+        c.wifi = {
+          badge: val('edWifiBadge').trim(),
+          title: val('edWifiTitle').trim(),
+          desc: val('edWifiDesc').trim(),
+          ssid: val('edWifiSsid').trim(),
+          password: val('edWifiPass').trim(),
+          note: val('edWifiNote').trim()
+        };
+        c.photoSharing = {
+          desc: val('edPhotoDesc').trim(),
+          instagram: val('edPhotoIg').trim(),
+          hashtag: val('edPhotoHashtag').trim(),
+          driveUrl: val('edPhotoDriveUrl').trim()
+        };
+        c.procession = c.procession || { steps: [] };
+        c.procession.badge = val('edProcBadge').trim();
+        c.procession.title = val('edProcTitle').trim();
+        c.procession.intro = val('edProcIntro').trim();
+        c.schedule = c.schedule || { items: [] };
+        c.schedule.title = val('edScheduleTitle').trim();
+        c.directions = c.directions || { wayfindingSteps: [] };
+        c.directions.venueName = val('edVenueName').trim();
+        c.directions.venueLocation = val('edVenueLocation').trim();
+        c.directions.roadDirections = val('edRoadDirections').trim();
+        c.directions.parkingInfo = val('edParkingInfo').trim();
+      }
+
+      function renderFacilitiesEditor() {
+        const container = document.getElementById('edFacilitiesList');
+        const list = editorConfig.facilities || (editorConfig.facilities = []);
+        container.innerHTML = list.map((item, idx) => `
+          <div class="editor-item-box" data-idx="${idx}">
+            <div class="editor-item-top">
+              <span class="editor-item-num">Facility #${idx + 1}</span>
+              <div class="editor-item-controls">
+                <button type="button" class="editor-mini-btn" data-act="up">↑</button>
+                <button type="button" class="editor-mini-btn" data-act="down">↓</button>
+                <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
+              </div>
+            </div>
+            <div class="editor-grid-2">
+              <div class="editor-field" style="margin-bottom:0;">
+                <label>Station / Facility Name</label>
+                <input type="text" class="editor-input" data-key="label" value="${escapeHtml(item.label || '')}">
+              </div>
+              <div class="editor-field" style="margin-bottom:0;">
+                <label>Location / Details</label>
+                <input type="text" class="editor-input" data-key="detail" value="${escapeHtml(item.detail || '')}">
+              </div>
+            </div>
+          </div>
+        `).join('');
+        wireRepeater(container, list, renderFacilitiesEditor);
+      }
+
+      function renderEssentialsEditor() {
+        const container = document.getElementById('edEssentialsList');
+        const list = editorConfig.essentials || (editorConfig.essentials = []);
+        container.innerHTML = list.map((item, idx) => `
+          <div class="editor-item-box" data-idx="${idx}">
+            <div class="editor-item-top">
+              <span class="editor-item-num">Essential #${idx + 1}</span>
+              <div class="editor-item-controls">
+                <button type="button" class="editor-mini-btn" data-act="up">↑</button>
+                <button type="button" class="editor-mini-btn" data-act="down">↓</button>
+                <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
+              </div>
+            </div>
+            <div class="editor-grid-2" style="grid-template-columns: 90px 1fr 1fr;">
+              <div class="editor-field" style="margin-bottom:0;">
+                <label>Icon</label>
+                <input type="text" class="editor-input" data-key="icon" value="${escapeHtml(item.icon || '')}">
+              </div>
+              <div class="editor-field" style="margin-bottom:0;">
+                <label>Label</label>
+                <input type="text" class="editor-input" data-key="label" value="${escapeHtml(item.label || '')}">
+              </div>
+              <div class="editor-field" style="margin-bottom:0;">
+                <label>Value</label>
+                <input type="text" class="editor-input" data-key="value" value="${escapeHtml(item.value || '')}">
+              </div>
+            </div>
+          </div>
+        `).join('');
+        wireRepeater(container, list, renderEssentialsEditor);
+      }
+
+      function renderInstructionsEditor() {
+        const container = document.getElementById('edInstructionsList');
+        const list = editorConfig.instructions || (editorConfig.instructions = []);
+        container.innerHTML = list.map((item, idx) => `
+          <div class="editor-item-box" data-idx="${idx}">
+            <div class="editor-item-top">
+              <span class="editor-item-num">Instruction #${idx + 1}</span>
+              <div class="editor-item-controls">
+                <button type="button" class="editor-mini-btn" data-act="up">↑</button>
+                <button type="button" class="editor-mini-btn" data-act="down">↓</button>
+                <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
+              </div>
+            </div>
+            <div class="editor-grid-2" style="grid-template-columns: 90px 1fr;">
+              <div class="editor-field">
+                <label>Icon</label>
+                <input type="text" class="editor-input" data-key="icon" value="${escapeHtml(item.icon || '')}">
+              </div>
+              <div class="editor-field">
+                <label>Title</label>
+                <input type="text" class="editor-input" data-key="title" value="${escapeHtml(item.title || '')}">
+              </div>
+            </div>
+            <div class="editor-field" style="margin-bottom:0;">
+              <label>Details</label>
+              <textarea class="editor-textarea" data-key="body">${escapeHtml(item.body || '')}</textarea>
+            </div>
+          </div>
+        `).join('');
+        wireRepeater(container, list, renderInstructionsEditor);
+      }
+
+      function renderProcessionEditor() {
+        const container = document.getElementById('edProcStepsList');
+        const proc = editorConfig.procession || (editorConfig.procession = { steps: [] });
+        const list = proc.steps || (proc.steps = []);
+        container.innerHTML = list.map((item, idx) => `
+          <div class="editor-item-box" data-idx="${idx}">
+            <div class="editor-item-top">
+              <span class="editor-item-num">Step ${String(idx + 1).padStart(2, '0')}</span>
+              <div class="editor-item-controls">
+                <label class="editor-checkbox-row" style="margin-right:8px;">
+                  <input type="checkbox" data-key="highlight" ${item.highlight ? 'checked' : ''}>
+                  <span>Highlight</span>
+                </label>
+                <button type="button" class="editor-mini-btn" data-act="up">↑</button>
+                <button type="button" class="editor-mini-btn" data-act="down">↓</button>
+                <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
+              </div>
+            </div>
+            <div class="editor-grid-2">
+              <div class="editor-field" style="margin-bottom:0;">
+                <label>Who / Role</label>
+                <input type="text" class="editor-input" data-key="title" value="${escapeHtml(item.title || '')}">
+              </div>
+              <div class="editor-field" style="margin-bottom:0;">
+                <label>Description</label>
+                <input type="text" class="editor-input" data-key="desc" value="${escapeHtml(item.desc || '')}">
+              </div>
+            </div>
+          </div>
+        `).join('');
+        wireRepeater(container, list, renderProcessionEditor);
+      }
+
+      function renderScheduleEditor() {
+        const container = document.getElementById('edScheduleList');
+        const sched = editorConfig.schedule || (editorConfig.schedule = { items: [] });
+        const list = sched.items || (sched.items = []);
+        container.innerHTML = list.map((item, idx) => `
+          <div class="editor-item-box" data-idx="${idx}">
+            <div class="editor-item-top">
+              <span class="editor-item-num">Program #${idx + 1}</span>
+              <div class="editor-item-controls">
+                <button type="button" class="editor-mini-btn" data-act="up">↑</button>
+                <button type="button" class="editor-mini-btn" data-act="down">↓</button>
+                <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
+              </div>
+            </div>
+            <div class="editor-grid-2">
+              <div class="editor-field">
+                <label>Time</label>
+                <input type="text" class="editor-input" data-key="time" value="${escapeHtml(item.time || '')}">
+              </div>
+              <div class="editor-field">
+                <label>Location / Tag Badge</label>
+                <input type="text" class="editor-input" data-key="badge" value="${escapeHtml(item.badge || '')}">
+              </div>
+              <div class="editor-field">
+                <label>Event Name</label>
+                <input type="text" class="editor-input" data-key="name" value="${escapeHtml(item.name || '')}">
+              </div>
+              <div class="editor-field">
+                <label>Badge Color Style</label>
+                <select class="editor-select" data-key="badgeStyle">
+                  <option value="cocktails" ${item.badgeStyle === 'cocktails' ? 'selected' : ''}>Cocktails / Welcome</option>
+                  <option value="ceremony" ${item.badgeStyle === 'ceremony' ? 'selected' : ''}>Ceremony</option>
+                  <option value="reception" ${item.badgeStyle === 'reception' ? 'selected' : ''}>Reception / Banquet</option>
+                  <option value="celebration" ${item.badgeStyle === 'celebration' ? 'selected' : ''}>Cake / Celebration</option>
+                  <option value="party" ${item.badgeStyle === 'party' ? 'selected' : ''}>Afterparty</option>
+                </select>
+              </div>
+            </div>
+            <div class="editor-field" style="margin-bottom:0;">
+              <label>Description</label>
+              <textarea class="editor-textarea" data-key="desc">${escapeHtml(item.desc || '')}</textarea>
+            </div>
+          </div>
+        `).join('');
+        wireRepeater(container, list, renderScheduleEditor);
+      }
+
+      function renderFoodEditor() {
+        const container = document.getElementById('edFoodList');
+        const list = editorConfig.food || (editorConfig.food = []);
+        container.innerHTML = list.map((card, cIdx) => {
+          const items = card.items || (card.items = []);
+          return `
+            <div class="editor-item-box" data-cidx="${cIdx}">
+              <div class="editor-item-top">
+                <span class="editor-item-num">Menu Card #${cIdx + 1}</span>
+                <div class="editor-item-controls">
+                  <label class="editor-checkbox-row" style="margin-right:8px;">
+                    <input type="checkbox" class="food-card-field" data-key="featured" ${card.featured ? 'checked' : ''}>
+                    <span>Featured</span>
+                  </label>
+                  <button type="button" class="editor-mini-btn" data-cact="up">↑</button>
+                  <button type="button" class="editor-mini-btn" data-cact="down">↓</button>
+                  <button type="button" class="editor-mini-btn danger" data-cact="del">Remove Card</button>
+                </div>
+              </div>
+              <div class="editor-grid-2">
+                <div class="editor-field">
+                  <label>Time &amp; Zone</label>
+                  <input type="text" class="editor-input food-card-field" data-key="time" value="${escapeHtml(card.time || '')}">
+                </div>
+                <div class="editor-field">
+                  <label>Card Title</label>
+                  <input type="text" class="editor-input food-card-field" data-key="title" value="${escapeHtml(card.title || '')}">
+                </div>
+              </div>
+              <div class="editor-sublist">
+                ${items.map((dish, dIdx) => `
+                  <div class="editor-grid-2" style="grid-template-columns: 1fr 1.6fr auto; align-items: end;" data-didx="${dIdx}">
+                    <div class="editor-field" style="margin-bottom:0;">
+                      <label>Course / Category</label>
+                      <input type="text" class="editor-input food-dish-field" data-dkey="label" value="${escapeHtml(dish.label || '')}">
+                    </div>
+                    <div class="editor-field" style="margin-bottom:0;">
+                      <label>Dishes / Details</label>
+                      <input type="text" class="editor-input food-dish-field" data-dkey="detail" value="${escapeHtml(dish.detail || '')}">
+                    </div>
+                    <button type="button" class="editor-mini-btn danger food-dish-del" style="height:38px;">✕</button>
+                  </div>
+                `).join('')}
+                <div>
+                  <button type="button" class="editor-mini-btn food-dish-add">+ Add Dish / Line</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.editor-item-box').forEach(box => {
+          const cIdx = parseInt(box.getAttribute('data-cidx'), 10);
+          box.querySelectorAll('.food-card-field').forEach(inp => {
+            inp.addEventListener('input', () => {
+              const k = inp.getAttribute('data-key');
+              list[cIdx][k] = inp.type === 'checkbox' ? inp.checked : inp.value;
+            });
+            inp.addEventListener('change', () => {
+              const k = inp.getAttribute('data-key');
+              list[cIdx][k] = inp.type === 'checkbox' ? inp.checked : inp.value;
+            });
+          });
+          box.querySelectorAll('[data-cact]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const act = btn.getAttribute('data-cact');
+              if (act === 'up') moveArrItem(list, cIdx, -1);
+              if (act === 'down') moveArrItem(list, cIdx, 1);
+              if (act === 'del') list.splice(cIdx, 1);
+              renderFoodEditor();
+            });
+          });
+          box.querySelectorAll('[data-didx]').forEach(row => {
+            const dIdx = parseInt(row.getAttribute('data-didx'), 10);
+            row.querySelectorAll('.food-dish-field').forEach(inp => {
+              inp.addEventListener('input', () => {
+                list[cIdx].items[dIdx][inp.getAttribute('data-dkey')] = inp.value;
+              });
+            });
+            const delBtn = row.querySelector('.food-dish-del');
+            if (delBtn) {
+              delBtn.addEventListener('click', () => {
+                list[cIdx].items.splice(dIdx, 1);
+                renderFoodEditor();
+              });
+            }
+          });
+          const addDishBtn = box.querySelector('.food-dish-add');
+          if (addDishBtn) {
+            addDishBtn.addEventListener('click', () => {
+              list[cIdx].items.push({ label: 'New Item', detail: '' });
+              renderFoodEditor();
+            });
+          }
+        });
+      }
+
+      function renderWayfindingEditor() {
+        const container = document.getElementById('edWayfindingList');
+        const dir = editorConfig.directions || (editorConfig.directions = { wayfindingSteps: [] });
+        const list = dir.wayfindingSteps || (dir.wayfindingSteps = []);
+        container.innerHTML = list.map((item, idx) => `
+          <div class="editor-item-box" data-idx="${idx}">
+            <div class="editor-item-top">
+              <span class="editor-item-num">Stop #${idx + 1}</span>
+              <div class="editor-item-controls">
+                <button type="button" class="editor-mini-btn" data-act="up">↑</button>
+                <button type="button" class="editor-mini-btn" data-act="down">↓</button>
+                <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
+              </div>
+            </div>
+            <div class="editor-grid-2">
+              <div class="editor-field">
+                <label>Badge</label>
+                <input type="text" class="editor-input" data-key="badge" value="${escapeHtml(item.badge || '')}">
+              </div>
+              <div class="editor-field">
+                <label>Stop Title</label>
+                <input type="text" class="editor-input" data-key="title" value="${escapeHtml(item.title || '')}">
+              </div>
+            </div>
+            <div class="editor-field" style="margin-bottom:0;">
+              <label>Guidance</label>
+              <textarea class="editor-textarea" data-key="desc">${escapeHtml(item.desc || '')}</textarea>
+            </div>
+          </div>
+        `).join('');
+        wireRepeater(container, list, renderWayfindingEditor);
+      }
+
+      function wireRepeater(container, list, rerender) {
+        container.querySelectorAll('.editor-item-box').forEach(box => {
+          const idx = parseInt(box.getAttribute('data-idx'), 10);
+          box.querySelectorAll('[data-key]').forEach(inp => {
+            const update = () => {
+              const k = inp.getAttribute('data-key');
+              list[idx][k] = inp.type === 'checkbox' ? inp.checked : inp.value;
+            };
+            inp.addEventListener('input', update);
+            inp.addEventListener('change', update);
+          });
+          box.querySelectorAll('[data-act]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const act = btn.getAttribute('data-act');
+              if (act === 'up') moveArrItem(list, idx, -1);
+              if (act === 'down') moveArrItem(list, idx, 1);
+              if (act === 'del') list.splice(idx, 1);
+              rerender();
+            });
+          });
+        });
+      }
+
+      let editorEventsBound = false;
+      function bindEditorEvents() {
+        if (editorEventsBound) return;
+        editorEventsBound = true;
+
+        document.getElementById('edAddFacilityBtn').addEventListener('click', () => {
+          editorConfig.facilities.push({ label: 'New Station', detail: '' });
+          renderFacilitiesEditor();
+        });
+        document.getElementById('edAddEssentialBtn').addEventListener('click', () => {
+          editorConfig.essentials.push({ icon: '✨', label: 'Label', value: 'Details' });
+          renderEssentialsEditor();
+        });
+        document.getElementById('edAddInstructionBtn').addEventListener('click', () => {
+          editorConfig.instructions.push({ icon: '📌', title: 'New Reminder', body: '' });
+          renderInstructionsEditor();
+        });
+        document.getElementById('edAddProcStepBtn').addEventListener('click', () => {
+          editorConfig.procession.steps.push({ title: 'Next Participant', desc: '', highlight: false });
+          renderProcessionEditor();
+        });
+        document.getElementById('edAddScheduleItemBtn').addEventListener('click', () => {
+          editorConfig.schedule.items.push({ time: '00:00 PM', badge: 'Location', badgeStyle: 'cocktails', name: 'New Event', desc: '' });
+          renderScheduleEditor();
+        });
+        document.getElementById('edAddFoodCardBtn').addEventListener('click', () => {
+          editorConfig.food.push({ time: 'Time • Location', title: '🍽️ New Menu Section', featured: false, items: [{ label: 'Highlight', detail: '' }] });
+          renderFoodEditor();
+        });
+        document.getElementById('edAddWayfindingBtn').addEventListener('click', () => {
+          editorConfig.directions.wayfindingSteps.push({ badge: 'Step ' + (editorConfig.directions.wayfindingSteps.length + 1), title: 'Next Stop', desc: '' });
+          renderWayfindingEditor();
+        });
+
+        document.getElementById('edPublishLiveBtn').addEventListener('click', async () => {
+          syncScalarFieldsToConfig();
+          const secretInput = document.getElementById('edPublishSecretInput');
+          const secret = (secretInput ? secretInput.value.trim() : '') || sessionStorage.getItem(SESSION_SECRET_KEY) || '';
+          if (!secret) {
+            alert('Please enter your Admin / Publish secret in the toolbar first.');
+            if (secretInput) secretInput.focus();
+            return;
+          }
+
+          const btn = document.getElementById('edPublishLiveBtn');
+          const orig = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = '⏳ Publishing...';
+          setEditorStatus('Saving live config to Netlify Blobs...', false);
+
+          try {
+            const res = await fetch('/.netlify/functions/save-config', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-admin-secret': secret
+              },
+              body: JSON.stringify({ config: editorConfig })
+            });
+
+            if (res.status === 404) {
+              setEditorStatus('Netlify Functions not active on this local server — deploy to Netlify or run "netlify dev"', false);
+              alert('Netlify Functions endpoint (/.netlify/functions/save-config) returned 404 on this static preview server. Deploy with Netlify CLI / Git (or run "netlify dev") to publish live to Netlify Blobs.');
+              return;
+            }
+
+            const data = await res.json().catch(() => ({}));
+            if (res.status === 401) {
+              setEditorStatus('Unauthorized: check your Admin / Publish secret', false);
+              alert('Unauthorized (401): The publish secret did not match WEDDING_ADMIN_SECRET or your master password.');
+              if (secretInput) secretInput.focus();
+              return;
+            }
+
+            if (!res.ok || !data.ok) {
+              throw new Error(data.error || ('HTTP ' + res.status));
+            }
+
+            localStorage.removeItem(CONFIG_STORAGE_KEY);
+            sessionStorage.setItem(SESSION_SECRET_KEY, secret);
+            const when = data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'just now';
+            setEditorStatus('Published live to Netlify Blobs (' + when + ') — all guests see this!', true);
+          } catch (err) {
+            setEditorStatus('Publish failed: ' + err.message, false);
+            alert('Failed to publish live config: ' + err.message);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+          }
+        });
+
+        document.getElementById('edSavePreviewBtn').addEventListener('click', () => {
+          syncScalarFieldsToConfig();
+          try {
+            localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(editorConfig));
+            setEditorStatus('Saved local draft! Open View Live Page to preview on this device', true);
+          } catch (e) {
+            alert('Unable to save to localStorage: ' + e.message);
+          }
+        });
+
+        document.getElementById('edDownloadJsonBtn').addEventListener('click', () => {
+          syncScalarFieldsToConfig();
+          const json = JSON.stringify(editorConfig, null, 2);
+          const blob = new Blob([json + '\n'], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'wedding-day-config.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          setEditorStatus('Exported wedding-day-config.json backup', true);
+        });
+
+        document.getElementById('edImportJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              editorConfig = parsed;
+              populateEditorForm();
+              setEditorStatus('Imported ' + file.name + ' (click Publish Live to push to guests)', true);
+            } catch (err) {
+              alert('Invalid JSON file: ' + err.message);
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('edResetBtn').addEventListener('click', async () => {
+          if (!confirm('Reset to the default wedding-day-config.json? If you have a live secret entered, this will also clear the Netlify Blobs override.')) return;
+          localStorage.removeItem(CONFIG_STORAGE_KEY);
+          const secretInput = document.getElementById('edPublishSecretInput');
+          const secret = (secretInput ? secretInput.value.trim() : '') || sessionStorage.getItem(SESSION_SECRET_KEY) || '';
+          if (secret) {
+            try {
+              await fetch('/.netlify/functions/save-config', {
+                method: 'DELETE',
+                headers: { 'x-admin-secret': secret }
+              });
+            } catch (e) {}
+          }
+          editorInitialized = false;
+          initWeddingDayEditor();
+        });
+      }
+
+    })();
+</script>
+</body>
+</html>

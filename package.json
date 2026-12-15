@@ -1,0 +1,13 @@
+{
+  "name": "kay-weds-victor-wedding",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Victor & Carren's Wedding Website with Netlify Functions & Blobs live Wedding Day Guest Guide editor",
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

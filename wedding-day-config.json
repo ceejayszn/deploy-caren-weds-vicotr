@@ -1,0 +1,277 @@
+{
+  "announcementText": "Wedding Day Guide: Wednesday, 16 December 2026 • Infinite Green Events Garden, Nakuru",
+  "hero": {
+    "badge": "Karibu • Wedding Day Guest Guide",
+    "greeting": "Welcome, Dear Guest! 💕",
+    "lead": "We are so overjoyed to welcome you to our wedding celebration!",
+    "sublead": "Everything you need for today—guest instructions, Wi-Fi, the order of program, food & drinks, and venue directions—is right here before you head into the full site.",
+    "dateEyebrow": "CELEBRATING TOGETHER • NAKURU",
+    "dateMain": "WEDNESDAY, 16 DECEMBER 2026",
+    "venuePreview": "Infinite Green Events Garden • Kiamunyi, Nakuru",
+    "mapsUrl": "https://maps.app.goo.gl/vGDfag2cUTghA8px8"
+  },
+  "essentials": [
+    { "icon": "📅", "label": "Wedding Date", "value": "Wed, 16 Dec 2026" },
+    { "icon": "🚪", "label": "Gates & Tea Open", "value": "09:00 AM Sharp" },
+    { "icon": "💍", "label": "Vows Begin", "value": "10:00 AM EAT" },
+    { "icon": "📍", "label": "Venue", "value": "Infinite Green, Kiamunyi" },
+    { "icon": "👗", "label": "Dress Code", "value": "Pastel Elegance" }
+  ],
+  "instructions": [
+    {
+      "icon": "⏰",
+      "title": "Arrival & 09:45 AM Seating Cutoff",
+      "body": "Gates open at 09:00 AM with warm Kenyan tea and welcome bites. Please be seated in the Garden Amphitheater by 09:45 AM so the bridal procession can begin smoothly at 10:00 AM."
+    },
+    {
+      "icon": "📵",
+      "title": "Unplugged Ceremony & Silent Phones",
+      "body": "Kindly switch phones to silent and hold off on aisle selfies during the vows so our photographers capture clean, heartfelt frames. Snap and share freely once Cocktail Hour begins!"
+    },
+    {
+      "icon": "🪑",
+      "title": "Reserved Seating & Ushers",
+      "body": "The front rows are reserved for parents, elders, and immediate family. Our friendly ushers in pastel accents will greet you at the Welcome Desk and guide you to your ceremony seat and banquet table."
+    },
+    {
+      "icon": "🧣",
+      "title": "Pastel Elegance & Evening Breeze",
+      "body": "Dress in soft pastel shades (blush, lilac, sage, powder blue, peach, or champagne—please avoid all-white and all-black). Nakuru cools down after 5:00 PM, so keep a light wrap or blazer nearby!"
+    },
+    {
+      "icon": "🥂",
+      "title": "Adults-Only Celebration",
+      "body": "While we adore all the little ones in our lives, today's celebration is adults-only (aside from the children in the bridal entourage) so every guest can relax, dine, and celebrate freely."
+    },
+    {
+      "icon": "🚗",
+      "title": "Valet Parking & Garden Care",
+      "body": "Enjoy complimentary guarded parking for 200+ vehicles with gate security and valet support. Please keep garden walkways clear and help us keep the grounds spotless using the provided bins."
+    }
+  ],
+  "wifi": {
+    "badge": "📶 Complimentary Venue Wi-Fi",
+    "title": "Instant Guest Hotspot",
+    "desc": "Strongest coverage at the Main Marquee Tent, Garden Veranda, and Welcome Desk.",
+    "ssid": "InfiniteGreen_Guests",
+    "password": "VicCarren2026",
+    "note": "💡 If you have trouble connecting, check with any usher at the Welcome Desk for the backup tent hotspot."
+  },
+  "photoSharing": {
+    "desc": "Once Cocktail Hour begins, we'd love to see the day through your eyes! Upload high-res snapshots directly to our shared wedding album or tag us on Instagram.",
+    "instagram": "@bett._carren & @vkorir_",
+    "hashtag": "#KayWedsVictor2026",
+    "driveUrl": "https://drive.google.com/drive/folders/1bVJ2cBZz23jbCNaQt-KWlQE-VIDksk-Y?usp=sharing"
+  },
+  "facilities": [
+    {
+      "label": "Welcome & Gift Desk",
+      "detail": "Located just past the main arch for printed programs, seating assistance, and gift envelopes."
+    },
+    {
+      "label": "Phone Charging Station",
+      "detail": "Available near the Main Marquee lounge corner—ask an usher if your battery runs low."
+    },
+    {
+      "label": "Restrooms & Washrooms",
+      "detail": "Clean, attended garden washrooms are signposted behind the Veranda Pavilion."
+    },
+    {
+      "label": "First Aid & Accessibility",
+      "detail": "Step-free garden paths and a standby first-aid kit are ready with our hospitality lead."
+    }
+  ],
+  "procession": {
+    "badge": "10:00 AM • Garden Amphitheater",
+    "title": "Order of Procession",
+    "intro": "Please rise joyfully when the bridal fanfare begins.",
+    "steps": [
+      {
+        "title": "Officiating Minister",
+        "desc": "Takes position at the floral altar to open the ceremony in prayer and blessing.",
+        "highlight": false
+      },
+      {
+        "title": "Parents of the Groom",
+        "desc": "Escorted to the reserved front-row family seating on the groom's side.",
+        "highlight": false
+      },
+      {
+        "title": "Parents of the Bride",
+        "desc": "Welcomed to the front-row seats of honor on the bride's side.",
+        "highlight": false
+      },
+      {
+        "title": "Victor (The Groom) & Best Man",
+        "desc": "Enter together to await Carren at the altar with joyful smiles.",
+        "highlight": false
+      },
+      {
+        "title": "Groomsmen & Bridesmaids",
+        "desc": "Walk the garden aisle in coordinated pastel elegance.",
+        "highlight": false
+      },
+      {
+        "title": "Ring Bearer & Flower Girls",
+        "desc": "Scatter fresh petals along the aisle ahead of the bride.",
+        "highlight": false
+      },
+      {
+        "title": "Carren (The Bride)",
+        "desc": "Guests stand as Carren makes her grand entrance down the aisle to Victor.",
+        "highlight": true
+      },
+      {
+        "title": "Vows, Rings & Recessional",
+        "desc": "Exchange of vows, blessing of the rings, signing of the certificate, and joyful exit!",
+        "highlight": false
+      }
+    ]
+  },
+  "schedule": {
+    "title": "Wednesday, 16 December 2026",
+    "items": [
+      {
+        "time": "09:00 AM",
+        "badge": "Main Gate & Welcome Desk",
+        "badgeStyle": "cocktails",
+        "name": "Gates Open & Welcome Tea",
+        "desc": "Valet parking opens. Check in at the Welcome Desk, pick up your program, and enjoy warm spiced tea & coffee."
+      },
+      {
+        "time": "09:30 AM",
+        "badge": "Garden Amphitheater",
+        "badgeStyle": "cocktails",
+        "name": "Guest Seating & String Prelude",
+        "desc": "Ushers guide guests to their seats to live string quartet melodies. Seating closes at 09:45 AM."
+      },
+      {
+        "time": "10:00 AM",
+        "badge": "Ceremony • Amphitheater",
+        "badgeStyle": "ceremony",
+        "name": "Sacred Wedding Vows & Rings",
+        "desc": "Bridal procession, exchange of vows, blessing of the marriage, and signing of the wedding certificate."
+      },
+      {
+        "time": "12:30 PM",
+        "badge": "Garden Veranda",
+        "badgeStyle": "cocktails",
+        "name": "Cocktail Hour & Family Portraits",
+        "desc": "Gourmet canapés, signature bridal mocktails, sparkling juice & keepsake portraits with the newlyweds."
+      },
+      {
+        "time": "02:00 PM",
+        "badge": "Main Marquee Tent",
+        "badgeStyle": "reception",
+        "name": "Grand Entrance & Wedding Banquet",
+        "desc": "Newlyweds' celebratory entrance, lavish Kenyan & continental buffet luncheon, heartfelt toasts & parents' blessings."
+      },
+      {
+        "time": "04:30 PM",
+        "badge": "Main Marquee Tent",
+        "badgeStyle": "celebration",
+        "name": "Cake Cutting & First Dance",
+        "desc": "Cutting of the multi-tiered artisanal wedding cake followed by Victor & Carren's first dance as husband and wife."
+      },
+      {
+        "time": "05:30 PM – Late",
+        "badge": "Marquee & Garden Dancefloor",
+        "badgeStyle": "party",
+        "name": "Live DJ, Dancing & Evening Joy",
+        "desc": "Hit the dancefloor! Enjoy evening tea, cocktails, great music, and unforgettable celebration under the Nakuru stars."
+      }
+    ]
+  },
+  "food": [
+    {
+      "time": "09:00 AM & 12:30 PM • Garden Veranda",
+      "title": "🥐 Welcome Tea & Cocktail Hour",
+      "featured": false,
+      "items": [
+        {
+          "label": "Morning Warm-Up (09:00 AM)",
+          "detail": "Kenyan spiced chai, freshly brewed coffee, mineral water & light pastries."
+        },
+        {
+          "label": "Cocktail Canapés (12:30 PM)",
+          "detail": "Crispy beef & veggie samosas, glazed chicken skewers, mini bites & fresh tropical fruit platters."
+        },
+        {
+          "label": "Signature Sips",
+          "detail": "Lilac berry bridal mocktails, passion-mint coolers, sparkling apple juice & champagne toast."
+        }
+      ]
+    },
+    {
+      "time": "02:00 PM • Main Marquee Tent",
+      "title": "🍛 Grand Wedding Banquet",
+      "featured": true,
+      "items": [
+        {
+          "label": "From the Grill & Mains",
+          "detail": "Tender nyama choma & slow-braised beef, herb-roasted chicken, and pan-seared Nakuru tilapia fillet."
+        },
+        {
+          "label": "Traditional & Accompaniments",
+          "detail": "Fragrant Swahili beef pilau, coconut steamed rice, soft layered chapatis & creamy mukimo / garlic mash."
+        },
+        {
+          "label": "Greens & Salads",
+          "detail": "Sautéed spinach & greens, kachumbari, coleslaw & fresh garden avocado salad."
+        },
+        {
+          "label": "Special Dietary Plates",
+          "detail": "Vegetarian, halal, and allergy-friendly meals are ready—just alert your table server or usher!"
+        }
+      ]
+    },
+    {
+      "time": "04:30 PM – Late • Marquee & Dancefloor",
+      "title": "🎂 Wedding Cake & Evening Bar",
+      "featured": false,
+      "items": [
+        {
+          "label": "Artisanal Wedding Cake",
+          "detail": "Multi-tiered celebration cake served across all tables right after the couple's first dance."
+        },
+        {
+          "label": "Sweet Finish",
+          "detail": "Fresh Rift Valley pineapple, mango & watermelon platters."
+        },
+        {
+          "label": "Evening Warmth & Drinks",
+          "detail": "Hot Kenyan tea & coffee station for the cool Nakuru evening, plus chilled sodas, juices & evening cocktails."
+        }
+      ]
+    }
+  ],
+  "directions": {
+    "venueName": "Infinite Green Events Garden",
+    "venueLocation": "Kiamunyi Area • Nakuru County, Kenya",
+    "roadDirections": "From Nakuru Town / A104 Highway, turn onto the Kiamunyi–Kabarak corridor and follow the lilac & gold wedding directional signs straight to Infinite Green Events Garden.",
+    "parkingInfo": "Complimentary guarded parking for 200+ vehicles right inside the main compound with valet & security assistance.",
+    "wayfindingSteps": [
+      {
+        "badge": "Step 1",
+        "title": "Main Gate & Valet Parking",
+        "desc": "Security & valet attendants will direct your car into the guarded lot and point you toward the floral welcome arch."
+      },
+      {
+        "badge": "Step 2",
+        "title": "Welcome & Gift Desk",
+        "desc": "Sign the guestbook, grab a printed ceremony program, connect to Wi-Fi, and enjoy warm tea or coffee before seating."
+      },
+      {
+        "badge": "Step 3",
+        "title": "Garden Amphitheater (10:00 AM)",
+        "desc": "Take your seat by 09:45 AM for the bridal procession, sacred vows, exchange of rings, and signing of the certificate."
+      },
+      {
+        "badge": "Step 4",
+        "title": "Veranda & Main Marquee Tent (12:30 PM+)",
+        "desc": "Stroll to the Garden Veranda for Cocktail Hour & photos, then enter the Main Marquee Tent for the banquet, cake & dancing!"
+      }
+    ]
+  }
+}
+

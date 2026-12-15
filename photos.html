@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Photo Gallery | Kay weds' Victor 💕</title>
+  <meta name="title" content="Photo Gallery | Kay weds' Victor 💕">
+  <meta name="description" content="Beautiful engagement and milestone photos of Victor &amp; Carren — celebrate love in pictures.">
+  <meta name="theme-color" content="#6D4696">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kay weds' Victor 💕">
+  <meta property="og:title" content="Photo Gallery | Kay weds' Victor 💕">
+  <meta property="og:description" content="Beautiful engagement and milestone photos of Victor &amp; Carren — celebrate love in pictures.">
+  <meta property="og:image" content="/assets/media/og_preview.jpg">
+  <meta property="og:image:secure_url" content="/assets/media/og_preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Victor &amp; Carren Photo Gallery">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Photo Gallery | Kay weds' Victor 💕">
+  <meta name="twitter:description" content="Beautiful engagement and milestone photos of Victor &amp; Carren.">
+  <meta name="twitter:image" content="/assets/media/og_preview.jpg">
+
+  <link rel="image_src" href="/assets/media/og_preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" onload="this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/media/web_KAY.webp" fetchpriority="high">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+
+  <audio id="bgAudio" loop preload="none" style="display:none;">
+    <source src="assets/media/uro_uro_ambient.mp3" type="audio/mpeg">
+  </audio>
+</head>
+<body class="page-photos">
+
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <aside class="announcement-bar" id="announcement-bar">
+    <div class="announcement-content">
+      <span class="announcement-text">
+        ✨ Save the Date: <strong>Wednesday, 16 December 2026</strong> • Celebrate with Vic &amp; Carren
+      </span>
+      <div class="header-actions">
+        <button type="button" class="audio-btn" id="audioToggleBtn" title="Play romantic ambient music">
+          <svg class="audio-icon audio-icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg class="audio-icon audio-icon-playing" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span class="audio-label">Music</span>
+        </button>
+        <button type="button" class="petals-toggle-btn" id="petalsToggleBtn" title="Toggle falling purple leaves" aria-label="Toggle falling purple leaves">&#x1F343; Leaves</button>
+      </div>
+    </div>
+  </aside>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-monogram">V &amp; C</span>
+        <span class="brand-title">Kay weds' Vic💕</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Welcome</a></li>
+          <li><a href="wedding.html" class="nav-link">Home</a></li>
+          <li><a href="our-story.html" class="nav-link">Our Story</a></li>
+          <li><a href="location.html" class="nav-link">Location &amp; Schedule</a></li>
+          <li><a href="photos.html" class="nav-link active">Photos</a></li>
+          <li><a href="rsvp.html" class="nav-link nav-rsvp-btn">RSVP</a></li>
+          <li><a href="financial-relief.html" class="nav-link">Financial Relief</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="page-banner-content">
+        <span class="section-eyebrow">Memories &amp; Smiles</span>
+        <h1 class="page-banner-title">Our Photo Gallery</h1>
+        <div class="flourish-divider">
+          <span class="flourish-line"></span>
+          <span class="flourish-icon">❦</span>
+          <span class="flourish-line"></span>
+        </div>
+        <p class="page-banner-subtitle">
+          Capturing the laughter, the quiet glances, and every chapter leading up to our big day. Click any photo to enlarge in full screen.
+        </p>
+      </div>
+    </section>
+
+    <section class="section photos-page-content">
+      <div class="section-container">
+
+        <div class="gallery-filters" role="tablist">
+          <button type="button" class="filter-btn active" data-filter="all">All Photos</button>
+          <button type="button" class="filter-btn" data-filter="portraits">Portraits &amp; Studio</button>
+          <button type="button" class="filter-btn" data-filter="engagement">Engagement &amp; Lilac Arch</button>
+          <button type="button" class="filter-btn" data-filter="adventures">Safari &amp; Adventures</button>
+          <button type="button" class="filter-btn" data-filter="celebration">Celebrations &amp; Motion</button>
+          <button type="button" class="filter-btn" data-filter="roots">Childhood &amp; Proposal</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+
+          <figure class="gallery-item" data-category="portraits">
+            <img src="assets/media/web_KAY.webp" alt="Vic & Carren studio engagement portrait" fetchpriority="high" decoding="sync">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Vic &amp; Carren • Studio Engagement Portrait</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="portraits">
+            <img src="assets/media/unnamed-4.webp" alt="Vic & Carren classic studio portrait" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Timeless Elegance • Vic &amp; Carren</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="engagement">
+            <img src="assets/media/IMG-20261029-WA0015.jpg" alt="Joyful laughter under the lilac floral arch" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Joyful Laughter • Lilac Floral Arch</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="engagement">
+            <img src="assets/media/IMG-20261029-WA0016.jpg" alt="Carren showing engagement ring beside Victor under lilac arch" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">She Said Yes • Engagement Ring &amp; Warm Smiles</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="engagement">
+            <img src="assets/media/IMG-20261029-WA0017.jpg" alt="Family introduction under lilac blossom arch" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Lilac Celebration • Family Introduction</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="adventures">
+            <img src="assets/media/IMG-20261029-WA0012.jpg" alt="Savannah safari quad biking adventure" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Savannah Safari • Quad Biking Adventure</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="adventures">
+            <img src="assets/media/IMG-20261029-WA0013.jpg" alt="Hiking the canyon in Maasai Shuka" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Canyon Rocks • In Traditional Maasai Shúkà</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="adventures">
+            <img src="assets/media/IMG-20261029-WA0014.jpg" alt="Hand in hand across canyon boulders" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">The Guiding Hand • Together Over Every Path</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="adventures">
+            <img src="assets/media/canyon_maasai_shuka_hands.jpg" alt="Climbing rugged canyon boulders hand in hand in Maasai Shuka" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Hand in Hand • Over Every Terrain</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="adventures">
+            <img src="assets/media/unnamed-5.webp" alt="Stepping forward side by side" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Stepping Forward Side by Side</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="celebration">
+            <img src="assets/media/web_IMG_2407.webp" alt="Vic & Carren on the garden lawn" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Garden Estate Lawn • Gaze of Forever</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="celebration">
+            <img src="assets/media/unnamed-6.webp" alt="Playful happiness on the estate grounds" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Pure Happiness • Celebratory Spirit</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="celebration">
+            <img src="assets/media/unnamed-7.webp" alt="Celebration selfie smiles" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Celebration Smiles • Together Forever</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="celebration">
+            <img src="assets/media/unnamed-8.webp" alt="Garden party selfie" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Garden Party • Sweet Moments</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="celebration">
+            <img src="assets/media/facetime_call_spark.jpg" alt="Late night video call FaceTime connection" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Late-Night Talks • Across the Miles</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="roots">
+            <img src="assets/media/baby_vic.avif" alt="Little Victor holding a puppy during childhood days" loading="lazy" onerror="this.onerror=null;this.src='https://user51332.na.imgto.link/public/20261104/8756b272b23051d8a7efbe3c-whatsapp-image-2026-11-03-at-9-14-59-pm.avif';">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Little Victor • Childhood Days &amp; Puppy Love 🐾</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="roots">
+            <img src="assets/media/baby_carren.avif" alt="Little Carren with radiant childhood smile in floral denim" loading="lazy" onerror="this.onerror=null;this.src='https://user51332.na.imgto.link/public/20261104/9b2f2ec6d7a7d6e79c1cb5bf-whatsapp-image-2026-11-03-at-9-15-28-pm.avif';">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Little Carren • Sweet Childhood Smile 🌸</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="roots">
+            <img src="assets/media/throwback_vic_swag.jpg" alt="Young Victor striking a lakeside hip-hop swag pose" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Victor's Lakeside Swag • 100% Swag, 0% Chill 😎✌️</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="roots">
+            <img src="assets/media/throwback_carren_pose.jpg" alt="Young Carren striking a runway pose on the driveway" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">Carren's Runway Era • Serving Driveway Haute Couture 💅✨</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="roots engagement">
+            <img src="assets/media/proposal_ring.avif" alt="The sparkling proposal ring on Carren's hand held by Victor" loading="lazy" onerror="this.onerror=null;this.src='https://user51332.na.imgto.link/public/20261104/adbf08abcb04e9e099398d94-whatsapp-image-2026-11-03-at-9-23-41-pm.avif';">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">🔍</span>
+              <figcaption class="gallery-caption">The Proposal Ring • Victor &amp; Carren's Forever Promise 💍</figcaption>
+            </div>
+          </figure>
+
+          <figure class="gallery-item" data-category="celebration" data-video-src="assets/media/KMBQ1266.MP4">
+            <img src="assets/media/video_poster.webp" alt="Vic & Carren celebration video" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-icon">▶</span>
+              <figcaption class="gallery-caption">Captured in Motion • Click to Play Video</figcaption>
+            </div>
+          </figure>
+
+        </div>
+
+        <div class="photo-upload-banner" style="background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(246,238,252,0.98) 100%); border: 1.5px solid rgba(162,107,199,0.35); box-shadow: 0 10px 32px rgba(107,33,90,0.08); margin-bottom: 24px;">
+          <div class="upload-icon" style="font-size: 2.4rem;">📁</div>
+          <div class="upload-text">
+            <h3 style="font-family: var(--font-serif-display); font-size: 1.45rem; color: var(--color-charcoal); margin-bottom: 6px;">All Wedding Photos &amp; Videos Cloud Drive</h3>
+            <p style="color: var(--color-muted); font-size: 0.95rem; line-height: 1.55; margin-bottom: 0;">
+              All raw and master full-resolution wedding ceremony photographs, reception moments, high-definition videos, and guest captures will be permanently preserved in our official Google Drive folder.
+            </p>
+          </div>
+          <div style="display:flex; justify-content:center; width:100%; margin-top: 14px;">
+            <a href="https://drive.google.com/drive/folders/1bVJ2cBZz23jbCNaQt-KWlQE-VIDksk-Y?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-flex; align-items:center; gap:9px; padding: 13px 28px; font-weight: 700; font-size: 0.95rem; box-shadow: 0 4px 16px rgba(107,33,90,0.25);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+              <span>Open Wedding Photos Drive Folder ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="photo-upload-banner">
+          <div class="upload-icon">📸</div>
+          <div class="upload-text">
+            <h3>Share Your Wedding Day Photos!</h3>
+            <p>During our wedding, use our official hashtag <strong>#KayWedsVic</strong> or <strong>#VicAndCarren2026</strong> so we can relive every angle of the celebration through your eyes!</p>
+          </div>
+          <div class="couple-social-links" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+            <a href="https://www.instagram.com/bett._carren/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="display:inline-flex;align-items:center;gap:7px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_photos_html_1" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_photos_html_1)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+              <span>Carren: @bett._carren</span>
+            </a>
+            <a href="https://www.instagram.com/vkorir_/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="display:inline-flex;align-items:center;gap:7px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_photos_html_2" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_photos_html_2)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+              <span>Victor: @vkorir_</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close image viewer">&times;</button>
+    <button type="button" class="lightbox-nav prev" id="lightboxPrevBtn" aria-label="Previous photo">&#10094;</button>
+    <div class="lightbox-content">
+      <img src="" alt="Enlarged photo" id="lightboxImg">
+      <video id="lightboxVideo" controls playsinline style="display:none; max-width:90vw; max-height:80vh; border-radius:12px;"></video>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Next photo">&#10095;</button>
+  </div>
+    <button type="button" class="lightbox-nav next" id="lightboxNextBtn" aria-label="Next photo">&#10095;</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-monogram">V &amp; C</div>
+      <h3 class="footer-title">Kay weds' Victor💕</h3>
+      <p class="footer-quote">“There is no remedy for love but to love more.”</p>
+            <div class="footer-couple-socials">
+        <span class="couple-social-label">Follow our journey on Instagram</span>
+        <div class="couple-social-links">
+          <a href="https://www.instagram.com/bett._carren/" target="_blank" rel="noopener noreferrer" class="couple-social-badge" title="Carren on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_photos_html_3" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_photos_html_3)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+            <span>Carren @bett._carren</span>
+          </a>
+          <a href="https://www.instagram.com/vkorir_/" target="_blank" rel="noopener noreferrer" class="couple-social-badge" title="Victor on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; vertical-align:middle; border-radius:4px;" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="igGrad_htdocs_photos_html_4" cx="20%" cy="115%" r="130%" fx="20%" fy="115%"><stop offset="0%" stop-color="#fdf497"/><stop offset="10%" stop-color="#fdf497"/><stop offset="45%" stop-color="#fd5949"/><stop offset="60%" stop-color="#d6249f"/><stop offset="90%" stop-color="#285AEB"/></radialGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad_htdocs_photos_html_4)"/><circle cx="12" cy="12" r="4.3" stroke="#ffffff" stroke-width="1.8" fill="none"/><circle cx="17.2" cy="6.8" r="1.2" fill="#ffffff"/></svg>
+            <span>Victor @vkorir_</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Welcome</a>
+        <a href="wedding.html">Home</a>
+        <a href="our-story.html">Our Story</a>
+        <a href="location.html">Location &amp; Schedule</a>
+        <a href="photos.html">Photos</a>
+        <a href="rsvp.html">RSVP</a>
+        <a href="financial-relief.html">Financial Relief</a>
+        <a href="admin.html" target="_blank" style="opacity: 0.75;" title="Wedding Admin Portal">Admin</a>
+      </div>
+      <div class="footer-bottom">
+        <p>Celebrating the wedding of Victor &amp; Carren • 16 December 2026</p>
+        <p class="withjoy-credit">Designed with Joy &amp; Elegance for Vic &amp; Carren 💕</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
