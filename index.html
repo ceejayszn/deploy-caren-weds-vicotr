@@ -37,7 +37,7 @@
 
   <link rel="preload" as="image" href="assets/media/web_KAY.webp" type="image/webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="styles.css?v=20261215c">
+  <link rel="stylesheet" href="styles.css?v=20261215d">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
 
@@ -249,6 +249,13 @@
       </div>
     </section>
 
+    <!-- 2b. Custom Cards (Top Placement) -->
+    <section id="custom-cards-top" class="section welcome-custom-section" style="display:none;">
+      <div class="section-container">
+        <div class="custom-cards-grid" id="wdCustomCardsTopGrid"></div>
+      </div>
+    </section>
+
     <!-- 3. Guest Instructions & Etiquette -->
     <section id="instructions" class="section welcome-rules-section">
       <div class="section-container">
@@ -344,7 +351,7 @@
         <div class="wifi-comforts-grid">
 
           <!-- Wi-Fi Credentials Card -->
-          <article class="wifi-card">
+          <article class="wifi-card" id="wdWifiCard">
             <div class="wifi-card-badge" id="wdWifiBadge">📶 Free Venue Wi-Fi</div>
             <h3 class="wifi-card-title" id="wdWifiTitle">Guest Hotspot</h3>
             <p class="wifi-card-desc" id="wdWifiDesc">Strongest at the Main Marquee Tent, Veranda &amp; Welcome Desk.</p>
@@ -374,7 +381,7 @@
           </article>
 
           <!-- Live Photo Sharing Card -->
-          <article class="comfort-card">
+          <article class="comfort-card" id="wdPhotoCard">
             <div class="wifi-card-badge">📸 Photo Sharing</div>
             <h3 class="wifi-card-title">Tag &amp; Upload Today</h3>
             <p class="wifi-card-desc" id="wdPhotoDesc">Upload your best moments to our shared album or tag us!</p>
@@ -391,7 +398,7 @@
           </article>
 
           <!-- Guest Comforts & Help Desk Card -->
-          <article class="comfort-card">
+          <article class="comfort-card" id="wdFacilitiesCard">
             <div class="wifi-card-badge">🔌 Charging &amp; Comforts</div>
             <h3 class="wifi-card-title">Where Everything Is</h3>
             <div class="facility-boxes-list" id="wdFacilitiesList">
@@ -442,7 +449,7 @@
         <div class="welcome-program-grid">
 
           <!-- Left Column: Order of Procession -->
-          <div class="procession-card">
+          <div class="procession-card" id="wdProcessionCard">
             <div class="procession-header">
               <span class="venue-tag" id="wdProcessionBadge">10:00 AM • Garden Amphitheater</span>
               <h3 class="schedule-title" style="margin-bottom: 6px;" id="wdProcessionTitle">Order of Procession</h3>
@@ -510,7 +517,7 @@
           </div>
 
           <!-- Right Column: Full Day Schedule -->
-          <div class="schedule-timeline-card">
+          <div class="schedule-timeline-card" id="wdScheduleCard">
             <h3 class="schedule-title" id="wdScheduleTitle">Wednesday, 16 December 2026</h3>
             <div class="events-list" id="wdScheduleList">
 
@@ -855,6 +862,13 @@
       </div>
     </section>
 
+    <!-- 7b. Custom Cards (Bottom Placement) -->
+    <section id="custom-cards-bottom" class="section welcome-custom-section" style="display:none;">
+      <div class="section-container">
+        <div class="custom-cards-grid" id="wdCustomCardsBottomGrid"></div>
+      </div>
+    </section>
+
     <!-- 8. Click Next / Explore the Full Wedding Website -->
     <section id="next-step" class="section welcome-gate-section">
       <div class="section-container">
@@ -942,7 +956,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261215c" defer></script>
+  <script src="app.js?v=20261215d" defer></script>
 </body>
 
 </html>

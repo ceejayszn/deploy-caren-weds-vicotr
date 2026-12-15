@@ -872,6 +872,127 @@
         width: 100% !important;
       }
     }
+
+    /* On/Off Switch Controls & Dimmed Inactive Cards */
+    .switch-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--admin-text-muted);
+    }
+
+    .switch-toggle input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      background: #CBD5E1;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-slider::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .switch-toggle input:checked + .switch-slider {
+      background: #059669;
+    }
+
+    .switch-toggle input:checked + .switch-slider::after {
+      transform: translateX(18px);
+    }
+
+    .switch-state-text {
+      min-width: 28px;
+      color: #64748B;
+    }
+
+    .switch-toggle input:checked ~ .switch-state-text {
+      color: #047857;
+    }
+
+    .editor-item-box.is-off,
+    .switchboard-card.is-off {
+      opacity: 0.62;
+      border-style: dashed;
+      background: #F3F4F6;
+    }
+
+    .switchboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+    }
+
+    .switchboard-card {
+      background: #FAF8FC;
+      border: 1.5px solid var(--admin-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .switchboard-info strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--admin-text-main);
+    }
+
+    .switchboard-info span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--admin-text-muted);
+      margin-top: 2px;
+    }
+
+    .creator-presets-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .creator-preset-btn {
+      background: var(--admin-lilac-light);
+      color: var(--admin-purple-dark);
+      border: 1px solid rgba(142, 104, 184, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .creator-preset-btn:hover {
+      background: var(--admin-purple);
+      color: #FFFFFF;
+    }
   </style>
 </head>
 
@@ -1163,6 +1284,8 @@
 
         <nav class="editor-section-bar" id="editorSectionBar" aria-label="Choose section to edit">
           <button type="button" class="editor-sec-pill active" data-ed-sec="wifi">📶 Wi-Fi &amp; Charging</button>
+          <button type="button" class="editor-sec-pill" data-ed-sec="switches">🎛️ Cards On/Off</button>
+          <button type="button" class="editor-sec-pill" data-ed-sec="custom">✨ Card Creator</button>
           <button type="button" class="editor-sec-pill" data-ed-sec="hero">👋 Greeting &amp; Essentials</button>
           <button type="button" class="editor-sec-pill" data-ed-sec="instructions">📋 Instructions</button>
           <button type="button" class="editor-sec-pill" data-ed-sec="program">📜 Procession &amp; Program</button>
@@ -1170,6 +1293,35 @@
           <button type="button" class="editor-sec-pill" data-ed-sec="directions">📍 Directions &amp; Stops</button>
           <button type="button" class="editor-sec-pill" data-ed-sec="all">🗂️ Show All</button>
         </nav>
+
+        <!-- 0a. Cards & Sections On/Off Switchboard -->
+        <div class="editor-section-card" data-ed-section="switches">
+          <div class="editor-section-head">
+            <div>
+              <h2 class="editor-section-title">🎛️ Cards &amp; Sections On/Off Switchboard</h2>
+              <p class="editor-section-sub">Flip any section or card Off to hide it from guests without deleting your text.</p>
+            </div>
+          </div>
+          <div class="switchboard-grid" id="edSwitchboardGrid"></div>
+        </div>
+
+        <!-- 0b. Custom Card Creator -->
+        <div class="editor-section-card" data-ed-section="custom">
+          <div class="editor-section-head">
+            <div>
+              <h2 class="editor-section-title">✨ Custom Card Creator</h2>
+              <p class="editor-section-sub">Add custom announcements, shuttle info, MC updates, contact buttons, or special notes.</p>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" id="edAddCustomCardBtn">+ Blank Custom Card</button>
+          </div>
+          <div class="creator-presets-bar">
+            <button type="button" class="creator-preset-btn" data-preset="shuttle">+ 🚌 Shuttle Bus Card</button>
+            <button type="button" class="creator-preset-btn" data-preset="mc">+ 🎤 Live MC / Update</button>
+            <button type="button" class="creator-preset-btn" data-preset="contact">+ 📞 Usher / Help Contact</button>
+            <button type="button" class="creator-preset-btn" data-preset="weather">+ 🌦️ Weather / Tent Note</button>
+          </div>
+          <div class="editor-repeater-grid" id="edCustomCardsList"></div>
+        </div>
 
         <!-- 1. Wi-Fi, Photos & Charging / Facilities -->
         <div class="editor-section-card" data-ed-section="wifi">
@@ -1918,7 +2070,22 @@
 
       function getFallbackConfig() {
         return {
-          announcementText: 'Wedding Day Guide: Wednesday, 16 December 2026 • Infinite Green Events Garden, Nakuru',
+          sections: {
+            welcomePopup: true,
+            countdown: true,
+            essentials: true,
+            instructions: true,
+            wifiCard: true,
+            photoCard: true,
+            facilitiesCard: true,
+            procession: true,
+            schedule: true,
+            food: true,
+            directions: true,
+            customCards: true
+          },
+          customCards: [],
+          announcementText: 'Today\'s Guide: Wed, 16 Dec 2026 • Infinite Green Events Garden, Kiamunyi, Nakuru',
           hero: {
             badge: 'Karibu • Wedding Day Guest Guide',
             greeting: 'Welcome, Dear Guest! 💕',
@@ -2059,6 +2226,8 @@
           setVal('edParkingInfo', c.directions.parkingInfo);
         }
 
+        renderSwitchboardEditor();
+        renderCustomCardsEditor();
         renderFacilitiesEditor();
         renderEssentialsEditor();
         renderInstructionsEditor();
@@ -2066,6 +2235,131 @@
         renderScheduleEditor();
         renderFoodEditor();
         renderWayfindingEditor();
+      }
+
+      function toggleSwitchHtml(checked, attrName, attrVal) {
+        const isOn = checked !== false;
+        return `
+          <label class="switch-toggle" title="${isOn ? 'Card is visible to guests' : 'Card is hidden from guests'}">
+            <input type="checkbox" ${attrName}="${escapeHtml(attrVal)}" ${isOn ? 'checked' : ''}>
+            <span class="switch-slider"></span>
+            <span class="switch-state-text">${isOn ? 'ON' : 'OFF'}</span>
+          </label>
+        `;
+      }
+
+      const SECTION_SWITCH_META = [
+        { key: 'welcomePopup', title: '🎉 Welcome Popup ("Thank You")', desc: 'Opening welcome card & music trigger' },
+        { key: 'countdown', title: '⏱️ Live Countdown', desc: 'Days/hours timer in hero card' },
+        { key: 'essentials', title: '📌 Essentials Strip', desc: 'Date, gates, vows, venue & dress code' },
+        { key: 'instructions', title: '📋 Instructions Section', desc: 'Rules, phone etiquette & Do/Avoid' },
+        { key: 'wifiCard', title: '📶 Guest Wi-Fi Card', desc: 'SSID, password & copy buttons' },
+        { key: 'photoCard', title: '📸 Photo Sharing Card', desc: 'Instagram tags & Google Drive link' },
+        { key: 'facilitiesCard', title: '🔌 Charging & Facilities Card', desc: 'Charging ports, desk & restrooms' },
+        { key: 'procession', title: '💍 Order of Procession', desc: '8-step bridal entrance list' },
+        { key: 'schedule', title: '📜 Program Timeline', desc: 'Full day times & venues' },
+        { key: 'food', title: '🍽️ Food & Drinks Menu', desc: 'Tea, cocktails, banquet & cake' },
+        { key: 'directions', title: '📍 Directions & Wayfinding', desc: 'Venue carousel, map & 4 stops' },
+        { key: 'customCards', title: '✨ Custom Cards', desc: 'Your custom created cards' }
+      ];
+
+      function renderSwitchboardEditor() {
+        const grid = document.getElementById('edSwitchboardGrid');
+        if (!grid) return;
+        const sec = editorConfig.sections || (editorConfig.sections = {});
+        grid.innerHTML = SECTION_SWITCH_META.map(meta => {
+          const isOn = sec[meta.key] !== false;
+          return `
+            <div class="switchboard-card${isOn ? '' : ' is-off'}">
+              <div class="switchboard-info">
+                <strong>${meta.title}</strong>
+                <span>${meta.desc}</span>
+              </div>
+              ${toggleSwitchHtml(isOn, 'data-sec-toggle', meta.key)}
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('input[data-sec-toggle]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const key = inp.getAttribute('data-sec-toggle');
+            sec[key] = inp.checked;
+            renderSwitchboardEditor();
+          });
+        });
+      }
+
+      function renderCustomCardsEditor() {
+        const container = document.getElementById('edCustomCardsList');
+        if (!container) return;
+        const list = editorConfig.customCards || (editorConfig.customCards = []);
+        if (list.length === 0) {
+          container.innerHTML = '<div style="grid-column: 1 / -1; text-align:center; padding: 26px 16px; color: var(--admin-text-muted); background:#FAF8FC; border: 1.5px dashed var(--admin-border); border-radius: 14px;">No custom cards yet. Click <strong>+ Blank Custom Card</strong> or pick a quick template above!</div>';
+          return;
+        }
+        container.innerHTML = list.map((item, idx) => {
+          const isOn = item.enabled !== false;
+          return `
+            <div class="editor-item-box${isOn ? '' : ' is-off'}" data-idx="${idx}">
+              <div class="editor-item-top">
+                <span class="editor-item-num">Custom Card #${idx + 1}</span>
+                <div class="editor-item-controls">
+                  ${toggleSwitchHtml(isOn, 'data-key', 'enabled')}
+                  <button type="button" class="editor-mini-btn" data-act="up">↑</button>
+                  <button type="button" class="editor-mini-btn" data-act="down">↓</button>
+                  <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
+                </div>
+              </div>
+              <div class="editor-grid-2-icon">
+                <div class="editor-field">
+                  <label>Icon</label>
+                  <input type="text" class="editor-input" data-key="icon" value="${escapeHtml(item.icon || '✨')}">
+                </div>
+                <div class="editor-field">
+                  <label>Badge Tag</label>
+                  <input type="text" class="editor-input" data-key="badge" placeholder="e.g. Live Update" value="${escapeHtml(item.badge || '')}">
+                </div>
+              </div>
+              <div class="editor-field">
+                <label>Card Title</label>
+                <input type="text" class="editor-input" data-key="title" placeholder="Card heading..." value="${escapeHtml(item.title || '')}">
+              </div>
+              <div class="editor-field">
+                <label>Message / Details</label>
+                <textarea class="editor-textarea" data-key="body" placeholder="Short, helpful text for guests...">${escapeHtml(item.body || '')}</textarea>
+              </div>
+              <div class="editor-grid-2">
+                <div class="editor-field">
+                  <label>Placement on Page</label>
+                  <select class="editor-select" data-key="placement">
+                    <option value="top" ${item.placement !== 'bottom' ? 'selected' : ''}>Top (Below Essentials)</option>
+                    <option value="bottom" ${item.placement === 'bottom' ? 'selected' : ''}>Bottom (Above Next Site Gate)</option>
+                  </select>
+                </div>
+                <div class="editor-field">
+                  <label>Card Accent Color</label>
+                  <select class="editor-select" data-key="accent">
+                    <option value="lilac" ${!item.accent || item.accent === 'lilac' ? 'selected' : ''}>Lilac Purple</option>
+                    <option value="gold" ${item.accent === 'gold' ? 'selected' : ''}>Warm Gold</option>
+                    <option value="green" ${item.accent === 'green' ? 'selected' : ''}>Emerald Green</option>
+                    <option value="rose" ${item.accent === 'rose' ? 'selected' : ''}>Berry Rose</option>
+                  </select>
+                </div>
+              </div>
+              <div class="editor-grid-2">
+                <div class="editor-field" style="margin-bottom:0;">
+                  <label>Optional Button Text</label>
+                  <input type="text" class="editor-input" data-key="buttonText" placeholder="e.g. Call Coordinator" value="${escapeHtml(item.buttonText || '')}">
+                </div>
+                <div class="editor-field" style="margin-bottom:0;">
+                  <label>Optional Button Link / tel:</label>
+                  <input type="text" class="editor-input" data-key="buttonUrl" placeholder="https://... or tel:+254..." value="${escapeHtml(item.buttonUrl || '')}">
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        wireRepeater(container, list, renderCustomCardsEditor);
       }
 
       function syncScalarFieldsToConfig() {
@@ -2112,10 +2406,11 @@
         const container = document.getElementById('edFacilitiesList');
         const list = editorConfig.facilities || (editorConfig.facilities = []);
         container.innerHTML = list.map((item, idx) => `
-          <div class="editor-item-box" data-idx="${idx}">
+          <div class="editor-item-box${item.enabled === false ? ' is-off' : ''}" data-idx="${idx}">
             <div class="editor-item-top">
               <span class="editor-item-num">Facility #${idx + 1}</span>
               <div class="editor-item-controls">
+                ${toggleSwitchHtml(item.enabled !== false, 'data-key', 'enabled')}
                 <button type="button" class="editor-mini-btn" data-act="up">↑</button>
                 <button type="button" class="editor-mini-btn" data-act="down">↓</button>
                 <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
@@ -2140,10 +2435,11 @@
         const container = document.getElementById('edEssentialsList');
         const list = editorConfig.essentials || (editorConfig.essentials = []);
         container.innerHTML = list.map((item, idx) => `
-          <div class="editor-item-box" data-idx="${idx}">
+          <div class="editor-item-box${item.enabled === false ? ' is-off' : ''}" data-idx="${idx}">
             <div class="editor-item-top">
               <span class="editor-item-num">Essential #${idx + 1}</span>
               <div class="editor-item-controls">
+                ${toggleSwitchHtml(item.enabled !== false, 'data-key', 'enabled')}
                 <button type="button" class="editor-mini-btn" data-act="up">↑</button>
                 <button type="button" class="editor-mini-btn" data-act="down">↓</button>
                 <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
@@ -2172,10 +2468,11 @@
         const container = document.getElementById('edInstructionsList');
         const list = editorConfig.instructions || (editorConfig.instructions = []);
         container.innerHTML = list.map((item, idx) => `
-          <div class="editor-item-box" data-idx="${idx}">
+          <div class="editor-item-box${item.enabled === false ? ' is-off' : ''}" data-idx="${idx}">
             <div class="editor-item-top">
               <span class="editor-item-num">Instruction #${idx + 1}</span>
               <div class="editor-item-controls">
+                ${toggleSwitchHtml(item.enabled !== false, 'data-key', 'enabled')}
                 <button type="button" class="editor-mini-btn" data-act="up">↑</button>
                 <button type="button" class="editor-mini-btn" data-act="down">↓</button>
                 <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
@@ -2205,11 +2502,12 @@
         const proc = editorConfig.procession || (editorConfig.procession = { steps: [] });
         const list = proc.steps || (proc.steps = []);
         container.innerHTML = list.map((item, idx) => `
-          <div class="editor-item-box" data-idx="${idx}">
+          <div class="editor-item-box${item.enabled === false ? ' is-off' : ''}" data-idx="${idx}">
             <div class="editor-item-top">
               <span class="editor-item-num">Step ${String(idx + 1).padStart(2, '0')}</span>
               <div class="editor-item-controls">
-                <label class="editor-checkbox-row" style="margin-right:8px;">
+                ${toggleSwitchHtml(item.enabled !== false, 'data-key', 'enabled')}
+                <label class="editor-checkbox-row" style="margin:0 4px;">
                   <input type="checkbox" data-key="highlight" ${item.highlight ? 'checked' : ''}>
                   <span>Highlight</span>
                 </label>
@@ -2238,10 +2536,11 @@
         const sched = editorConfig.schedule || (editorConfig.schedule = { items: [] });
         const list = sched.items || (sched.items = []);
         container.innerHTML = list.map((item, idx) => `
-          <div class="editor-item-box" data-idx="${idx}">
+          <div class="editor-item-box${item.enabled === false ? ' is-off' : ''}" data-idx="${idx}">
             <div class="editor-item-top">
               <span class="editor-item-num">Program #${idx + 1}</span>
               <div class="editor-item-controls">
+                ${toggleSwitchHtml(item.enabled !== false, 'data-key', 'enabled')}
                 <button type="button" class="editor-mini-btn" data-act="up">↑</button>
                 <button type="button" class="editor-mini-btn" data-act="down">↓</button>
                 <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
@@ -2286,11 +2585,12 @@
         container.innerHTML = list.map((card, cIdx) => {
           const items = card.items || (card.items = []);
           return `
-            <div class="editor-item-box" data-cidx="${cIdx}">
+            <div class="editor-item-box${card.enabled === false ? ' is-off' : ''}" data-cidx="${cIdx}">
               <div class="editor-item-top">
                 <span class="editor-item-num">Menu Card #${cIdx + 1}</span>
                 <div class="editor-item-controls">
-                  <label class="editor-checkbox-row" style="margin-right:8px;">
+                  ${toggleSwitchHtml(card.enabled !== false, 'data-card-toggle', 'enabled')}
+                  <label class="editor-checkbox-row" style="margin:0 4px;">
                     <input type="checkbox" class="food-card-field" data-key="featured" ${card.featured ? 'checked' : ''}>
                     <span>Featured</span>
                   </label>
@@ -2333,6 +2633,13 @@
 
         container.querySelectorAll('.editor-item-box').forEach(box => {
           const cIdx = parseInt(box.getAttribute('data-cidx'), 10);
+          const toggleInp = box.querySelector('input[data-card-toggle="enabled"]');
+          if (toggleInp) {
+            toggleInp.addEventListener('change', () => {
+              list[cIdx].enabled = toggleInp.checked;
+              renderFoodEditor();
+            });
+          }
           box.querySelectorAll('.food-card-field').forEach(inp => {
             inp.addEventListener('input', () => {
               const k = inp.getAttribute('data-key');
@@ -2382,10 +2689,11 @@
         const dir = editorConfig.directions || (editorConfig.directions = { wayfindingSteps: [] });
         const list = dir.wayfindingSteps || (dir.wayfindingSteps = []);
         container.innerHTML = list.map((item, idx) => `
-          <div class="editor-item-box" data-idx="${idx}">
+          <div class="editor-item-box${item.enabled === false ? ' is-off' : ''}" data-idx="${idx}">
             <div class="editor-item-top">
               <span class="editor-item-num">Stop #${idx + 1}</span>
               <div class="editor-item-controls">
+                ${toggleSwitchHtml(item.enabled !== false, 'data-key', 'enabled')}
                 <button type="button" class="editor-mini-btn" data-act="up">↑</button>
                 <button type="button" class="editor-mini-btn" data-act="down">↓</button>
                 <button type="button" class="editor-mini-btn danger" data-act="del">Remove</button>
@@ -2417,6 +2725,11 @@
             const update = () => {
               const k = inp.getAttribute('data-key');
               list[idx][k] = inp.type === 'checkbox' ? inp.checked : inp.value;
+              if (k === 'enabled') {
+                box.classList.toggle('is-off', !inp.checked);
+                const stateEl = inp.closest('.switch-toggle')?.querySelector('.switch-state-text');
+                if (stateEl) stateEl.textContent = inp.checked ? 'ON' : 'OFF';
+              }
             };
             inp.addEventListener('input', update);
             inp.addEventListener('change', update);
@@ -2455,32 +2768,81 @@
           });
         });
 
+        document.getElementById('edAddCustomCardBtn').addEventListener('click', () => {
+          editorConfig.customCards = editorConfig.customCards || [];
+          editorConfig.customCards.push({
+            enabled: true,
+            icon: '✨',
+            badge: 'Update',
+            title: 'New Custom Card',
+            body: '',
+            placement: 'top',
+            accent: 'lilac',
+            buttonText: '',
+            buttonUrl: ''
+          });
+          renderCustomCardsEditor();
+        });
+
+        const CUSTOM_PRESETS = {
+          shuttle: {
+            enabled: true, icon: '🚌', badge: 'Shuttle Info', title: 'Guest Shuttle Pickup',
+            body: 'Return shuttles depart from the Main Gate at 7:00 PM & 9:30 PM back to Nakuru Town.',
+            placement: 'top', accent: 'gold', buttonText: '', buttonUrl: ''
+          },
+          mc: {
+            enabled: true, icon: '🎤', badge: 'MC Announcement', title: 'Live Program Update',
+            body: 'Group photos happen right after the vows on the Garden Veranda!',
+            placement: 'top', accent: 'lilac', buttonText: '', buttonUrl: ''
+          },
+          contact: {
+            enabled: true, icon: '📞', badge: 'Need Help?', title: 'Wedding Day Coordinator',
+            body: 'Running late or need gate assistance? Call our hospitality lead directly.',
+            placement: 'top', accent: 'green', buttonText: 'Call Hospitality Lead', buttonUrl: 'tel:+254700000000'
+          },
+          weather: {
+            enabled: true, icon: '🧥', badge: 'Evening Tip', title: 'Cool Evening Breeze',
+            body: 'Warm Kenyan chai & coffee are available at the Veranda bar from 5:00 PM.',
+            placement: 'bottom', accent: 'rose', buttonText: '', buttonUrl: ''
+          }
+        };
+
+        document.querySelectorAll('.creator-preset-btn[data-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const preset = CUSTOM_PRESETS[btn.getAttribute('data-preset')];
+            if (!preset) return;
+            editorConfig.customCards = editorConfig.customCards || [];
+            editorConfig.customCards.push({ ...preset });
+            renderCustomCardsEditor();
+          });
+        });
+
         document.getElementById('edAddFacilityBtn').addEventListener('click', () => {
-          editorConfig.facilities.push({ label: 'New Station', detail: '' });
+          editorConfig.facilities.push({ enabled: true, label: 'New Station', detail: '' });
           renderFacilitiesEditor();
         });
         document.getElementById('edAddEssentialBtn').addEventListener('click', () => {
-          editorConfig.essentials.push({ icon: '✨', label: 'Label', value: 'Details' });
+          editorConfig.essentials.push({ enabled: true, icon: '✨', label: 'Label', value: 'Details' });
           renderEssentialsEditor();
         });
         document.getElementById('edAddInstructionBtn').addEventListener('click', () => {
-          editorConfig.instructions.push({ icon: '📌', title: 'New Reminder', body: '' });
+          editorConfig.instructions.push({ enabled: true, icon: '📌', title: 'New Reminder', body: '' });
           renderInstructionsEditor();
         });
         document.getElementById('edAddProcStepBtn').addEventListener('click', () => {
-          editorConfig.procession.steps.push({ title: 'Next Participant', desc: '', highlight: false });
+          editorConfig.procession.steps.push({ enabled: true, title: 'Next Participant', desc: '', highlight: false });
           renderProcessionEditor();
         });
         document.getElementById('edAddScheduleItemBtn').addEventListener('click', () => {
-          editorConfig.schedule.items.push({ time: '00:00 PM', badge: 'Location', badgeStyle: 'cocktails', name: 'New Event', desc: '' });
+          editorConfig.schedule.items.push({ enabled: true, time: '00:00 PM', badge: 'Location', badgeStyle: 'cocktails', name: 'New Event', desc: '' });
           renderScheduleEditor();
         });
         document.getElementById('edAddFoodCardBtn').addEventListener('click', () => {
-          editorConfig.food.push({ time: 'Time • Location', title: '🍽️ New Menu Section', featured: false, items: [{ label: 'Highlight', detail: '' }] });
+          editorConfig.food.push({ enabled: true, time: 'Time • Location', title: '🍽️ New Menu Section', featured: false, items: [{ label: 'Highlight', detail: '' }] });
           renderFoodEditor();
         });
         document.getElementById('edAddWayfindingBtn').addEventListener('click', () => {
-          editorConfig.directions.wayfindingSteps.push({ badge: 'Step ' + (editorConfig.directions.wayfindingSteps.length + 1), title: 'Next Stop', desc: '' });
+          editorConfig.directions.wayfindingSteps.push({ enabled: true, badge: 'Step ' + (editorConfig.directions.wayfindingSteps.length + 1), title: 'Next Stop', desc: '' });
           renderWayfindingEditor();
         });
 

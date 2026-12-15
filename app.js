@@ -979,8 +979,36 @@ Thank you for celebrating with us!
       if (el) el.setAttribute('href', url);
     }
 
+    function setVisible(elOrId, visible) {
+      const el = typeof elOrId === 'string' ? document.getElementById(elOrId) : elOrId;
+      if (el) el.style.display = visible ? '' : 'none';
+    }
+
+    function isSafeUrl(url) {
+      if (!url || typeof url !== 'string') return false;
+      const trimmed = url.trim();
+      if (!trimmed) return false;
+      if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return true;
+      return !/^[a-z][a-z0-9+.-]*:/i.test(trimmed);
+    }
+
     function applyConfig(cfg, isLocalPreview) {
       if (!cfg || typeof cfg !== 'object') return;
+
+      const sec = cfg.sections || {};
+      const isOn = (key) => sec[key] !== false;
+
+      if (!isOn('welcomePopup')) {
+        const popup = document.getElementById('welcomeMusicPopup');
+        if (popup) {
+          popup.classList.remove('open');
+          popup.style.display = 'none';
+          document.body.style.overflow = '';
+        }
+      }
+
+      setVisible('countdown', isOn('countdown'));
+      setVisible('essentials', isOn('essentials'));
 
       if (cfg.announcementText) {
         const ann = document.getElementById('wdAnnouncementText');
@@ -1001,7 +1029,8 @@ Thank you for celebrating with us!
 
       const essGrid = document.getElementById('wdEssentialsGrid');
       if (essGrid && Array.isArray(cfg.essentials)) {
-        essGrid.innerHTML = cfg.essentials.map(item => `
+        const activeEss = cfg.essentials.filter(item => item && item.enabled !== false);
+        essGrid.innerHTML = activeEss.map(item => `
           <div class="essential-pill-card">
             <span class="essential-icon">${escapeHtml(item.icon || '✨')}</span>
             <div>
@@ -1010,11 +1039,14 @@ Thank you for celebrating with us!
             </div>
           </div>
         `).join('');
+        if (activeEss.length === 0) setVisible('essentials', false);
       }
 
       const instGrid = document.getElementById('wdInstructionsGrid');
+      let hasActiveInstructions = isOn('instructions');
       if (instGrid && Array.isArray(cfg.instructions)) {
-        instGrid.innerHTML = cfg.instructions.map(item => `
+        const activeInst = cfg.instructions.filter(item => item && item.enabled !== false);
+        instGrid.innerHTML = activeInst.map(item => `
           <article class="rule-card rule-card-compact">
             <div class="rule-icon">${escapeHtml(item.icon || '📌')}</div>
             <div class="rule-copy">
@@ -1023,7 +1055,20 @@ Thank you for celebrating with us!
             </div>
           </article>
         `).join('');
+        if (activeInst.length === 0) hasActiveInstructions = false;
       }
+      setVisible('instructions', hasActiveInstructions);
+      setVisible(document.querySelector('.welcome-jump-pill[href="#instructions"]'), hasActiveInstructions);
+
+      const showWifiCard = isOn('wifiCard');
+      const showPhotoCard = isOn('photoCard');
+      const showFacilitiesCard = isOn('facilitiesCard');
+      setVisible('wdWifiCard', showWifiCard);
+      setVisible('wdPhotoCard', showPhotoCard);
+      setVisible('wdFacilitiesCard', showFacilitiesCard);
+      const showWifiSection = showWifiCard || showPhotoCard || showFacilitiesCard;
+      setVisible('wifi', showWifiSection);
+      setVisible(document.querySelector('.welcome-jump-pill[href="#wifi"]'), showWifiSection);
 
       if (cfg.wifi) {
         setText('wdWifiBadge', cfg.wifi.badge);
@@ -1043,7 +1088,8 @@ Thank you for celebrating with us!
 
       const facList = document.getElementById('wdFacilitiesList');
       if (facList && Array.isArray(cfg.facilities)) {
-        facList.innerHTML = cfg.facilities.map(item => `
+        const activeFac = cfg.facilities.filter(item => item && item.enabled !== false);
+        facList.innerHTML = activeFac.map(item => `
           <div class="facility-mini-box">
             <strong>${escapeHtml(item.label || '')}</strong>
             <span>${escapeHtml(item.detail || '')}</span>
@@ -1057,7 +1103,8 @@ Thank you for celebrating with us!
         setText('wdProcessionIntro', cfg.procession.intro);
         const procList = document.getElementById('wdProcessionList');
         if (procList && Array.isArray(cfg.procession.steps)) {
-          procList.innerHTML = cfg.procession.steps.map((step, i) => `
+          const activeSteps = cfg.procession.steps.filter(s => s && s.enabled !== false);
+          procList.innerHTML = activeSteps.map((step, i) => `
             <li class="procession-step${step.highlight ? ' highlight-step' : ''}">
               <span class="procession-num">${String(i + 1).padStart(2, '0')}</span>
               <div>
@@ -1080,7 +1127,8 @@ Thank you for celebrating with us!
           party: 'party-badge'
         };
         if (schedList && Array.isArray(cfg.schedule.items)) {
-          schedList.innerHTML = cfg.schedule.items.map(ev => {
+          const activeEvents = cfg.schedule.items.filter(ev => ev && ev.enabled !== false);
+          schedList.innerHTML = activeEvents.map(ev => {
             const cls = badgeMap[ev.badgeStyle] || 'cocktails-badge';
             return `
               <div class="event-item">
@@ -1096,9 +1144,23 @@ Thank you for celebrating with us!
         }
       }
 
+      const showProcession = isOn('procession');
+      const showSchedule = isOn('schedule');
+      setVisible('wdProcessionCard', showProcession);
+      setVisible('wdScheduleCard', showSchedule);
+      const showProgramSection = showProcession || showSchedule;
+      setVisible('program', showProgramSection);
+      setVisible(document.querySelector('.welcome-jump-pill[href="#program"]'), showProgramSection);
+      const progGrid = document.querySelector('#program .welcome-program-grid');
+      if (progGrid) {
+        progGrid.classList.toggle('single-program-col', showProgramSection && !(showProcession && showSchedule));
+      }
+
       const foodGrid = document.getElementById('wdFoodGrid');
+      let hasActiveFood = isOn('food');
       if (foodGrid && Array.isArray(cfg.food)) {
-        foodGrid.innerHTML = cfg.food.map(card => `
+        const activeFood = cfg.food.filter(card => card && card.enabled !== false);
+        foodGrid.innerHTML = activeFood.map(card => `
           <article class="food-card${card.featured ? ' featured-food-card' : ''}">
             <div class="food-card-time">${escapeHtml(card.time || '')}</div>
             <h3 class="food-card-title">${escapeHtml(card.title || '')}</h3>
@@ -1118,7 +1180,10 @@ Thank you for celebrating with us!
             </div>
           </article>
         `).join('');
+        if (activeFood.length === 0) hasActiveFood = false;
       }
+      setVisible('food', hasActiveFood);
+      setVisible(document.querySelector('.welcome-jump-pill[href="#food"]'), hasActiveFood);
 
       if (cfg.directions) {
         setText('wdVenueName', cfg.directions.venueName);
@@ -1127,7 +1192,8 @@ Thank you for celebrating with us!
         setText('wdParkingInfo', cfg.directions.parkingInfo);
         const wayGrid = document.getElementById('wdWayfindingSteps');
         if (wayGrid && Array.isArray(cfg.directions.wayfindingSteps)) {
-          wayGrid.innerHTML = cfg.directions.wayfindingSteps.map(step => `
+          const activeStops = cfg.directions.wayfindingSteps.filter(s => s && s.enabled !== false);
+          wayGrid.innerHTML = activeStops.map(step => `
             <div class="wayfinding-step">
               <div class="wayfinding-badge">${escapeHtml(step.badge || '')}</div>
               <h4>${escapeHtml(step.title || '')}</h4>
@@ -1136,6 +1202,43 @@ Thank you for celebrating with us!
           `).join('');
         }
       }
+      setVisible('directions', isOn('directions'));
+      setVisible(document.querySelector('.welcome-jump-pill[href="#directions"]'), isOn('directions'));
+
+      // Custom Cards (Top & Bottom placements)
+      const renderCustomGroup = (cards, gridId, sectionId) => {
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+        if (!cards.length) {
+          grid.innerHTML = '';
+          setVisible(sectionId, false);
+          return;
+        }
+        grid.innerHTML = cards.map(card => {
+          const accent = ['lilac', 'gold', 'green', 'rose'].includes(card.accent) ? card.accent : 'lilac';
+          const btnHtml = card.buttonText && isSafeUrl(card.buttonUrl)
+            ? `<a href="${escapeHtml(card.buttonUrl.trim())}" ${/^https?:/i.test(card.buttonUrl.trim()) ? 'target="_blank" rel="noopener noreferrer"' : ''} class="btn btn-primary custom-card-btn">${escapeHtml(card.buttonText)}</a>`
+            : '';
+          return `
+            <article class="custom-welcome-card custom-accent-${accent}">
+              <div class="custom-card-top">
+                <span class="custom-card-icon">${escapeHtml(card.icon || '✨')}</span>
+                ${card.badge ? `<span class="custom-card-badge">${escapeHtml(card.badge)}</span>` : ''}
+              </div>
+              <h3 class="custom-card-title">${escapeHtml(card.title || '')}</h3>
+              ${card.body ? `<p class="custom-card-body">${escapeHtml(card.body)}</p>` : ''}
+              ${btnHtml}
+            </article>
+          `;
+        }).join('');
+        setVisible(sectionId, true);
+      };
+
+      const activeCustom = isOn('customCards') && Array.isArray(cfg.customCards)
+        ? cfg.customCards.filter(c => c && c.enabled !== false)
+        : [];
+      renderCustomGroup(activeCustom.filter(c => c.placement !== 'bottom'), 'wdCustomCardsTopGrid', 'custom-cards-top');
+      renderCustomGroup(activeCustom.filter(c => c.placement === 'bottom'), 'wdCustomCardsBottomGrid', 'custom-cards-bottom');
 
       const existingBanner = document.getElementById('wdAdminPreviewBanner');
       if (isLocalPreview && !existingBanner) {

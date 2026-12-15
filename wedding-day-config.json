@@ -1,4 +1,19 @@
 {
+  "sections": {
+    "welcomePopup": true,
+    "countdown": true,
+    "essentials": true,
+    "instructions": true,
+    "wifiCard": true,
+    "photoCard": true,
+    "facilitiesCard": true,
+    "procession": true,
+    "schedule": true,
+    "food": true,
+    "directions": true,
+    "customCards": true
+  },
+  "customCards": [],
   "announcementText": "Today's Guide: Wed, 16 Dec 2026 • Infinite Green Events Garden, Kiamunyi, Nakuru",
   "hero": {
     "badge": "Karibu • Wedding Day Guide",
