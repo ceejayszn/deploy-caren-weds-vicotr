@@ -1044,12 +1044,18 @@ Thank you for celebrating with us!
             <div class="food-card-time">${escapeHtml(card.time || '')}</div>
             <h3 class="food-card-title">${escapeHtml(card.title || '')}</h3>
             <div class="food-items-boxes">
-              ${(Array.isArray(card.items) ? card.items : []).map(it => `
-                <div class="food-item-box">
-                  <strong>${escapeHtml(it.label || '')}</strong>
-                  <span>${escapeHtml(it.detail || '')}</span>
-                </div>
-              `).join('')}
+              ${(Array.isArray(card.items) ? card.items : []).map(it => {
+                const chips = String(it.detail || '').split(',').map(s => s.trim()).filter(Boolean);
+                const chipHtml = chips.length > 0
+                  ? chips.map(ch => `<span class="dish-chip">${escapeHtml(ch)}</span>`).join('')
+                  : `<span class="dish-chip">${escapeHtml(it.detail || '')}</span>`;
+                return `
+                  <div class="food-item-box">
+                    <strong>${escapeHtml(it.label || '')}</strong>
+                    <div class="dish-chips">${chipHtml}</div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </article>
         `).join('');
