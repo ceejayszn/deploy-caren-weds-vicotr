@@ -53,3 +53,4 @@ export function verifyAdminSecret(providedSecret) {
 export function getWeddingStore() {
   return getStore(STORE_NAME);
 }
+

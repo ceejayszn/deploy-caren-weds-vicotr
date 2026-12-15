@@ -956,10 +956,12 @@ Thank you for celebrating with us!
       const instGrid = document.getElementById('wdInstructionsGrid');
       if (instGrid && Array.isArray(cfg.instructions)) {
         instGrid.innerHTML = cfg.instructions.map(item => `
-          <article class="rule-card">
+          <article class="rule-card rule-card-compact">
             <div class="rule-icon">${escapeHtml(item.icon || '📌')}</div>
-            <h3 class="rule-title">${escapeHtml(item.title || '')}</h3>
-            <p>${escapeHtml(item.body || '')}</p>
+            <div class="rule-copy">
+              <h3 class="rule-title">${escapeHtml(item.title || '')}</h3>
+              <p>${escapeHtml(item.body || '')}</p>
+            </div>
           </article>
         `).join('');
       }
@@ -983,7 +985,10 @@ Thank you for celebrating with us!
       const facList = document.getElementById('wdFacilitiesList');
       if (facList && Array.isArray(cfg.facilities)) {
         facList.innerHTML = cfg.facilities.map(item => `
-          <li><strong>${escapeHtml(item.label || '')}:</strong> ${escapeHtml(item.detail || '')}</li>
+          <div class="facility-mini-box">
+            <strong>${escapeHtml(item.label || '')}</strong>
+            <span>${escapeHtml(item.detail || '')}</span>
+          </div>
         `).join('');
       }
 
@@ -1038,11 +1043,14 @@ Thank you for celebrating with us!
           <article class="food-card${card.featured ? ' featured-food-card' : ''}">
             <div class="food-card-time">${escapeHtml(card.time || '')}</div>
             <h3 class="food-card-title">${escapeHtml(card.title || '')}</h3>
-            <ul class="food-list">
+            <div class="food-items-boxes">
               ${(Array.isArray(card.items) ? card.items : []).map(it => `
-                <li><strong>${escapeHtml(it.label || '')}:</strong> ${escapeHtml(it.detail || '')}</li>
+                <div class="food-item-box">
+                  <strong>${escapeHtml(it.label || '')}</strong>
+                  <span>${escapeHtml(it.detail || '')}</span>
+                </div>
               `).join('')}
-            </ul>
+            </div>
           </article>
         `).join('');
       }

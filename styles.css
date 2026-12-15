@@ -4200,3 +4200,122 @@ body {
   font-weight: 700;
   cursor: pointer;
 }
+
+/* Crisp Banners & Compact Scannable Cards */
+.welcome-highlight-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #341A48 0%, #5B2B7E 100%);
+  border: 1px solid rgba(223, 196, 136, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.welcome-highlight-banner.food-banner {
+  background: linear-gradient(135deg, #4A2468 0%, #7735A3 100%);
+}
+
+.whb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.rule-card-compact {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 18px;
+}
+
+.rule-card-compact .rule-icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.rule-card-compact .rule-title {
+  font-size: 1.08rem;
+  margin-bottom: 4px;
+}
+
+.rule-card-compact p {
+  font-size: 0.88rem;
+  line-height: 1.48;
+  margin: 0;
+}
+
+.welcome-dodont-banner {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.dodont-chip {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.45;
+  border: 1.5px solid transparent;
+}
+
+.dodont-chip.yes {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+
+.dodont-chip.yes span {
+  font-weight: 700;
+}
+
+.dodont-chip.no {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+
+.facility-boxes-list,
+.food-items-boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.facility-mini-box,
+.food-item-box {
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-lilac-accent);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.facility-mini-box strong,
+.food-item-box strong {
+  font-size: 0.85rem;
+  color: var(--color-lilac-deep);
+}
+
+.facility-mini-box span,
+.food-item-box span {
+  font-size: 0.86rem;
+  color: var(--color-charcoal-soft);
+  line-height: 1.4;
+}
